@@ -4083,7 +4083,7 @@ async function usersPage(el){const P=window.MP_PERM,me=window.__WEB.me,isA=me.r=
 /* ---------- arranque ---------- */
 async function start(){if(!URL0||!KEY0)return setupScreen();if(!SESS)return loginScreen();
   try{if(SESS.expires_at*1000<Date.now()+60000)await refresh();schedRefresh();
-    if(!SESS.user)SESS.user=await api('/auth/v1/user');if(SESS.user.user_metadata&&SESS.user.user_metadata.cambiar_clave)return passScreen('primera');
+    if(!SESS.user)SESS.user=await api('/auth/v1/user');if(SESS.user.user_metadata&&SESS.user.user_metadata.cambiar_clave){localStorage.removeItem('m723_sb_sess');return passScreen('primera')}
     const pr=await api('/rest/v1/perfiles?select=*&user_id=eq.'+SESS.user.id);const p=pr[0];
     if(!p||p.rol==='pendiente')return pendScreen(p);
     screen(`<h1>Abriendo el portal</h1><p>Hola ${esc(p.nombre||'')}. Sincronizando los datos de la obra…</p><div class="bar"><i style="width:35%"></i></div>`);
