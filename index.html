@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta name="robots" content="noindex,nofollow">
+<style id="sbpre">body>*:not(#sbx){visibility:hidden!important}html,body{background:#e6eee9!important}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Obra CMPC · Control de avance · Chirino Steel</title>
@@ -4004,7 +4005,7 @@ const css=`#sbx{position:fixed;inset:0;z-index:9999;background:linear-gradient(1
 body.sb-lock>*:not(#sbx):not(script){visibility:hidden}`;
 const st=document.createElement('style');st.textContent=css;document.head.append(st);
 let BOX=null;function screen(h){if(!BOX){BOX=document.createElement('div');BOX.id='sbx';document.body.append(BOX)}document.body.classList.add('sb-lock');BOX.innerHTML=`<div class="c"><div class="lg">${LOGO?`<img src="${LOGO}" alt="Chirino Steel">`:''}</div>${h}<div class="ft">Portal de obra · Contrato M-723 · acceso privado</div></div>`}
-function closeScreen(){if(BOX){BOX.remove();BOX=null}document.body.classList.remove('sb-lock')}
+function closeScreen(){const pre=document.getElementById('sbpre');if(pre)pre.remove();if(BOX){BOX.remove();BOX=null}document.body.classList.remove('sb-lock')}
 const msg=(id,t,ok)=>{const e=$(id);if(e)e.innerHTML=t?`<div class="${ok?'ok':'er'}">${esc(t)}</div>`:''};
 const tr=m=>/Invalid login/i.test(m)?'Correo o contraseña incorrectos.':/Email not confirmed/i.test(m)?'Tu correo todavía no está confirmado. Revisa la invitación que te llegó.':/rate limit/i.test(m)?'Demasiados intentos. Espera unos minutos.':/Password should be/i.test(m)?'La contraseña debe tener al menos 8 caracteres.':m;
 function setupScreen(){screen(`<h1>Conectar con Supabase</h1><p>Solo la primera vez. Pega los datos de <b>Project Settings › Data API</b> y <b>API Keys</b>.</p><label>Project URL</label><input id="sU" placeholder="https://xxxx.supabase.co" value="${esc(URL0)}"><label>Publishable key</label><input id="sK" placeholder="sb_publishable_…" value="${esc(KEY0)}"><div id="sM"></div><button class="p" id="sB">Guardar y continuar</button>`);
