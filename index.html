@@ -4305,7 +4305,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
   /* ---------- REPORTE DIARIO ---------- */
   let RDE=null;
   const RDCL=['Despejado','Nublado','Lluvia','Llovizna','Viento fuerte','Helada','Neblina'];
-  const rdAll=()=>jget(RDK,[]);
+  const rdAll=()=>{const A=jget(RDK,[]);let ch=0;A.forEach(r=>{if(r._dd1)return;['act','cuad'].forEach(k=>{if(!Array.isArray(r[k]))return;const S=new Set(),o=[];r[k].forEach(x=>{const vs=Object.values(x||{}).filter(v=>v!==''&&v!=null&&v!==0);if(!vs.length)return;const j=JSON.stringify(x);if(S.has(j))return;S.add(j);o.push(x)});if(o.length!==r[k].length){r[k]=o}});r._dd1=1;ch=1});if(ch)jset(RDK,A);return A};
   const RDSTF=['adm','ot','prev','opc'];
   const chipIn=(key,val,ph,dis)=>`<div class="chipin" data-ci="${key}">${rdNm(val).map((n,j)=>`<span class="chip">${esc(n)}${dis?'':`<button type="button" data-cix="${j}" title="Quitar">×</button>`}</span>`).join('')}${dis?'':`<input placeholder="${ph}" list="rdLN">`}</div>`;
   const RDFR=['Instalación de faena','Obra civil','Montaje estructuras y ductos','Prearmado','Montaje de equipos','Maestranza','Gestión'];
@@ -4583,8 +4583,8 @@ const base={},ver={},busy={};const hsh=t=>{let h=2166136261;for(let i=0;i<t.leng
   let META={};try{META=JSON.parse(localStorage.getItem('m723_sb_meta')||'{}')}catch(e){}const meta=(k)=>{META[k]={v:ver[k],h:base[k]!=null?hsh(base[k]):''};RS('m723_sb_meta',JSON.stringify(META))};let dirtyRemote=false,lastOk=Date.now(),STE=null;
 const pending=()=>SYNC.some(k=>{const c=localStorage.getItem(k);return c!=null&&c!==base[k]});
 function stat(){if(!STE){STE=document.createElement('div');STE.id='sbst';const ta=document.querySelector('.top-act');if(ta)ta.prepend(STE);else document.body.append(STE)}const p=pending(),off=Date.now()-lastOk>45000;STE.className=off?'e':p?'w':'';STE.innerHTML=`<i></i>${off?'Sin conexión · se guardará al volver':p?'Guardando…':'Guardado en la nube'}${dirtyRemote?' <button id="sbR">Ver cambios nuevos</button>':''}`;const b=$('sbR');if(b)b.onclick=async()=>{await flush().catch(()=>{});location.reload()}}
-function merge(r,l){if(Array.isArray(r)&&Array.isArray(l)){const idd=x=>x&&typeof x==='object'&&x.id!=null;if(l.every(idd)&&r.every(idd)){const m=new Map();r.forEach(x=>m.set(String(x.id),x));l.forEach(x=>m.set(String(x.id),m.has(String(x.id))?merge(m.get(String(x.id)),x):x));return[...m.values()]}const s=new Set(l.map(x=>JSON.stringify(x)));return l.concat(r.filter(x=>!s.has(JSON.stringify(x))))}
-  if(r&&l&&typeof r==='object'&&typeof l==='object'&&!Array.isArray(r)&&!Array.isArray(l)){const o=Object.assign({},r);Object.keys(l).forEach(k=>{o[k]=k in r?merge(r[k],l[k]):l[k]});return o}return l===undefined?r:l}
+function merge(r,l,d){d=d||0;if(Array.isArray(r)&&Array.isArray(l)){const idd=x=>x&&typeof x==='object'&&x.id!=null;if(l.every(idd)&&r.every(idd)){const m=new Map();r.forEach(x=>m.set(String(x.id),x));l.forEach(x=>m.set(String(x.id),m.has(String(x.id))?merge(m.get(String(x.id)),x,d+1):x));return[...m.values()]}if(d>0)return l;const s=new Set(l.map(x=>JSON.stringify(x)));return l.concat(r.filter(x=>!s.has(JSON.stringify(x))))}
+  if(r&&l&&typeof r==='object'&&typeof l==='object'&&!Array.isArray(r)&&!Array.isArray(l)){const o=Object.assign({},r);Object.keys(l).forEach(k=>{o[k]=k in r?merge(r[k],l[k],d+1):l[k]});return o}return l===undefined?r:l}
 async function pullAll(){const rows=await api('/rest/v1/datos?select=clave,valor,version');rows.forEach(x=>{if(!SYNC.includes(x.clave))return;const s=JSON.stringify(x.valor),cur=localStorage.getItem(x.clave),m=META[x.clave];
     if(cur!=null&&m&&m.h&&hsh(cur)!==m.h){let lv=null;try{lv=JSON.parse(cur)}catch(e){}if(lv){const mg=JSON.stringify(merge(x.valor,lv));RS(x.clave,mg);base[x.clave]=s;ver[x.clave]=x.version;return}}
     RS(x.clave,s);base[x.clave]=s;ver[x.clave]=x.version;meta(x.clave)});return rows}
