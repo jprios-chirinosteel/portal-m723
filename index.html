@@ -3683,7 +3683,7 @@ body{background:var(--bg)!important}
   /* ===================== BODEGA (simple, para el teléfono) ===================== */
   const BODK='m723_bod',BCAT={epp:['EPP','🦺','#e8692f'],her:['Herramientas','🔧','#2457d6'],ins:['Insumos','📦','#14915f'],act:['Faena y oficina','🏠','#7b3fe4']};
   let BS={v:'home'};
-  const bodG=()=>{let B=jget(BODK,null);if(!B||!B.it){const S=(D.pro&&D.pro.bod0)||{it:[],mv:[]};B={v:1,it:JSON.parse(JSON.stringify(S.it)),mv:JSON.parse(JSON.stringify(S.mv)),chk:{},wk:[],nota:S.nota||''};jset(BODK,B)}B.chk=B.chk||{};B.wk=B.wk||[];return B};
+  const bodG=()=>{let B=jget(BODK,null);const S=D.pro&&D.pro.bod0;if(!B||!B.it)B={v:1,it:[],mv:[],chk:{},wk:[]};if(S&&S.it&&!B.seed){const have=new Set(B.it.map(i=>i.id)),hm=new Set(B.mv.map(m=>m.id));S.it.forEach(i=>{if(!have.has(i.id))B.it.push(JSON.parse(JSON.stringify(i)))});S.mv.forEach(m=>{if(!hm.has(m.id))B.mv.push(JSON.parse(JSON.stringify(m)))});B.seed=1;B.nota=S.nota||'';jset(BODK,B)}B.chk=B.chk||{};B.wk=B.wk||[];return B};
   const bT=at=>at?new Date(at).toLocaleTimeString('es-CL',{hour:'2-digit',minute:'2-digit'}):'',bodS=B=>jset(BODK,B),BED=()=>window.MP_CAN?MP_CAN('bodega'):true;
   const bStock=(B,id)=>B.mv.reduce((a,m)=>m.it!==id?a:a+(m.t==='in'||m.t==='ret'?m.q:m.t==='aj'?m.q:m.t==='out'||m.t==='baja'?-m.q:0),0);
   const bPend=(B,wid)=>B.mv.filter(m=>m.t==='out'&&m.dev&&(!wid||m.w===wid)).map(m=>{const r=B.mv.filter(x=>x.t==='ret'&&x.of===m.id).reduce((a,x)=>a+x.q,0);return Object.assign({},m,{pend:m.q-r})}).filter(m=>m.pend>0);
