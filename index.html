@@ -1301,7 +1301,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 07-12 16:48</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 07-12 17:31</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -4755,7 +4755,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
   const rdDd2=r=>{const L=(r.act||[]).filter(a=>a&&(a.fr||a.n||a.tx||(a.p!=null&&a.p!==''))),fill=a=>['fr','n','tx','p'].filter(k=>a[k]!=null&&a[k]!=='').length,o=[];
     L.forEach(a=>{const kn=rdNz(a.n);if(kn){const j=o.findIndex(b=>rdNz(b.n)===kn);if(j<0)o.push(a);else if(fill(a)>fill(o[j]))o[j]=a;return}o.push(a)});
     r.act=o.filter(a=>rdNz(a.n)||!o.some(b=>b!==a&&rdNz(b.n)&&rdNz(b.fr)===rdNz(a.fr))).filter((a,i,arr)=>rdNz(a.n)||arr.findIndex(b=>!rdNz(b.n)&&rdNz(b.fr)===rdNz(a.fr)&&rdNz(b.tx)===rdNz(a.tx))===i);r._dd2=1};
-  const rdAll=()=>{const A=jget(RDK,[]);let ch=0;A.forEach(r=>{if(!r._dd2){rdDd2(r);r._dd1=0;ch=1}if(r._dd1){if(rdIds(r))ch=1;return}['act','cuad'].forEach(k=>{if(!Array.isArray(r[k]))return;const S=new Set(),o=[];r[k].forEach(x=>{const vs=Object.values(x||{}).filter(v=>v!==''&&v!=null&&v!==0);if(!vs.length)return;const j=JSON.stringify(x);if(S.has(j))return;S.add(j);o.push(x)});if(o.length!==r[k].length){r[k]=o}});r._dd1=1;rdIds(r);ch=1});if(ch)jset(RDK,A);return A};
+  const rdAll=()=>{const A=jget(RDK,[]);let ch=0;A.forEach(r=>{if(Array.isArray(r.fot)){const u=[...new Set(r.fot)];if(u.length!==r.fot.length){r.fot=u;ch=1}}if(!r._dd2){rdDd2(r);r._dd1=0;ch=1}if(r._dd1){if(rdIds(r))ch=1;return}['act','cuad'].forEach(k=>{if(!Array.isArray(r[k]))return;const S=new Set(),o=[];r[k].forEach(x=>{const vs=Object.values(x||{}).filter(v=>v!==''&&v!=null&&v!==0);if(!vs.length)return;const j=JSON.stringify(x);if(S.has(j))return;S.add(j);o.push(x)});if(o.length!==r[k].length){r[k]=o}});r._dd1=1;rdIds(r);ch=1});if(ch)jset(RDK,A);return A};
   const RDSTF=['adm','ot','prev','opc'];
   const chipIn=(key,val,ph,dis)=>`<div class="chipin" data-ci="${key}">${rdNm(val).map((n,j)=>`<span class="chip">${esc(n)}${dis?'':`<button type="button" data-cix="${j}" title="Quitar">×</button>`}</span>`).join('')}${dis?'':`<input placeholder="${ph}" list="rdLN">`}</div>`;
   const RDFR=['Instalación de faena','Obra civil','Montaje estructuras y ductos','Prearmado','Montaje de equipos','Maestranza','Gestión'];
@@ -4888,17 +4888,17 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
       sec.querySelectorAll('[data-rpd]').forEach(b=>b.onclick=()=>{sv(x=>pP(x).rows.splice(+b.dataset.rpd,1));rd()});
       $('rdPa').onclick=()=>{sv(x=>{pP(x).rows.push({fr:'',n:'',k:'',d:{}});pP(x).on=true});rd()};
       $('rdPg').onclick=()=>{let n=0;sv(x=>{const P=pP(x),G=rdPGantt(x.d);G.forEach(g=>{if(!P.rows.some(r=>r.k===g.k||rdNz(r.n)===rdNz(g.n))){P.rows.push(g);n++}});P.on=true});toast(n?n+' tareas agregadas desde la Gantt':'Ya están todas las tareas de la Gantt');rd()};
-      sec.querySelectorAll('[data-rp]').forEach(c=>c.onchange=()=>sv(x=>{x.fot=(x.fot||[]).filter(e=>e!==c.dataset.rp);if(c.checked)x.fot.push(c.dataset.rp)}));
+      sec.querySelectorAll('[data-rp]').forEach(c=>c.onchange=()=>{sv(x=>{x.fot=(x.fot||[]).filter(e=>e!==c.dataset.rp);if(c.checked)x.fot.push(c.dataset.rp)});rd()});
       const zb=$('rdZip');if(zb)zb.onclick=async()=>{zb.disabled=true;zb.textContent='Preparando…';const R0=rdAll().find(r=>r.id===RDE),F0=fotAll(),out=[];let i=0;
         for(const id of R0.fot||[]){const r=F0.find(x=>x.id===id);if(!r)continue;i++;try{const b=await fotBlob(r);if(b)out.push(['M723_'+R0.d+'_foto'+String(i).padStart(2,'0')+'.jpg',new Uint8Array(await b.arrayBuffer())])}catch(e){}}
         if(!out.length){toast('No se pudieron obtener las fotos');}else{const a=document.createElement('a');a.href=URL.createObjectURL(zip(out));a.download='Fotos_reporte_M723_'+R0.d+'.zip';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
         zb.disabled=false;zb.textContent='⬇ Descargar fotos del reporte (.zip)'};
-      const mv=(id,to)=>sv(x=>{const a=(x.fot||[]).filter(e=>e!==id);a.splice(Math.max(0,Math.min(a.length,to)),0,id);x.fot=a});
+      const mv=(id,to)=>sv(x=>{if(!(x.fot||[]).includes(id))return;const a=(x.fot||[]).filter(e=>e!==id);a.splice(Math.max(0,Math.min(a.length,to)),0,id);x.fot=a});
       sec.querySelectorAll('[data-oi]').forEach(el=>{const id=el.dataset.oi;el.querySelectorAll('[data-om]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const i=(rdAll().find(r=>r.id===RDE).fot||[]).indexOf(id);mv(id,i+ +b.dataset.om);rd()});
         el.ondragstart=e=>{e.dataTransfer.setData('text/plain',id);el.classList.add('drg')};el.ondragend=()=>el.classList.remove('drg');
         el.ondragover=e=>{e.preventDefault();el.classList.add('ovr')};el.ondragleave=()=>el.classList.remove('ovr');
         el.ondrop=e=>{e.preventDefault();const src=e.dataTransfer.getData('text/plain');if(!src||src===id)return;const a=rdAll().find(r=>r.id===RDE).fot||[],to=a.indexOf(id),from=a.indexOf(src);mv(src,from<to?to:to);rd()}});
-      $('rdFa').onclick=()=>{const R0=rdAll().find(r=>r.id===RDE);fotPick({d:R0.d,ar:'g',n:'Jornada '+fd(R0.d)},()=>{const nw=fotAll().filter(r=>r.d===R0.d&&!(R0.fot||[]).includes(r.id)&&!dF.some(z=>z.id===r.id));sv(x=>{x.fot=(x.fot||[]).concat(nw.map(r=>r.id))});rd()})};
+      $('rdFa').onclick=()=>{const R0=rdAll().find(r=>r.id===RDE);fotPick({d:R0.d,ar:'g',n:'Jornada '+fd(R0.d)},()=>{sv(x=>{const cur=new Set(x.fot||[]),nw=fotAll().filter(r=>r.d===x.d&&!cur.has(r.id)&&!dF.some(z=>z.id===r.id));x.fot=[...new Set((x.fot||[]).concat(nw.map(r=>r.id)))]});rd()})};
       $('rdRf').onclick=()=>{const R0=rdAll().find(r=>r.id===RDE),N=rdNew(dn(R0.d));sv(x=>{const kk=new Set((x.act||[]).map(a=>a.k).filter(Boolean));x.act=(x.act||[]).concat(N.act.filter(a=>!kk.has(a.k)));x.no=N.no.map(a=>Object.assign(a,(x.no||[]).find(o=>o.k===a.k)?{m:(x.no.find(o=>o.k===a.k)||{}).m,inc:(x.no.find(o=>o.k===a.k)||{}).inc}:{}));x.hh=N.hh;x.fot=[...new Set((x.fot||[]).concat(N.fot))]});toast('Actualizado con lo registrado en terreno');rd()};
       $('rdE').onclick=()=>{sv(x=>{x.st='emitido';x.em=new Date().toISOString()});toast('Reporte guardado');RDE=null;rd()}}
     fotWire(sec,()=>rd())}
