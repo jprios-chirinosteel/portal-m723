@@ -1312,7 +1312,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 12:45</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 14:57</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -5200,10 +5200,11 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
       else if(par&&/gesti[oó]n/i.test(par.n)&&!/corval/i.test(t.n))G.push({t,w:1})});
     return ASTK={G,M}}
   const ASIND2=/ADMINISTRADOR|JEFE|SUPERVISOR|CAPATAZ|PREVENCION|SECRETARI|ADMINISTRATIV|GERENTE|PROYECTISTA|INGENIER|TOPOGRAF|CALIDAD|OFICINA T|BODEG|PA[NÑ]OLER|CONDUCTOR|CHOFER/i;
-  const asSupP=p=>!asSub(p)&&/SUPERVISOR|CAPATAZ|JEFE (DE )?(FAENA|TERRENO|CUADRILLA)/i.test(p.car||'');
+  const asCar=p=>String(p.car||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
+  const asSupP=p=>!asSub(p)&&/SUPERVISOR|CAPATAZ|JEFE (DE )?(FAENA|TERRENO|CUADRILLA)/i.test(asCar(p));
   const asSub=p=>/SUBCONTRATO|CORVAL/i.test((p.tipo||'')+' '+(p.emp||''));
-  const asInd=p=>p.cls?p.cls==='ind':ASIND2.test(p.car||'');
-  const asGG=p=>{if(p.gg)return p.gg;const c=p.car||'';return/PREVENCION/i.test(c)?'GG.3':/TOPOGRAF|CALIDAD|SECRETARI|OFICINA T|PROYECTISTA|INGENIER/i.test(c)?'GG.4':'GG.2'};
+  const asInd=p=>p.cls?p.cls==='ind':ASIND2.test(asCar(p));
+  const asGG=p=>{if(p.gg)return p.gg;const c=asCar(p);return/PREVENCION/i.test(c)?'GG.3':/TOPOGRAF|CALIDAD|SECRETARI|OFICINA T|PROYECTISTA|INGENIER/i.test(c)?'GG.4':'GG.2'};
   /* HH reales del día según asistencia: directas (a tareas solo si se asignan), indirectas (gastos generales) y Corval aparte */
   function asRep(d,A){A=A||asA();const P=asP(),pm=new Map(P.map(p=>[p.id,p])),day=asDay(A,d),O=A[d]||{};let dir=0,ind=0,cv=0,nd=0,ni=0,nv=0;const I={},Q={};
     day.forEach(([pid,o])=>{const p=pm.get(pid),v=asHH(o);if(!p||!v)return;if(asSub(p)){cv+=v;nv++;return}
@@ -5354,7 +5355,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
     const cur=(A[d]||{})._cq||{},opts=sel=>`<option value="">Sin tarea</option><optgroup label="Programadas ese día">${run.map(t=>`<option value="${t.id}" ${+sel===t.id?'selected':''}>${t.id} · ${esc(t.n)}</option>`).join('')}</optgroup><optgroup label="Otras tareas de la carta interna">${oth.map(t=>`<option value="${t.id}" ${+sel===t.id?'selected':''}>${t.id} · ${esc(t.n)}</option>`).join('')}</optgroup>`;
     openM(`<div class="gc-head"><h3>Tareas de las cuadrillas · ${fdl(d)}</h3></div><p class="note">Una tarea por cuadrilla: todas las HH directas de esa cuadrilla van a esa tarea. Las cuadrillas se arman en cada persona (✎ → Cuadrilla).${prev&&!Object.keys(cur).length?' Viene propuesto lo del último día asignado: revisa y guarda.':''}</p>
       <table class="astab rep"><thead><tr><th>Cuadrilla</th><th style="width:70px">HH</th><th style="width:45%">Tarea</th></tr></thead><tbody>${R.cqs.map(c=>{const k=c.q||'_',v=cur[k]||(!Object.keys(cur).length&&prev?prev[k]:'')||'';return`<tr><td><b>${c.q?'Cuadrilla '+esc(c.sup):'Sin cuadrilla'}</b><br><small class="note">${esc(c.nm.join(', '))}</small></td><td><b>${n1(c.hh)}</b></td><td><select data-cq="${k}" style="width:100%">${opts(v)}</select></td></tr>`}).join('')}</tbody></table>
-      <label class="small" style="display:flex;gap:6px;align-items:center;margin:10px 0"><input type="checkbox" id="cqAll"> Aplicar las mismas tareas a los días de este mes que aún no tienen tareas asignadas</label>
+      <label style="display:flex;gap:8px;align-items:center;justify-content:flex-start;margin:12px 0;font-size:13px;width:auto"><input type="checkbox" id="cqAll" style="width:auto;margin:0;flex:none"> Aplicar las mismas tareas a los días de este mes que aún no tienen tareas asignadas</label>
       <div class="pgbt"><button class="lnk" id="cqDet">Repartir HH por tarea en detalle…</button><span style="flex:1"></span><button class="btn" onclick="window.closeM()">Cancelar</button><button class="btn pri" id="cqOk">Guardar</button></div>`,{wide:true,after:()=>{
       $('cqOk').onclick=()=>{const o={};document.querySelectorAll('[data-cq]').forEach(s0=>{if(s0.value)o[s0.dataset.cq]=+s0.value});const all=$('cqAll').checked;closeM();
         if(all){const A2=asA(),pre=d.slice(0,8);let n=0;Object.keys(A2).filter(k=>k.startsWith(pre)&&k!==d&&asDay(A2,k).length&&!(A2[k]._cq&&Object.keys(A2[k]._cq).length)&&!(A2[k]._rep&&Object.keys(A2[k]._rep).length)).forEach(k=>{A2[k]._cq=Object.assign({},o);n++});jset(ASK,A2);toast(n?'Tareas aplicadas también a '+n+' día'+(n>1?'s':''):'No había otros días sin asignar')}
