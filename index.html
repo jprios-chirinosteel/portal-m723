@@ -385,6 +385,14 @@ details.raw[open] summary{margin-bottom:12px}
 
 .mpm-back{position:fixed;inset:0;background:rgba(15,23,20,.38);z-index:100;animation:mfade .15s}.mpm-back.light{background:transparent;pointer-events:none}
 .mpm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,94vw);max-height:92vh;overflow:auto;background:var(--surface);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.30);z-index:101;padding:14px 22px 22px;animation:mpop .18s}
+.edpv{display:grid;grid-template-columns:minmax(260px,34%) 1fr;gap:12px;height:calc(92vh - 290px);min-height:340px}
+.edpt{overflow:auto;border:1px solid var(--line,#ddd);border-radius:10px;padding:6px}.edpr{border:1px solid var(--line,#ddd);border-radius:10px;overflow:auto;display:flex;flex-direction:column;background:#fff}
+.edpd summary{cursor:pointer;padding:6px 4px;font-weight:600;font-size:13px}.edpd summary small,.edpf small{color:#888;font-weight:400;margin-left:4px}
+.edpf{display:block;width:100%;text-align:left;border:0;background:none;padding:5px 8px 5px 22px;font-size:12.5px;border-radius:6px;cursor:pointer;color:inherit}.edpf:hover{background:#eef3fb}.edpf.on{background:#DDEBF7;font-weight:600}
+.edst{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:50%;font-size:11px;background:#fde7d3;color:#b45309}.edst.ok{background:#e3f2e5;color:#2e7d32}
+.edph{padding:8px 12px;font-size:12px;font-weight:600;border-bottom:1px solid #eee;color:#1F3864}.edpr iframe{flex:1;border:0;width:100%;min-height:400px}.edpr img{max-width:100%;max-height:100%;object-fit:contain;margin:auto;display:block}.edpr pre{padding:12px;white-space:pre-wrap}
+.edpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:12px}.edpg a{cursor:pointer;border:1px solid #e5e5e5;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:#fafafa}.edpg img{height:110px;width:100%;object-fit:cover;margin:0}.edpg .pdf{height:110px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#c62828;background:#fdecea}.edpg small{padding:4px 6px;font-size:10.5px;color:#555;word-break:break-all}
+@media(max-width:800px){.edpv{grid-template-columns:1fr;height:auto}.edpr{min-height:420px}}
 .mpm.wide{width:min(1500px,95vw);height:92vh;max-height:92vh}.mpm.side{left:auto;right:18px;top:18px;bottom:18px;transform:none;width:min(680px,48vw);height:auto;max-height:none;animation:mslide .2s}
 @keyframes mfade{from{opacity:0}}@keyframes mpop{from{opacity:0;transform:translate(-50%,-47%)}}@keyframes mslide{from{opacity:0;transform:translateX(30px)}}
 .mpm-top{display:flex;gap:6px;align-items:center;position:sticky;top:-14px;background:var(--surface);padding:6px 0;z-index:2}
@@ -1301,7 +1309,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 09:07</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 10:04</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -2918,7 +2926,7 @@ body{background:var(--bg)!important}
     const trow=(lab,o,cls)=>`<tr class="edt ${cls||''}"><td class="l" colspan="2"><b>${lab}</b></td><td class="n"><b>${clp(o.tot)}</b></td><td>${pcell(o.tot?o.va/o.tot:0)}</td><td></td><td class="n"><b>${clp(o.ve)}</b></td><td>${pcell(o.tot?(o.va+o.ve)/o.tot:0)}</td><td colspan="3"></td></tr>`;
     const st=EDST[E.st]||EDST.borrador;
     let h=head(IC.p,'Estados de pago','Formato CMPC sobre la Lista A del contrato. Escribe el % de cada partida en este EDP; los valores, gastos generales, utilidad y totales se calculan solos. Cada partida muestra si su respaldo está completo.',
-      `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="edX">Excel formato CMPC</button><button class="btn pri" id="edZ">Carpeta EDP (.zip)</button></div>`)+tabs;
+      `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="edX">Excel formato CMPC</button><button class="btn" id="edV">Vista previa carpeta</button><button class="btn pri" id="edZ">Carpeta EDP (.zip)</button></div>`)+tabs;
     h+=TB([['Estado de pago',`<div class="tchips">${S.E.map(e=>`<button class="${e.n===S.cur?'on':''}" data-edn="${e.n}" style="--c:${(EDST[e.st]||EDST.borrador)[1]}">EDP ${e.n}</button>`).join('')}${can?'<button data-edn="new" title="Nuevo estado de pago">+ Nuevo</button>':''}</div>`],
       ['Fecha de corte',`<input class="tdate" type="date" id="edC" value="${E.corte}" ${dis}>`],['Ver',tSeg([['all','Todas las partidas'],['cob','Solo con avance para cobrar']],EDFL,'edfl')],['Estado',`<select id="edSt" ${can?'':'disabled'}>${Object.entries(EDST).map(([k,v])=>`<option value="${k}" ${E.st===k?'selected':''}>${v[0]}</option>`).join('')}</select>`],'>', can?['',`<button class="btn sm" id="edAdd" title="Agregar una partida nueva o adicional">+ Agregar ítem</button>`]:null,can&&E.st!=='aprobado'?['',`<button class="btn sm" id="edAuto" title="Llena cada partida con el avance que registra el portal al corte, menos lo ya cobrado">Usar avance del portal</button>`]:null]);
     h+=`<div class="mp-grid mp-g4"><div class="mc"><div class="lab">Este estado de pago</div><div class="big">${clp(M.T.ve)}</div><div class="txt">EDP ${E.n} · corte ${fd(E.corte)} · <span style="color:${st[1]};font-weight:700">${st[0]}</span></div></div>
@@ -2942,7 +2950,7 @@ body{background:var(--bg)!important}
     c.querySelectorAll('[data-edv]').forEach(b=>b.onclick=()=>edpView(b.dataset.edv,M,SRC));
     c.querySelectorAll('[data-edfl]').forEach(b=>b.onclick=()=>{EDFL=b.dataset.edfl;edpPage()});
     c.querySelectorAll('[data-ede]').forEach(b=>b.onclick=()=>edpEdit(b.dataset.ede,M));const ad=$('edAdd');if(ad)ad.onclick=()=>edpEdit(null,M);
-    $('edX').onclick=()=>edpXls(S);$('edZ').onclick=()=>edpZip(S)}
+    $('edX').onclick=()=>edpXls(S);$('edZ').onclick=()=>edpZip(S);$('edV').onclick=()=>edpPrev(S)}
   function edpEdit(code,M){const S=edpS(),r=code?(M.leaf.find(x=>(x.code||x.it)===code)||M.ind.find(x=>x.code===code)):null,isX=!!(r&&r.add),A=LA();
     const orig=r&&!isX?(code.startsWith('I')?(()=>{const z=A.ind.find(i=>'I'+i[0]===code);return{ds:z[1],un:'GL',ca:1,pu:z[2]}})():A.items.find(i=>i.it===code)):null;
     openM(`<div class="gc-head"><h3>${r?'Modificar ítem '+esc(r.it):'Agregar ítem'}</h3></div>
@@ -2992,7 +3000,7 @@ body{background:var(--bg)!important}
     Sh.box(r,3,r,last,'Valores al corte, generados desde el portal de obra M-723. Gastos generales y utilidad en proporción al costo directo + indirecto.',{i:1,sz:9,c:'595959'});
     const blob=B.build(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`EDP_${S.cur}_M-723_${S.E.find(e=>e.n===S.cur).corte}.xlsx`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('Excel del EDP descargado')}
   /* carpeta EDP: una subcarpeta por partida cobrada en este EDP, con medición, protocolos y fotos */
-  async function edpZip(S){const M0=edpModel(S),E=M0.E;toast('Armando la carpeta del EDP…');
+  async function edpBuild(S){const M0=edpModel(S),E=M0.E;
     const safe=s=>String(s).replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,' ').slice(0,60).trim();
     const root=`EDP-${String(E.n).padStart(2,'0')}_corte-${E.corte}/`,files=[],rowsR=[];let all=[];try{all=await fList()}catch(e){}
     const css='body{font-family:Calibri,Arial,sans-serif;margin:24px;color:#1f1f1f}h1{font-size:18px;color:#1F3864}table{border-collapse:collapse;width:100%;font-size:12px}th,td{border:1px solid #ccc;padding:5px 7px;text-align:left}th{background:#DDEBF7}.ok{color:#2e7d32;font-weight:700}.w{color:#b45309;font-weight:700}';
@@ -3003,11 +3011,38 @@ body{background:var(--bg)!important}
         files.push([dir+'2_Protocolos.html',`<!doctype html><meta charset="utf-8"><style>${css}</style><h1>Protocolos · ${esc(r.it)} ${esc(r.ds)}</h1><table><tr><th>Elemento</th><th>Puntos del protocolo</th></tr>${pr}</table>`])}
       else files.push([dir+'2_Respaldo_a_adjuntar.txt',`Adjuntar en esta carpeta: ${s.src}`]);
       const ph=all.filter(o=>s.fk.includes(o.fk)&&(!o.d||o.d<=E.corte));let i=0;
-      for(const o of ph){try{let u8=null;if(o.b)u8=await blobU8(o.b);else if(o.url)u8=new Uint8Array(await (await fetch(o.url)).arrayBuffer());if(u8){i++;files.push([dir+'3_Fotos/'+String(i).padStart(3,'0')+'_'+(o.d||'')+'.jpg',u8])}}catch(e){}}
-      rowsR.push(`<tr><td>${esc(r.code?'Ind. '+r.it:r.it)}</td><td>${esc(r.ds)}</td><td>${pct1(r.pe)}</td><td>${clp(r.ve)}</td><td>${pct1(r.pa+r.pe)}</td><td>${s.prot&&s.prot[1]?s.prot[0]+'/'+s.prot[1]:'—'}</td><td>${i}</td><td class="${x.st==='ok'?'ok':'w'}">${x.st==='ok'?'Completo':x.st==='manual'?'Adjuntar: '+esc(s.src):'Falta respaldo'}</td></tr>`)}
+      for(const o of ph){try{let u8=null;if(o.b)u8=await blobU8(o.b);else if(o.url)u8=new Uint8Array(await (await fetch(o.url)).arrayBuffer());if(u8){i++;const ty=(o.b&&o.b.type)||o.ty||'',ext=/pdf/.test(ty)||/\.pdf$/i.test(o.n||'')?'pdf':/png/.test(ty)?'png':'jpg',tg=String(o.tg||'').replace(/^cp:/,'').replace(/[\\/:*?"<>|]/g,'-').slice(0,40);files.push([dir+'3_Fotos_y_documentos/'+String(i).padStart(3,'0')+'_'+(o.d||'')+(tg&&tg!=='av'?'_'+tg:'')+'.'+ext,u8])}}catch(e){}}
+      (files.st=files.st||{})[dir]=x.st==='ok'?'ok':x.st==='manual'?'man':'falta';rowsR.push(`<tr><td>${esc(r.code?'Ind. '+r.it:r.it)}</td><td>${esc(r.ds)}</td><td>${pct1(r.pe)}</td><td>${clp(r.ve)}</td><td>${pct1(r.pa+r.pe)}</td><td>${s.prot&&s.prot[1]?s.prot[0]+'/'+s.prot[1]:'—'}</td><td>${i}</td><td class="${x.st==='ok'?'ok':'w'}">${x.st==='ok'?'Completo':x.st==='manual'?'Adjuntar: '+esc(s.src):'Falta respaldo'}</td></tr>`)}
     files.unshift([root+'00_Resumen_respaldos.html',`<!doctype html><meta charset="utf-8"><style>${css}</style><h1>Contrato M-723 · Estado de pago N° ${E.n}</h1><p>Corte ${fd(E.corte)} · Chirino Steel · Este EDP ${clp(M0.T.ve)} · Acumulado ${pct1(M0.T.tot?(M0.T.va+M0.T.ve)/M0.T.tot:0)}</p><table><tr><th>Ítem</th><th>Descripción</th><th>% este EDP</th><th>Valor</th><th>% acumulado</th><th>Protocolos</th><th>Fotos</th><th>Respaldo</th></tr>${rowsR.join('')}</table><p style="font-size:11px;color:#666">Generado desde el portal de obra M-723. Cada carpeta: 1 medición · 2 protocolos · 3 fotos.</p>`]);
+    return{root,files,L,E,M0,rowsR}}
+  async function edpZip(S,B){if(!B){toast('Armando la carpeta del EDP…');B=await edpBuild(S)}const{root,files,L}=B;
     if(!L.length){toast('Este EDP no tiene partidas con % cobrado');return}
     const b=new Blob([zip(files)],{type:'application/zip'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=root.slice(0,-1)+'.zip';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);toast('Carpeta del EDP descargada')}
+
+  async function edpPrev(S){toast('Armando la vista previa…');const B=await edpBuild(S),{root,files,L,E}=B;
+    if(!L.length){toast('Este EDP no tiene partidas con % cobrado');return}
+    const U=[],mime=n=>/\.pdf$/.test(n)?'application/pdf':/\.png$/.test(n)?'image/png':/\.jpe?g$/.test(n)?'image/jpeg':/\.html$/.test(n)?'text/html;charset=utf-8':'text/plain;charset=utf-8';
+    const url=f=>f.u||(f.u=(U.push(URL.createObjectURL(new Blob([f[1]],{type:mime(f[0])}))),U[U.length-1]));
+    const sz=f=>{const n=f[1] instanceof Uint8Array?f[1].length:new TextEncoder().encode(f[1]).length;return n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB'};
+    const tot=files.reduce((a,f)=>a+(f[1] instanceof Uint8Array?f[1].length:f[1].length),0);
+    const G={};files.forEach((f,i)=>{const p=f[0].slice(root.length),k=p.includes('/')?p.split('/')[0]:'';(G[k]=G[k]||[]).push(i)});
+    const nF=files.filter(f=>/\.(jpg|png|pdf)$/.test(f[0])).length,ST=files.st||{},nW=Object.values(ST).filter(v=>v!=='ok').length;
+    const fi=n=>/\.pdf$/.test(n)?'📄':/\.(jpg|png)$/.test(n)?'🖼':/\.html$/.test(n)?'📋':'📝';
+    const tree=Object.keys(G).map(k=>{if(!k)return G[k].map(i=>`<button class="edpf" data-pf="${i}">${fi(files[i][0])} ${esc(files[i][0].slice(root.length))}</button>`).join('');
+      const st=ST[root+k+'/'],ph=G[k].filter(i=>/3_Fotos/.test(files[i][0])).length;
+      return`<details class="edpd"${st&&st!=='ok'?' open':''}><summary><span class="edst ${st||''}">${st==='ok'?'✓':'!'}</span> ${esc(k)} <small>${G[k].length} arch. · ${ph} fotos/doc.</small></summary>${G[k].map(i=>`<button class="edpf" data-pf="${i}">${fi(files[i][0])} ${esc(files[i][0].slice(root.length+k.length+1))} <small>${sz(files[i])}</small></button>`).join('')}${ph?`<button class="edpf" data-pg="${esc(k)}">🖼 Ver fotos y documentos juntos</button>`:''}</details>`}).join('');
+    openM(`<div class="gc-head"><h3>Vista previa · ${esc(root.slice(0,-1))}.zip</h3></div>
+      <div class="mp-grid mp-g3" style="margin-bottom:10px"><div class="mc"><div class="lab">Partidas</div><div class="big">${L.length}</div><div class="txt">carpetas en el zip</div></div><div class="mc"><div class="lab">Fotos y documentos</div><div class="big">${nF}</div><div class="txt">${(tot/1048576).toFixed(1)} MB en total</div></div><div class="mc ${nW?'warn':''}"><div class="lab">Respaldo incompleto</div><div class="big">${nW}</div><div class="txt">${nW?'partidas marcadas con !':'todo completo'}</div></div></div>
+      <div class="edpv"><div class="edpt">${tree}</div><div class="edpr" id="edpR"></div></div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button class="btn" data-mx2>Cerrar</button><button class="btn pri" id="edpDl">Descargar .zip</button></div>`,{wide:true,onclose:()=>U.forEach(u=>URL.revokeObjectURL(u))});
+    const R=$('edpR'),bx=R.closest('.mpm');
+    const show=i=>{const f=files[i],n=f[0];bx.querySelectorAll('.edpf').forEach(b=>b.classList.toggle('on',b.dataset.pf==String(i)));
+      R.innerHTML=`<div class="edph">${esc(n.slice(root.length))}</div>`+(/\.(jpg|png)$/.test(n)?`<img src="${url(f)}">`:/\.(pdf|html)$/.test(n)?`<iframe src="${url(f)}"></iframe>`:`<pre>${esc(f[1])}</pre>`)};
+    bx.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>show(+b.dataset.pf));
+    bx.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>{const k=b.dataset.pg,ix=G[k].filter(i=>/3_Fotos/.test(files[i][0]));bx.querySelectorAll('.edpf').forEach(x=>x.classList.toggle('on',x===b));
+      R.innerHTML=`<div class="edph">${esc(k)} · ${ix.length} fotos y documentos</div><div class="edpg">${ix.map(i=>{const n=files[i][0];return`<a data-pf2="${i}">${/\.pdf$/.test(n)?'<span class="pdf">PDF</span>':`<img src="${url(files[i])}">`}<small>${esc(n.split('/').pop())}</small></a>`}).join('')}</div>`;
+      R.querySelectorAll('[data-pf2]').forEach(a=>a.onclick=()=>show(+a.dataset.pf2))});
+    bx.querySelector('[data-mx2]').onclick=closeM;$('edpDl').onclick=()=>edpZip(S,B);show(G[''][0])}
 
   function eepp(){if(EPV==='edp'){edpPage();return}eeppProy();const sec=$('p-eepp'),hd=sec.querySelector('.head, .mp-head, header');const t=document.createElement('div');t.innerHTML=TB([['Ver',tSeg([['edp','Estado de pago CMPC'],['proy','Proyección mensual']],EPV,'epv')]]);(hd?hd.after(t.firstElementChild):sec.prepend(t.firstElementChild));wireEpv()}
   function eeppProy(){
