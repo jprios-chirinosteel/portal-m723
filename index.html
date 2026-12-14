@@ -387,6 +387,9 @@ details.raw[open] summary{margin-bottom:12px}
 .mpm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(980px,94vw);max-height:92vh;overflow:auto;background:var(--surface);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.30);z-index:101;padding:14px 22px 22px;animation:mpop .18s}
 .hfrt{border:1px solid var(--line,#ddd);border-radius:10px;max-height:280px;overflow:auto;margin-top:4px}.hfrh,.hfrr{display:grid;grid-template-columns:28px 1fr 90px 90px 60px;gap:8px;align-items:center;padding:4px 10px}.hfrh{position:sticky;top:0;background:var(--bg2,#f4f6f5);font-size:11px;font-weight:700;color:#666}.hfrr{border-top:1px solid #eee;font-size:13px}.hfrr input[type=number]{padding:4px 6px}.hfrr.off{opacity:.45}.hfrr em{font-size:11px;color:#b45309;font-style:normal}.hfrr b{text-align:right}.frm label.hfsat{display:flex;flex-direction:row;align-items:center;gap:8px;grid-column:1/-1;font-weight:600}.frm label.hfsat input{width:auto;margin:0}
 .asci{font-style:normal;color:#b45309;font-weight:600}.ascd{font-style:normal;color:#2e7d32;font-weight:600}.astab.rep tr.grp td{text-align:left!important;background:var(--bg2,#f1f4f2);font-weight:700;font-size:12px}.astab.rep tr.asun td{color:#b45309}.asbig small{font-size:11px;color:var(--muted,#777);font-weight:500}
+.pghs{border:0;background:none;font:inherit;color:inherit;cursor:pointer;text-decoration:underline dotted;padding:0}.pghs:hover{color:var(--accent,#1D8649)}
+.hhbar{height:8px;background:#eef2ef;border-radius:4px;overflow:hidden}.hhbar i{display:block;height:100%;background:#1D8649;border-radius:4px}.hhtt td{vertical-align:top}.hhdt{font-size:11.5px;color:#555}.hhdt b{color:#222;margin-left:4px}
+.hhpt th,.hhpt td{white-space:nowrap;font-size:12px;padding:4px 6px}.hhpt td:first-child{white-space:normal;min-width:260px}.hhpt tr.grp td{background:var(--bg2,#f1f4f2);font-weight:700}.hhpt tr[data-hpt]{cursor:pointer}.hhpt tr[data-hpt]:hover{background:#f5f9f6}.hhpt .hhov{color:#c62828;font-weight:700}.hhpt thead th{position:sticky;top:0;background:var(--card,#fff);z-index:1}
 .edchb{cursor:pointer;font:inherit}.edpb{display:block;margin-top:3px}.edpb .lnk{font-size:11.5px;margin-right:8px;white-space:nowrap}
 .edpv{display:grid;grid-template-columns:minmax(260px,34%) 1fr;gap:12px;height:calc(92vh - 290px);min-height:340px}
 .edpt{overflow:auto;border:1px solid var(--line,#ddd);border-radius:10px;padding:6px}.edpr{border:1px solid var(--line,#ddd);border-radius:10px;overflow:auto;display:flex;flex-direction:column;background:#fff}
@@ -1312,7 +1315,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 14:57</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 15:08</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -4608,6 +4611,43 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
   const n1=v=>v==null?'':(Math.round(v*10)/10).toLocaleString('es-CL',{maximumFractionDigits:1});
   const fdd=s=>s?fd(s):'—';
   const wdS=(a,b)=>{a=dn(a);b=dn(b);return a===b?0:a<b?wcount(a,b):-wcount(b,a)};
+
+  /* ---------- detalle de HH gastadas (Desglose de Gantt · interna) ---------- */
+  const hhKids=t=>{const I=PRO.I,i=I.indexOf(t);if(!t.sum)return[t];const o=[];for(let j=i+1;j<I.length&&I[j].lv>t.lv;j++)if(!I[j].sum)o.push(I[j]);return o};
+  const hhMon=d=>d.slice(0,7),hhWk=d=>{const n=dn(d),w=new Date(n*86400000).getUTCDay();return ds(n-((w+6)%7))};
+  const HHMN=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],hhMl=m=>HHMN[+m.slice(5,7)-1]+'-'+m.slice(2,4);
+  function hhOrig(e){if(!e)return'Parte diario civil (repartido)';if(e.src==='asis')return e.ind?'Asistencia · indirectas':'Asistencia · cuadrilla';if(e.lug==='maes')return'Maestranza (cargado a mano)';if(e.lug==='civ'||e.who==='sub')return'Corval (cargado a mano)';return'Faena (cargado a mano)'}
+  function hhEnt(t){const SP=(PGSP||{}).SP;if(!SP)return{E:[],sp:0,rest:0};const K=hhKids(t),E=[];let sp=0;K.forEach(k=>{sp+=SP.T[k.id]||0;(SP.L[k.id]||[]).forEach(([e,v])=>E.push({d:e.d,v,e,t:k}))});const lg=E.reduce((a,x)=>a+x.v,0);return{E,sp,rest:Math.max(0,sp-lg)}}
+  function hhGrp(E,f){const o={};E.forEach(x=>{const k=f(x);o[k]=(o[k]||0)+x.v});return Object.entries(o).sort((a,b)=>a[0].localeCompare(b[0]))}
+  function hhTip(t,sp){const{E,rest}=hhEnt(t);if(!E.length&&!rest)return'';const M=hhGrp(E,x=>hhMon(x.d)),W=hhGrp(E,x=>hhWk(x.d)).slice(-4),D=hhGrp(E,x=>x.d).slice(-5),O=hhGrp(E,x=>hhOrig(x.e)).sort((a,b)=>b[1]-a[1]);
+    return`<b>HH gastadas · ${t.id} · ${esc(t.n)}</b><br><b>${n1(sp)} HH</b>${E.length?`<br><br><b>Por mes:</b> ${M.map(([k,v])=>hhMl(k)+' '+n1(v)).join(' · ')}<br><b>Últimas semanas:</b> ${W.map(([k,v])=>'sem. '+fd(k).slice(0,6)+' '+n1(v)).join(' · ')}<br><b>Últimos días:</b> ${D.map(([k,v])=>fd(k).slice(0,6)+' '+n1(v)).join(' · ')}<br><b>Origen:</b> ${O.map(([k,v])=>k+' '+n1(v)).join(' · ')}`:''}${rest>0.05?`<br>Parte diario civil repartido: ${n1(rest)}`:''}<br><br><i>Clic para ver el detalle diario, semanal y mensual</i>`}
+  let HHV='sem';
+  function hhTask(id){const t=PI[id];if(!t)return;const{E,sp,rest}=hhEnt(t),he=t.sum?heOf(t):heLeaf(t);
+    const draw=()=>{const key=HHV==='dia'?x=>x.d:HHV==='sem'?x=>hhWk(x.d):x=>hhMon(x.d),lab=k=>HHV==='dia'?fdl(k):HHV==='sem'?'Semana del '+fd(k):hhMl(k);
+      const G={};E.forEach(x=>{const k=key(x);(G[k]=G[k]||[]).push(x)});const ks=Object.keys(G).sort().reverse(),mx=Math.max(1,...ks.map(k=>G[k].reduce((a,x)=>a+x.v,0)));
+      const det=L=>{const o={};L.forEach(x=>{const e=x.e,k=hhOrig(e)+(t.sum?' · '+x.t.n:'')+(e.e&&HHV==='dia'?' · '+e.e:'');(o[k]=o[k]||{v:0,p:0});o[k].v+=x.v;if(HHV==='dia')o[k].p+=+e.per||0});return Object.entries(o).sort((a,b)=>b[1].v-a[1].v).map(([k,o])=>`<div>${esc(k)}${o.p?' · '+n0(o.p)+' pers.':''} <b>${n1(o.v)}</b></div>`).join('')};
+      $('hhTb').innerHTML=ks.length?ks.map(k=>{const v=G[k].reduce((a,x)=>a+x.v,0);return`<tr><td style="white-space:nowrap">${lab(k)}</td><td><div class="hhbar"><i style="width:${v/mx*100}%"></i></div></td><td class="r"><b>${n1(v)}</b></td><td class="hhdt">${det(G[k])}</td></tr>`}).join(''):'<tr><td colspan="4" class="note">Sin registros con fecha.</td></tr>';
+      document.querySelectorAll('[data-hhv]').forEach(b=>b.classList.toggle('on',b.dataset.hhv===HHV))};
+    openM(`<div class="gc-head"><h3>HH gastadas · ${t.id} · ${esc(t.n)}</h3></div>
+      <div class="mp-grid mp-g3" style="margin-bottom:10px"><div class="mc"><div class="lab">HH estimadas</div><div class="big">${he?n0(he):'—'}</div></div><div class="mc"><div class="lab">HH gastadas</div><div class="big">${n0(sp)}</div><div class="txt">${he?Math.round(sp/he*100)+'% de lo estimado':''}</div></div><div class="mc"><div class="lab">Registros</div><div class="big">${E.length}</div><div class="txt">${E.length?'del '+fd(E.map(x=>x.d).sort()[0])+' al '+fd(E.map(x=>x.d).sort().pop()):''}</div></div></div>
+      <div class="seg" style="margin-bottom:8px"><button data-hhv="dia">Diario</button><button data-hhv="sem">Semanal</button><button data-hhv="mes">Mensual</button></div>
+      <div style="max-height:52vh;overflow:auto"><table class="ttab hhtt"><thead><tr><th>Período</th><th style="width:28%"></th><th class="r">HH</th><th>Detalle (origen${t.sum?' · tarea':''})</th></tr></thead><tbody id="hhTb"></tbody></table></div>
+      ${rest>0.05?`<p class="note">Además ${n1(rest)} HH del parte diario civil de Corval repartidas por HH cotizadas (sin fecha por tarea).</p>`:''}<p class="note">Asistencia · cuadrilla = HH directas de la asistencia asignadas a esta tarea. Cargado a mano = registros de Control de HH.</p>`,{wide:true,after:()=>{document.querySelectorAll('[data-hhv]').forEach(b=>b.onclick=()=>{HHV=b.dataset.hhv;draw()});draw()}})}
+  let HHPV='sem';
+  function hhPart(){const SP=(PGSP||{}).SP;if(!SP)return;const T=PRO.I.filter(t=>!t.sum&&(SP.T[t.id]||0)>0);
+    const draw=()=>{const key=HHPV==='dia'?d=>d:HHPV==='sem'?hhWk:hhMon;const all=new Set();const R=T.map(t=>{const g={};(SP.L[t.id]||[]).forEach(([e,v])=>{const k=key(e.d);all.add(k);g[k]=(g[k]||0)+v});return{t,g,sp:SP.T[t.id]||0,he:heLeaf(t)}});
+      let P=[...all].sort();const N=HHPV==='dia'?14:HHPV==='sem'?10:12,old=P.slice(0,Math.max(0,P.length-N));P=P.slice(-N);
+      const lab=k=>HHPV==='dia'?fd(k).slice(0,6):HHPV==='sem'?fd(k).slice(0,6):hhMl(k);
+      const area=t=>PKN.find(x=>x[0]===PK(t));const byA={};R.forEach(r=>{const a=(area(r.t)||['g','Otras'])[1];(byA[a]=byA[a]||[]).push(r)});
+      const cell=(r,k)=>{const v=r.g[k]||0;if(!v)return'<td class="r note">·</td>';const L=(SP.L[r.t.id]||[]).filter(([e])=>key(e.d)===k),o={};L.forEach(([e,x])=>{const z=hhOrig(e);o[z]=(o[z]||0)+x});return`<td class="r" data-tt="${esc(`<b>${r.t.id} · ${esc(r.t.n)}</b><br>${HHPV==='sem'?'Semana del '+fd(k):HHPV==='dia'?fdl(k):hhMl(k)}: <b>${n1(v)} HH</b><br>`+Object.entries(o).map(([z,x])=>z+' '+n1(x)).join('<br>'))}">${n1(v)}</td>`};
+      const tot=k=>R.reduce((a,r)=>a+(r.g[k]||0),0);
+      $('hpT').innerHTML=`<thead><tr><th>Partida (tarea de la carta interna)</th><th class="r">Estim.</th>${old.length?'<th class="r">Antes</th>':''}${P.map(k=>`<th class="r">${lab(k)}</th>`).join('')}<th class="r">Total</th><th class="r">Consumo</th></tr></thead><tbody>${Object.entries(byA).map(([a,L])=>`<tr class="grp"><td colspan="${P.length+4+(old.length?1:0)}">${esc(a)}</td></tr>`+L.sort((x,y)=>x.t.id-y.t.id).map(r=>`<tr data-hpt="${r.t.id}"><td><small class="note">${r.t.id} · </small>${esc(r.t.n)}</td><td class="r">${r.he?n0(r.he):'—'}</td>${old.length?`<td class="r">${n1(old.reduce((a,k)=>a+(r.g[k]||0),0))||'·'}</td>`:''}${P.map(k=>cell(r,k)).join('')}<td class="r"><b>${n1(r.sp)}</b></td><td class="r ${r.he&&r.sp>r.he?'hhov':''}">${r.he?Math.round(r.sp/r.he*100)+'%':'—'}</td></tr>`).join('')).join('')}
+        <tr class="sum"><td>Total</td><td class="r">${n0(R.reduce((a,r)=>a+r.he,0))}</td>${old.length?`<td class="r">${n1(old.reduce((a,k)=>a+tot(k),0))}</td>`:''}${P.map(k=>`<td class="r"><b>${n1(tot(k))}</b></td>`).join('')}<td class="r"><b>${n1(R.reduce((a,r)=>a+r.sp,0))}</b></td><td></td></tr></tbody>`;
+      document.querySelectorAll('[data-hpv]').forEach(b=>b.classList.toggle('on',b.dataset.hpv===HHPV));
+      document.querySelectorAll('[data-hpt]').forEach(r=>r.onclick=()=>hhTask(+r.dataset.hpt))};
+    const UN=Object.entries(SP.un||{}),gg=UN.filter(([k])=>/^GG\./.test(k)).reduce((a,[,v])=>a+v,0),un=UN.filter(([k])=>!/^GG\./.test(k)).reduce((a,[,v])=>a+v,0);
+    openM(`<div class="gc-head"><h3>HH gastadas por partida</h3></div><div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><div class="seg"><button data-hpv="dia">Diario (14 días)</button><button data-hpv="sem">Semanal (10 sem.)</button><button data-hpv="mes">Mensual</button></div><span class="note">Pasa el cursor por una celda para ver el origen · clic en una fila para su detalle</span></div>
+      <div style="max-height:62vh;overflow:auto"><table class="ttab hhpt" id="hpT"></table></div>${gg>0.05?`<p class="note">${n1(gg)} HH indirectas (administración, prevención, oficina técnica) van a gastos generales, no a las tareas.</p>`:''}${un>0.05?`<p class="note" style="color:#b45309">${n1(un)} HH directas sin tarea asignada (no aparecen arriba): asígnalas en Asistencia → «Asignar tareas a las cuadrillas».</p>`:''}`,{wide:true,after:()=>{document.querySelectorAll('[data-hpv]').forEach(b=>b.onclick=()=>{HHPV=b.dataset.hpv;draw()});draw()}})}
   /* HH gastadas por tarea: registro de HH (ítem + fecha + lugar) y, en el civil, el parte diario repartido por HH cotizadas */
   function proSpent(){const C=hhcalc(),T={},L={},un={},map={},hl={};
     PRO.I.forEach(o=>(o.src||[]).forEach(s=>(map[s.it]=map[s.it]||[]).push({id:o.id,p:s.p,sh:s.v})));
@@ -4673,7 +4713,8 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
   /* carta interna completa: PRO-002 + detalle de cada fundación según la carta Corval */
   function pgIL(){const L=[];PRO.I.filter(t=>t.id!==1).forEach(t=>{L.push(t);(t.cvd||[]).forEach((c,k)=>L.push({id:'v'+t.id+'.'+k,pid:t.id,cvx:1,lv:t.lv+(c.h?1:(t.cvd.some(x=>x.h)?2:1)),n:c.n,s:c.ps||c.s,f:c.pf||c.f,cs:c.s,cf:c.f,d:wcount(dn(c.ps||c.s)-1,dn(c.pf||c.f)),sum:c.h?1:0,ms:0,r:'Corval'}))});return L}
   let PGX0=0;
-  function pgIntern(){const{SP,V}=proIrows(),L=pgIL(),K=PRO.kpi||{},LI=L.filter(t=>!t.cvx),VV=t=>V[t.id]||{hh:0,sp:0};
+  let PGSP=null;
+  function pgIntern(){const{SP,V}=proIrows();PGSP={SP,V};const L=pgIL(),K=PRO.kpi||{},LI=L.filter(t=>!t.cvx),VV=t=>V[t.id]||{hh:0,sp:0};
     if(!PGX0){PGX0=1;PRO.I.forEach(t=>{if(t.cvd&&t.cvd.length)PGX.add(t.id)})}
     const heT=PRO.I.filter(t=>!t.sum&&t.id!==1).reduce((a,t)=>a+heLeaf(t),0),spT=Object.values(SP.T).reduce((a,v)=>a+v,0)+Object.values(SP.un).reduce((a,v)=>a+v,0),HO=HEO();
     const over=LI.filter(t=>!t.sum&&heLeaf(t)&&VV(t).sp>heLeaf(t)).length,risk=LI.filter(t=>!t.sum&&heLeaf(t)&&VV(t).sp/heLeaf(t)>pEl(t)+.15).length;
@@ -4681,7 +4722,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
     const cols=[['Id',40,t=>t.cvx?'':t.id,'c'],['Tarea',300],['Inicio',66,t=>fd(t.s).slice(0,6),'c'],['Término',72,t=>fd(t.f).slice(0,6),'c'],['Días',50,t=>t.ms?'◆':t.d,'c'],
       ['Recursos',170,t=>t.cvx?'<i class="pgcv">Corval</i>':t.sum||t.ms?'':`<button class="pgrsb" data-pgrs="${t.id}" title="Cambiar o agregar recursos">${PRG().t&&PRG().t[t.id]?'<em title="Editado en el portal">●</em>':''}${esc(rStr(rsOf(t)))||'<i>+ recurso</i>'}</button>`,'pgres'],
       ['HH estimadas',96,t=>t.cvx||t.ms?'':t.sum?`<b>${heOf(t)?n1(heOf(t)):'·'}</b>`:`<button class="pgheb" data-pghe="${t.id}" title="Editar HH estimadas">${HO[t.id]!=null?'<em>●</em>':''}${heLeaf(t)?n1(heLeaf(t)):'+ HH'}</button>`,'r'],
-      ['HH gastadas',92,t=>t.ms||t.cvx?'':VV(t).sp?n1(VV(t).sp):'·','r'],['Consumo',88,t=>t.sum||t.cvx||t.ms?'':cons(heLeaf(t),VV(t).sp,pEl(t)),'c']];
+      ['HH gastadas',92,t=>t.ms||t.cvx?'':VV(t).sp?`<button class="pghs" data-pghs="${t.id}" data-tt="${esc(hhTip(t,VV(t).sp))}">${n1(VV(t).sp)}</button>`:'·','r'],['Consumo',88,t=>t.sum||t.cvx||t.ms?'':cons(heLeaf(t),VV(t).sp,pEl(t)),'c']];
     const CPF=PRO.cpf||{},crit=t=>!t.cvx&&!t.sum&&CPF[t.id]!=null&&CPF[t.id]<=0,hol=t=>!t.cvx&&!t.sum&&CPF[t.id]!=null?(CPF[t.id]<0?'<br><b style="color:#ff8a80">RUTA CRÍTICA · CONFLICTO: con estas fechas la entrega se atrasa '+(-CPF[t.id])+' días hábiles</b>':CPF[t.id]===0?'<br><b style="color:#ff8a80">RUTA CRÍTICA · sin holgura</b>':'<br>Holgura: '+CPF[t.id]+' días hábiles'):'';
     const bars=(t,a,b,sm)=>{const c=crit(t)?'#d32f2f':PKC[PK(t)],tt=`<b>${t.cvx?'Corval · ':t.id+' · '}${esc(t.n)}</b>${hol(t)}<br>${fd(t.s)} → ${fd(t.f)} · ${t.d} días${t.cvx&&t.cs?'<br><i>Dentro de la ventana PRO-002 de la fundación. Carta Corval reprogramada: '+fd(t.cs)+' → '+fd(t.cf)+'</i>':''}${!t.cvx&&rsOf(t).length?'<br>'+esc(rStr(rsOf(t))):''}${t.pr?'<br>Predecesoras: '+esc(t.pr):''}${!t.cvx&&!t.ms&&heOf(t)?'<br>HH estimadas '+n1(heOf(t))+' · gastadas '+n1(VV(t).sp):''}`;
       if(t.ms)return pgMs(a,b,t.s,c,tt);return pgBar(a,b,t.s,t.f,c,(sm?'sum':'')+(t.cvx?' cvd':''),tt)};
@@ -4690,7 +4731,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
     const CPH=(PRO.cpath||[]).map(p=>p.map(i=>PI[i]).filter(Boolean)),cpCard=CPH.length?`<div class="mc pgcp"><div class="dsec">Ruta crítica de la carta interna <span class="note">· tareas sin holgura: si una se atrasa un día, la entrega se atrasa un día · ${CPH.length} cadenas</span><button class="btn sm" id="pgCr" style="margin-left:auto">${PGCR?'Ver toda la carta':'Ver solo la ruta crítica'}</button></div>${CPH.map((p,k)=>`<div class="pgcpr"><b>${k+1}</b>${p.map(t=>`<span title="${esc(t.n)} · ${fd(t.s)} → ${fd(t.f)}">${esc(t.n.replace(/^(Tramos? [^·]+· )/,''))}${(PRO.cpf||{})[t.id]<0?' <em style="color:#b71c1c;font-style:normal;font-weight:700">('+(PRO.cpf||{})[t.id]+' d)</em>':''}<small>${fd(t.s).slice(0,6)}→${fd(t.f).slice(0,6)}</small></span>`).join('<i>→</i>')}</div>`).join('')}</div>`:'';
     return`<div class="kst k4"><div class="k"><span>Completitud mecánica · entrega</span><b>${fd(PI[92]?PI[92].s:K.int_comp)} · ${fd(PI[93]?PI[93].s:K.int_end)}</b><small>${PGV==='i1'?'Rev1 (actualizada al 04-dic-2026) · Rev00: 03-mar · 10-mar':'Según la carta interna PRO-002'}</small></div>
       <div class="k"><span>HH estimadas</span><b>${n0(heT)}</b><small>trabajo de las personas asignadas en la carta (sin equipos)</small></div>
-      <div class="k"><span>HH gastadas</span><b>${n0(spT)}</b><small>${heT?Math.round(spT/heT*100):0}% de lo estimado</small></div>
+      <div class="k"><span>HH gastadas</span><b>${n0(spT)}</b><small>${heT?Math.round(spT/heT*100):0}% de lo estimado · <button class="lnk" id="pgHHd">Ver HH por partida</button></small></div>
       <div class="k ${over||risk?'bad':''}"><span>Tareas para vigilar</span><b>${over+risk}</b><small>${over} sobre lo estimado · ${risk} gastan más rápido de lo que avanza el plazo</small></div></div>
       ${cpCard}
       ${TB([['Área',tSeg(PKN,PGF,'pgf')],['Recurso',`<select class="pgsel" id="pgRsF"><option value="">Todos</option>${RS.map(r=>`<option ${PGRS===r?'selected':''}>${esc(r)}</option>`).join('')}</select>`]])}
@@ -4809,7 +4850,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
     const rsS=sec.querySelector('#pgRsF');if(rsS)rsS.onchange=()=>{PGRS=rsS.value;dg()};
     sec.querySelectorAll('[data-pga]').forEach(b=>b.onclick=()=>{PGX.clear();if(b.dataset.pga==='c')PRO.I.forEach(t=>{if(t.lv===1&&t.sum)PGX.add(t.id)});dg()});
     sec.querySelectorAll('[data-pgx]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=+b.dataset.pgx;PGX.has(k)?PGX.delete(k):PGX.add(k);dg()});
-    sec.querySelectorAll('[data-pgrs]').forEach(b=>b.onclick=e=>{e.stopPropagation();hideTT();pgRsPop(b)});sec.querySelectorAll('[data-pghe]').forEach(b=>b.onclick=e=>{e.stopPropagation();hideTT();pgHePop(b)});if((PGV==='i'||PGV==='i1'))sec.querySelectorAll('.pgr.ck').forEach(r=>r.onclick=()=>{hideTT();const t=/^\d+$/.test(r.dataset.pg)?PI[+r.dataset.pg]:null;if(t&&!t.sum)openPg(t.id)});
+    sec.querySelectorAll('[data-pgrs]').forEach(b=>b.onclick=e=>{e.stopPropagation();hideTT();pgRsPop(b)});sec.querySelectorAll('[data-pghe]').forEach(b=>b.onclick=e=>{e.stopPropagation();hideTT();pgHePop(b)});sec.querySelectorAll('[data-pghs]').forEach(b=>b.onclick=e=>{e.stopPropagation();hideTT();hhTask(+b.dataset.pghs)});{const hd=$('pgHHd');if(hd)hd.onclick=()=>hhPart()}if((PGV==='i'||PGV==='i1'))sec.querySelectorAll('.pgr.ck').forEach(r=>r.onclick=()=>{hideTT();const t=/^\d+$/.test(r.dataset.pg)?PI[+r.dataset.pg]:null;if(t&&!t.sum)openPg(t.id)});
     const al=sec.querySelector('.pgalert');if(al)al.onclick=()=>go(al.dataset.go||'exig');
     xBind('pgX',{g:()=>pgPrintW(PGV==='c1'?'c1':undefined),p:()=>pgProjectW(PGV==='c1'?'c1':undefined)})}
   function hsl(L){return`<dl class="hsl">${L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`}
@@ -5225,7 +5266,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
   let HHLc={};
   function HHL(){const A=S.hhlog||[],raw=localStorage.getItem(ASK)||'';if(HHLc.A===A&&HHLc.n===A.length&&HHLc.raw===raw&&HHLc.pi===PI)return HHLc.v;
     let AS={};try{AS=JSON.parse(raw||'{}')}catch(e){}const days=Object.keys(AS).filter(d=>/^\d{4}-/.test(d)&&asDay(AS,d).some(([,o])=>asHH(o)>0)),DS=new Set(days),V=[];
-    days.forEach(d=>{const R=asRep(d,AS),hp=R.nd?Math.round(R.dir/R.nd*10)/10:0;R.L.forEach(o=>{if(!o.hh)return;const id=o.t.id;V.push({id:'as:'+d+':'+id,d,who:'cs',lug:'fae',tipo:'dia',act:'P'+id,actn:o.t.n,it:itOf('P'+id),e:'Según asistencia · directas asignadas',hhT:o.hh,per:hp?Math.max(1,Math.round(o.hh/hp)):0,h:hp,src:'asis'})});
+    days.forEach(d=>{const R=asRep(d,AS),hp=R.nd?Math.round(R.dir/R.nd*10)/10:0;R.L.forEach(o=>{if(!o.hh)return;const id=o.t.id;V.push({id:'as:'+d+':'+id,d,who:'cs',lug:'fae',tipo:'dia',act:'P'+id,pt:+id,actn:o.t.n,it:itOf('P'+id),e:'Según asistencia · directas asignadas',hhT:o.hh,per:hp?Math.max(1,Math.round(o.hh/hp)):0,h:hp,src:'asis'})});
       if(R.un>0)V.push({id:'as:'+d+':un',d,who:'cs',lug:'fae',tipo:'dia',act:'',actn:'Directas sin tarea asignada',it:'',e:'Según asistencia · falta asignar a tareas',hhT:R.un,per:hp?Math.max(1,Math.round(R.un/hp)):0,h:hp,src:'asis',una:1});
       R.I.forEach(g=>V.push({id:'as:'+d+':'+g.c,d,who:'cs',lug:'fae',tipo:'dia',act:'',actn:'Indirectas · '+g.n,it:g.c,e:'Según asistencia · personal indirecto',hhT:g.hh,per:0,h:0,src:'asis',ind:1}))});
     const v=A.filter(e=>!(DS.has(e.d)&&(e.lug||(e.who==='sub'?'civ':'fae'))==='fae')).concat(V);HHLc={A,n:A.length,raw,pi:PI,v,ds:DS};return v}
