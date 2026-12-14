@@ -1316,7 +1316,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 16:45</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 17:06</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -3010,7 +3010,7 @@ body{background:var(--bg)!important}
   const edpImg=(blob,max)=>new Promise(res=>{try{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const k=Math.min(1,(max||900)/Math.max(im.naturalWidth,im.naturalHeight)),W=Math.max(1,Math.round(im.naturalWidth*k)),H=Math.max(1,Math.round(im.naturalHeight*k)),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(im,0,0,W,H);URL.revokeObjectURL(u);c.toBlob(async b=>res(b?{u:await blobU8(b),w:W,h:H}:null),'image/jpeg',.82)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u}catch(e){res(null)}});
   const edpIsImg=o=>{const ty=(o.b&&o.b.type)||o.mime||'';return /^image\//.test(ty)||(!ty&&!/\.pdf$/i.test(o.fn||''))};
   /* todo lo de cada partida cobrada en este EDP: medición, protocolos, fotos, firma */
-  async function edpItems(S,M0){const E=M0.E;let all=[];try{all=await fList()}catch(e){}const C=carpS();
+  async function edpItems(S,M0){const E=M0.E;let all=[];try{await fSync()}catch(e){}try{all=await fList0()}catch(e){}const C=carpS();
     const L=M0.leaf.map(r=>({code:r.code||r.it,r})).concat(M0.ind.map(r=>({code:r.code,r}))).filter(o=>o.r.pe>0);
     return L.map(({code,r})=>{const s=edpSrc(r.add?'X':code,E.corte,code),x=edpResp(code,r,s),per=s.k==='kg'?2:1,lab={};s.fk.forEach((k,j)=>lab[k]=(s.det[Math.floor(j/per)]||[r.ds])[0]);
       const sg=all.filter(o=>o.fk===edpFk(code,E.n)).sort((a,b)=>a.at<b.at?1:-1)[0]||null,ph=all.filter(o=>s.fk.includes(o.fk)&&(!o.d||o.d<=E.corte)).sort((a,b)=>(a.d||'').localeCompare(b.d||''));
@@ -3825,15 +3825,32 @@ body{background:var(--bg)!important}
   const fMeta=o=>({id:o.cid,cid:o.cid,fk:o.fk,tg:o.tg||'',d:o.d||'',at:o.at||'',by:o.by||'',obs:o.obs||'',mime:o.mime||((o.b&&o.b.type)||''),fn:o.fn||'',path:o.path});
   const fMget=()=>{try{return JSON.parse(localStorage.getItem(FMK)||'[]')||[]}catch(e){return[]}},fMset=M=>jset(FMK,M);
   async function fUp(o){if(!fCloud()||!o.b||o.fk==='terreno'||o.cid)return false;const cid=tid('m'),path='med/'+String(o.fk).replace(/[^\w.-]/g,'_')+'/'+cid+'.'+fExt(o.b);await SBF.up(path,o.b);o.cid=cid;o.path=path;await fPut0(o);const M=fMget();M.push(fMeta(o));fMset(M);return true}
-  let FSP=null,FSYT=0,FSR=null;
+  let FSP=null,FSYT=0,FSR=null,FERR=[],FREP=0;const fErr=m=>{FERR.unshift(new Date().toLocaleTimeString('es-CL')+' · '+m);FERR=FERR.slice(0,6)};
   function fSync(){if(!fCloud())return Promise.resolve();if(FSP)return FSP;const raw=localStorage.getItem(FMK);if(raw===FSR&&Date.now()-FSYT<20000)return Promise.resolve();
-    FSP=(async()=>{const L=await fList0();let up=0;for(const o of L){if(!o.cid&&o.fk!=='terreno'&&o.b){try{if(await fUp(o))up++}catch(e){}}}
+    FSP=(async()=>{const L=await fList0();let up=0;for(const o of L){if(!o.cid&&o.fk!=='terreno'&&o.b){try{if(await fUp(o))up++}catch(e){fErr('No se pudo subir una foto: '+e.message)}}}
       const M=fMget(),C=new Map(M.map(m=>[m.cid,m])),have=new Map(L.filter(o=>o.cid).map(o=>[o.cid,o]));let dn0=0;
-      for(const m of M){const o=have.get(m.cid);if(!o){if(!m.path)continue;try{const b=await SBF.get(m.path);await fAdd0(Object.assign({},m,{b}));dn0++}catch(e){}}else if(o.obs!==m.obs||o.d!==m.d||o.tg!==m.tg){o.obs=m.obs;o.d=m.d;o.tg=m.tg;await fPut0(o)}}
+      for(const m of M){const o=have.get(m.cid);if(!o){if(!m.path)continue;try{const b=await SBF.get(m.path);await fAdd0(Object.assign({},m,{b}));dn0++}catch(e){fErr('No se pudo bajar '+m.path+': '+e.message)}}else if(o.obs!==m.obs||o.d!==m.d||o.tg!==m.tg){o.obs=m.obs;o.d=m.d;o.tg=m.tg;await fPut0(o)}}
       for(const o of L)if(o.cid&&!C.has(o.cid))await fDel0(o.id);
-      FSYT=Date.now();FSR=localStorage.getItem(FMK);if(dn0&&typeof toast==='function')toast(dn0+' foto'+(dn0>1?'s':'')+' nueva'+(dn0>1?'s':'')+' de otros usuarios')})().catch(()=>{}).finally(()=>{FSP=null});return FSP}
-  const fList=async fk=>{try{await fSync()}catch(e){}return fList0(fk)};
-  const fAdd=async o=>{const id=await fAdd0(o);if(o.fk!=='terreno'&&fCloud()){o.id=id;try{await fUp(o)}catch(e){if(typeof toast==='function')toast('Foto guardada en este equipo; se subirá a la nube después ('+e.message+')')}}return id};
+      if(window.MP_REPUSH&&(!FREP||up)){FREP=1;try{const ok=await MP_REPUSH(FMK);if(!ok)fErr('La lista de fotos no se pudo guardar en la nube: '+(window.MP_SYNCST?MP_SYNCST(FMK):''))}catch(e){fErr('Lista de fotos: '+e.message)}}
+      FSYT=Date.now();FSR=localStorage.getItem(FMK);if(dn0){if(typeof toast==='function')toast(dn0+' foto'+(dn0>1?'s':'')+' nueva'+(dn0>1?'s':'')+' de otros usuarios');try{if(!document.querySelector('.mpm')){if(PAGE==='med')med();else if(PAGE==='eepp')eepp()}}catch(e){}}})().catch(e=>fErr(e.message)).finally(()=>{FSP=null});return FSP}
+
+  /* diagnóstico de fotos compartidas */
+  async function fDiag(){const nube=fCloud();let L=[];try{L=await fList0()}catch(e){}const loc=L.filter(o=>o.fk!=='terreno'),sin=loc.filter(o=>!o.cid),M=fMget(),have=new Set(loc.filter(o=>o.cid).map(o=>o.cid)),falta=M.filter(m=>!have.has(m.cid));
+    const raw=localStorage.getItem(FMK),meta=(()=>{try{return JSON.parse(localStorage.getItem('m723_sb_meta')||'{}')}catch(e){return{}}})();
+    openM(`<div class="gc-head"><h3>Fotos compartidas · estado en este equipo</h3></div>
+      <table class="ttab"><tbody>
+      <tr><td>Conectado a la nube (sesión activa)</td><td><b style="color:${nube?'#2e7d32':'#c62828'}">${nube?'Sí':'No'}</b></td></tr>
+      <tr><td>Fotos y documentos guardados en este equipo</td><td><b>${loc.length}</b></td></tr>
+      <tr><td>…de esos, <b>sin subir</b> a la nube</td><td><b style="color:${sin.length?'#c62828':'#2e7d32'}">${sin.length}</b></td></tr>
+      <tr><td>Fotos en la lista compartida (nube)</td><td><b>${M.length}</b></td></tr>
+      <tr><td>…de esas, <b>sin bajar</b> a este equipo</td><td><b style="color:${falta.length?'#c62828':'#2e7d32'}">${falta.length}</b></td></tr>
+      <tr><td>Lista compartida guardada en la nube</td><td><b>${raw==null?'todavía no existe':(window.MP_SYNCST?MP_SYNCST('m723_fmeta'):'—')}</b></td></tr>
+      </tbody></table>
+      ${FERR.length?`<div class="mc" style="margin-top:10px;border-color:#f3b4b4;background:#fff5f5"><b>Últimos errores</b><br><small>${FERR.map(esc).join('<br>')}</small></div>`:'<p class="note" style="margin-top:10px">Sin errores registrados en esta sesión.</p>'}
+      <div class="pgbt" style="margin-top:12px"><span class="note" style="flex:1">Si algo sale en rojo, toma una captura de esta ventana.</span><button class="btn pri" id="fdGo">Sincronizar ahora</button></div>`,{after:()=>{$('fdGo').onclick=async()=>{FSYT=0;FSR=null;FREP=0;$('fdGo').disabled=true;$('fdGo').textContent='Sincronizando…';await fSync();if(window.MP_FLUSH)try{await MP_FLUSH()}catch(e){fErr('No se pudo guardar la lista en la nube: '+e.message)}closeM();fDiag()}}})}
+  window.MP_FDIAG=fDiag;
+  const fList=fk=>{try{fSync()}catch(e){}return fList0(fk)};
+  const fAdd=async o=>{const id=await fAdd0(o);if(o.fk!=='terreno'&&fCloud()){o.id=id;try{await fUp(o)}catch(e){fErr('No se pudo subir: '+e.message);if(typeof toast==='function')toast('Foto guardada en este equipo; se subirá a la nube después ('+e.message+')')}}return id};
   const fDel=async id=>{const L=await fList0(),o=L.find(x=>x.id===id);await fDel0(id);if(o&&o.cid){fMset(fMget().filter(m=>m.cid!==o.cid))}};
   const fPut=async o=>{await fPut0(o);if(o.cid){const M=fMget(),i=M.findIndex(m=>m.cid===o.cid);if(i>=0){M[i]=fMeta(o);fMset(M)}}};
   const fShrink=f=>createImageBitmap(f).then(b=>{const k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.82))});
@@ -3856,7 +3873,7 @@ body{background:var(--bg)!important}
     const C=F.map(r=>Object.assign({z:r},mdCalc(r.key,d))),ob=C.reduce((a,o)=>a+o.G,0)||1,avR=C.reduce((a,o)=>a+o.G*o.r,0)/ob,avP=C.reduce((a,o)=>a+o.G*o.pl,0)/ob;
     const conG=C.filter(o=>o.rows.some(q=>q.x.l.t==='G30')),lib=conG.filter(o=>{const n=carpN(o.z.key);return n.ok===n.n}).length,done=C.filter(o=>o.r>=.999).length;
     const grp={};C.forEach(o=>{const t=dgTr(o.z);(grp[t]=grp[t]||[]).push(o)});
-    c.innerHTML=head('<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>','Tabla de medición','Cada fundación con sus tareas y su peso. Lo que midas aquí llega a la curva de avance y al Gantt. Cada medición se respalda con fotos y la carpeta previa al hormigonado.',xMenu('mdX',[['f','Respaldar fotos','Archivo para pasarlas a otro computador']].concat(MCE()?[['g','Cargar fotos','Desde un respaldo de fotos']]:[]),'Fotos'))+
+    c.innerHTML=head('<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>','Tabla de medición','Cada fundación con sus tareas y su peso. Lo que midas aquí llega a la curva de avance y al Gantt. Cada medición se respalda con fotos y la carpeta previa al hormigonado.',xMenu('mdX',[['s','Estado de fotos compartidas','Ver si las fotos subieron y bajaron de la nube'],['f','Respaldar fotos','Archivo para pasarlas a otro computador']].concat(MCE()?[['g','Cargar fotos','Desde un respaldo de fotos']]:[]),'Fotos'))+
       TB([['Medición de',tSeg([['civ','Obra civil'],['fab','Fabricación'],['mon','Montaje']],MDT,'mdt')]])+TB([['Medición al',`<input class="tdate" type="date" id="mdD" value="${ds(d)}">`],['Ver',tSeg([['av','Avance'],['peso','Ponderación']],MDV,'mdv')],['Peso según',tSeg([['costo','Costo'],['hh','HH']],MDW,'mdw')]])+`
       <div class="kst" style="margin-top:12px"><div class="k ${avR+.02<avP?'warn':'ok'}"><span>Avance ponderado obra civil</span><b>${pct1(avR)}</b><small>Plan a la fecha ${pct1(avP)}</small></div>
         <div class="k"><span>Fundaciones terminadas</span><b>${done} de ${C.length}</b><small>Todas sus tareas al 100%</small></div>
@@ -3871,7 +3888,7 @@ body{background:var(--bg)!important}
     $('mdD').onchange=e=>{MDD=e.target.value?dn(e.target.value):null;med()};
     c.querySelectorAll('[data-mdv]').forEach(b=>b.onclick=()=>{MDV=b.dataset.mdv;med()});c.querySelectorAll('[data-mdw]').forEach(b=>b.onclick=()=>{MDW=b.dataset.mdw;med()});
     c.querySelectorAll('.mdr').forEach(r=>r.onclick=()=>{MDK=r.dataset.mdk;med();scrollTo(0,0)});c.querySelectorAll('[data-mdt]').forEach(b=>b.onclick=()=>{MDT=b.dataset.mdt;MDK=null;med()});
-    xBind('mdX',{f:fExport,g:fImport});
+    xBind('mdX',{f:fExport,g:fImport,s:()=>fDiag()});
     fList().then(A0=>{const A=A0.filter(p=>p.fk!=='lista'),n={};A.forEach(p=>n[p.fk]=(n[p.fk]||0)+1);const e=$('mdFn');if(e)e.textContent=A.length;c.querySelectorAll('.mdfn').forEach(td=>td.textContent=n[td.dataset.fk]||'')})}
   function medDet(fk,d){const c=$('p-med'),F=CROWS().filter(r=>mdLines(r.key).length),i=F.findIndex(r=>r.key===fk),r=F[i];if(!r){MDK=null;med();return}
     const C=mdCalc(fk,d),k=mdWk(),TOT=M.L.reduce((a,x)=>a+(x[k]||0),0)||1,cp=carpL(),cs=carpS()[fk]||{},cn=carpN(fk),hasG=C.rows.some(q=>q.x.l.t==='G30'),ed2=MCE(),dgr=dgRows().find(o=>o.key===fk);
@@ -3933,13 +3950,13 @@ body{background:var(--bg)!important}
       const tq=Q.map(r=>`<tr class="mdr" data-fmk="${r.fk}"><td class="l"><b>${esc(r.n)}</b></td><td>${n0(r.w)} HH</td><td>${pct1(r.w/W)}</td>${mdCell((r.v.pre||0)/100)}<td class="mdav">${fmBar(r.r)}</td><td>${protCell('eq',r.fk)}</td><td class="mdfn" data-fk="${r.fk}">·</td></tr>`).join('');
       const tm=(L)=>{const K=sk(L)||1;return L.map(r=>`<tr class="mdr" data-fmk="${r.fk}"><td class="l"><b>${esc(r.n)}</b>${r.o.fr.length&&!r.o.ready?'<small>Fundación no liberada</small>':''}</td><td>${n0(r.kg)} kg</td><td>${pct1(r.kg/K)}</td><td class="mdna">—</td><td class="mdav">${fmBar(r.r)}</td><td>${protCell('mon',r.fk)}</td><td class="mdfn" data-fk="${r.fk}">·</td></tr>`).join('')};
       body=`<tr class="mdg"><td colspan="7">Prearmado, armado y montaje de equipos (silo, filtro y otros)</td></tr>${tq}<tr class="mdg"><td colspan="7">Montaje de estructuras · ${n0(sk(E))} kg</td></tr>${tm(E)}<tr class="mdg"><td colspan="7">Montaje de ductos · ${n0(sk(Du))} kg</td></tr>${tm(Du)}`}
-    c.innerHTML=head('<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>','Tabla de medición',T==='fab'?'Avance de fabricación por conjunto (kg terminados) con su protocolo de calidad y fotos. Es el respaldo para cobrar la fabricación en el estado de pago.':'Prearmado, armado y montaje de equipos, estructuras y ductos, con su protocolo de calidad y fotos. Es el respaldo para cobrar el montaje en el estado de pago.',xMenu('mdX',[['f','Respaldar fotos','Archivo para pasarlas a otro computador']].concat(MCE()?[['g','Cargar fotos','Desde un respaldo de fotos']]:[]),'Fotos'))+tabs+
+    c.innerHTML=head('<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>','Tabla de medición',T==='fab'?'Avance de fabricación por conjunto (kg terminados) con su protocolo de calidad y fotos. Es el respaldo para cobrar la fabricación en el estado de pago.':'Prearmado, armado y montaje de equipos, estructuras y ductos, con su protocolo de calidad y fotos. Es el respaldo para cobrar el montaje en el estado de pago.',xMenu('mdX',[['s','Estado de fotos compartidas','Ver si las fotos subieron y bajaron de la nube'],['f','Respaldar fotos','Archivo para pasarlas a otro computador']].concat(MCE()?[['g','Cargar fotos','Desde un respaldo de fotos']]:[]),'Fotos'))+tabs+
       `<div class="kst" style="margin-top:12px">${kp.map(k=>`<div class="k"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
       <div class="mc pad0" style="overflow-x:auto"><table class="mdt"><thead><tr>${cols.map((h,j)=>`<th class="${j?'':'l'}">${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>
       <p class="note" style="margin-top:10px">${T==='fab'?'El avance sale de los kg terminados del planificador de maestranza; si falta un dato, ingrésalo en el conjunto.':'El avance de equipos sale de Tareas mecánicas y el de estructuras y ductos de Montaje de estructuras; también se puede ingresar aquí.'} Clic en una fila para medir, completar el protocolo y subir fotos.</p>`;
     c.querySelectorAll('[data-mdt]').forEach(b=>b.onclick=()=>{MDT=b.dataset.mdt;MDK=null;med()});
     c.querySelectorAll('[data-fmk]').forEach(r=>r.onclick=()=>{MDK=r.dataset.fmk;med();scrollTo(0,0)});
-    xBind('mdX',{f:fExport,g:fImport});
+    xBind('mdX',{f:fExport,g:fImport,s:()=>fDiag()});
     fList().then(A=>{const n={};A.forEach(p=>n[p.fk]=(n[p.fk]||0)+1);c.querySelectorAll('.mdfn').forEach(td=>td.textContent=n[td.dataset.fk]||'')})}
   /* piezas del planificador por conjunto, con su tramo de la Gantt y su plano */
   const pzOf=i=>{const c=VIS.conj[i],P=PZ()||[];if(!c)return[];return /Tramo norte/.test(c.n)?P.filter(p=>p.proyectoId==='ot4502'):/Ducter/.test(c.n)?P.filter(isDu):P.filter(p=>p.proyectoId==='estructuras'&&(p.notas||'').includes(c.n))};
@@ -6028,16 +6045,17 @@ function merge(r,l,b){if(JS(l)===JS(r))return l;if(JS(l)===JS(b))return r;if(JS(
 async function pullAll(){const rows=await api('/rest/v1/datos?select=clave,valor,version');const BS={};for(const x of rows){if(SYNC.includes(x.clave)&&META[x.clave]&&META[x.clave].h){const v=await iget('base:'+x.clave);if(v!=null&&hsh(v)===META[x.clave].h)BS[x.clave]=v}}rows.forEach(x=>{if(!SYNC.includes(x.clave))return;const s=JSON.stringify(x.valor),cur=localStorage.getItem(x.clave),m=META[x.clave];
     if(cur!=null&&m&&m.h&&hsh(cur)!==m.h){let lv=null;try{lv=JSON.parse(cur)}catch(e){}if(lv){let bv;try{bv=BS[x.clave]!=null?JSON.parse(BS[x.clave]):undefined}catch(e){}const mg=JSON.stringify(merge(x.valor,lv,bv));RS(x.clave,mg);base[x.clave]=s;ver[x.clave]=x.version;return}}
     RS(x.clave,s);base[x.clave]=s;ver[x.clave]=x.version;meta(x.clave)});return rows}
-async function push(k){if(busy[k])return;const cur=localStorage.getItem(k);if(cur==null||cur===base[k])return;busy[k]=1;
+const PERR={};async function push(k){if(busy[k])return;const cur=localStorage.getItem(k);if(cur==null||cur===base[k])return;busy[k]=1;
   try{let val;try{val=JSON.parse(cur)}catch(e){busy[k]=0;return}
     if(ver[k]){const r=await api('/rest/v1/datos?clave=eq.'+encodeURIComponent(k)+'&version=eq.'+ver[k],{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({valor:val,version:ver[k]+1})});
       if(r&&r.length){base[k]=cur;ver[k]=r[0].version;meta(k)}else await conflict(k,val)}
     else{try{const r=await api('/rest/v1/datos',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({clave:k,valor:val,version:1})});base[k]=cur;ver[k]=r[0].version;meta(k)}catch(e){if(e.status===409)await conflict(k,val);else throw e}}
-    lastOk=Date.now()}catch(e){if(e.status===401||e.status===403){if(/JWT|expired/i.test(e.message))await refresh().catch(()=>{});else if(e.status===403||/row-level/i.test(e.message)){base[k]=cur}}}finally{busy[k]=0}}
+    lastOk=Date.now();delete PERR[k]}catch(e){PERR[k]=(e.status?e.status+' ':'')+e.message;if(e.status===401||e.status===403){if(/JWT|expired/i.test(e.message))await refresh().catch(()=>{});else if(e.status===403||/row-level/i.test(e.message)){base[k]=cur}}}finally{busy[k]=0}}
 async function conflict(k,localVal){const r=await api('/rest/v1/datos?select=valor,version&clave=eq.'+encodeURIComponent(k));if(!r.length){ver[k]=0;return}let bv;try{bv=base[k]!=null?JSON.parse(base[k]):undefined}catch(e){}const m=merge(r[0].valor,localVal,bv),s=JSON.stringify(m);
   const u=await api('/rest/v1/datos?clave=eq.'+encodeURIComponent(k)+'&version=eq.'+r[0].version,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({valor:m,version:r[0].version+1})});
-  if(u&&u.length){RS(k,s);base[k]=s;ver[k]=u[0].version;meta(k);if(!(window.MP_ONREMOTE&&MP_ONREMOTE(k)))dirtyRemote=true}else{base[k]=localStorage.getItem(k);ver[k]=r[0].version;console.warn('Sin permiso para guardar '+k)}}
+  if(u&&u.length){RS(k,s);base[k]=s;ver[k]=u[0].version;meta(k);if(!(window.MP_ONREMOTE&&MP_ONREMOTE(k)))dirtyRemote=true}else{base[k]=localStorage.getItem(k);ver[k]=r[0].version;PERR[k]='sin permiso para guardar (revisa el SQL de permisos)';console.warn('Sin permiso para guardar '+k)}}
 async function flush(){for(const k of SYNC)await push(k)}
+window.MP_FLUSH=flush;window.MP_REPUSH=async k=>{delete base[k];await push(k);return!PERR[k]};window.MP_SYNCST=k=>PERR[k]?'Error: '+PERR[k]:(localStorage.getItem(k)===base[k]?'Sí, al día':'Pendiente de subir');
 async function poll(){try{const rows=await api('/rest/v1/datos?select=clave,version');lastOk=Date.now();for(const x of rows){if(!SYNC.includes(x.clave)||busy[x.clave])continue;if(ver[x.clave]&&x.version<=ver[x.clave])continue;const cur=localStorage.getItem(x.clave);
       if(cur==null||cur===base[x.clave]){const r=await api('/rest/v1/datos?select=valor,version&clave=eq.'+encodeURIComponent(x.clave));if(r.length){const s=JSON.stringify(r[0].valor);RS(x.clave,s);base[x.clave]=s;ver[x.clave]=r[0].version;meta(x.clave);if(!(window.MP_ONREMOTE&&MP_ONREMOTE(x.clave)))dirtyRemote=true}}}}catch(e){if(e.status===401)await refresh().catch(()=>{})}}
 /* ---------- usuarios: se crean aquí y quedan creados en Supabase (función admin-usuarios) ---------- */
