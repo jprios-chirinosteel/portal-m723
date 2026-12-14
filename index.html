@@ -1316,7 +1316,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 15:42</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 16:00</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -5356,14 +5356,29 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
     const inner=rm[1],cs=[...inner.matchAll(/<c r="([A-Z]+)\d+"/g)],nx=cs.find(x=>asCN(x[1])>c),off=rm.index+rm[0].indexOf('>')+1+(nx?nx.index:inner.length);return xml.slice(0,off)+mk('')+xml.slice(off)}
 
   async function asTpl(){const el=document.getElementById('asisTpl');if(!el||!el.textContent.trim())throw new Error('Falta la plantilla de asistencia');const b=atob(el.textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return unzip(u)}
+  /* planilla CMPC: agrega filas de personas después de la 36 (copia formato y fórmulas de la fila 12) */
+  function asGrow(x,k){if(k<=0)return x;const L=36;
+    const adj=t=>t.replace(/(\$?)([A-Z]{1,3})(\$?)(\d+)(?::(\$?)([A-Z]{1,3})(\$?)(\d+))?/g,(m,a1,c1,b1,r1,a2,c2,b2,r2)=>{r1=+r1;if(r2==null){return a1+c1+b1+(r1>L?r1+k:r1)}r2=+r2;const n1=r1>L?r1+k:r1,n2=r2>L?r2+k:(r2===L&&r1<L?r2+k:r2);return a1+c1+b1+n1+':'+a2+c2+b2+n2});
+    x=x.replace(/(<f[^>]*>)([^<]*)(<\/f>)/g,(m,a,f,b)=>a+adj(f)+b).replace(/sqref="([^"]*)"/g,(m,q)=>'sqref="'+adj(q)+'"').replace(/<mergeCell ref="([^"]*)"\/>/g,(m,q)=>'<mergeCell ref="'+adj(q)+'"/>').replace(/<dimension ref="([^"]*)"\/>/,(m,q)=>'<dimension ref="'+adj(q)+'"/>').replace(/<f t="shared" ref="([^"]*)"/g,(m,q)=>'<f t="shared" ref="'+adj(q)+'"');
+    /* desplazar filas > 36 */
+    x=x.replace(/<row r="(\d+)"([^>]*)>([\s\S]*?)<\/row>/g,(m,r,at,body)=>{r=+r;if(r<=L)return m;const nr=r+k;return`<row r="${nr}"${at}>${body.replace(/<c r="([A-Z]+)\d+"/g,(z,c)=>`<c r="${c}${nr}"`)}</row>`});
+    const m36=x.match(/<row r="36"([^>]*)>([\s\S]*?)<\/row>/),m12=x.match(/<row r="12"[^>]*>([\s\S]*?)<\/row>/);if(!m36)return x;
+    const F12=[...(m12?m12[1]:'').matchAll(/<c r="([A-Z]+)12"[^>]*><f>([^<]*)<\/f>/g)].map(q=>[q[1],q[2]]);
+    const mg=[...x.matchAll(/<mergeCell ref="([A-Z]+)36:([A-Z]+)36"\/>/g)].map(q=>[q[1],q[2]]);let add='',mAdd='';
+    for(let i=1;i<=k;i++){const rr=L+i;let b=m36[2].replace(/<f[^>]*\/>|<f[^>]*>[^<]*<\/f>/g,'').replace(/<v>[^<]*<\/v>/g,'').replace(/ t="[a-z]+"/g,'').replace(/<c r="([A-Z]+)36"/g,(z,c)=>`<c r="${c}${rr}"`).replace(/(<c [^>]*?)><\/c>/g,'$1/>');
+      b=b.replace(new RegExp(`<c r="B${rr}"([^>]*?)/>`),`<c r="B${rr}"$1><v>${25+i}</v></c>`);
+      F12.forEach(([c,f])=>{const ff=f.replace(/([A-Z]{1,3})12\b/g,`$1${rr}`);b=b.replace(new RegExp(`<c r="${c}${rr}"([^>]*?)/>`),`<c r="${c}${rr}"$1><f>${ff}</f></c>`)});
+      add+=`<row r="${rr}"${m36[1]}>${b}</row>`;mg.forEach(([a,c])=>mAdd+=`<mergeCell ref="${a}${rr}:${c}${rr}"/>`)}
+    x=x.replace(m36[0],m36[0]+add);if(mAdd)x=x.replace(/<mergeCells count="(\d+)">/,(z,n)=>`<mergeCells count="${+n+mg.length*k}">`).replace('</mergeCells>',mAdd+'</mergeCells>');
+    return x}
   async function asExport(Y){const F=await asTpl(),SH=xlSheets(F),A=asA(),P=asP(),pm=new Map(P.map(p=>[p.id,p])),warn=[];
     for(let m=0;m<12;m++){const path=SH[ASMON[m]];if(!path||!F[path])continue;let x=u8s(F[path]);const{M,w0}=asLay(Y,m),nd=new Date(Date.UTC(Y,m+1,0)).getUTCDate(),pre=Y+'-'+String(m+1).padStart(2,'0')+'-';
       x=xSet(x,'D1','ASISTENCIA PERSONAL PROYECTO '+Y);
       for(let w=0;w<5;w++){const c=18+18*w,mon=w0+7*w;x=xSet(x,asCL(c)+'7',mon<=nd+6?'SEMANA '+isoWeek(Y,m,mon):null);for(let k=0;k<(w===4?6:7);k++)x=xSet(x,asCL(c+2*k)+'9',null)}
       Object.entries(M).forEach(([d,c])=>{x=xSet(x,asCL(c)+'9',+d)});
       const days=Object.keys(A).filter(d=>d.startsWith(pre)),used=new Set();days.forEach(d=>asDay(A,d).forEach(([pid,o])=>{if(asHH(o)>0)used.add(pid)}));
-      const rows=P.filter(p=>used.has(p.id));if(rows.length>25)warn.push(`${ASMON[m]}: ${rows.length} personas y la planilla tiene 25 filas; quedaron fuera ${rows.length-25}`);
-      rows.slice(0,25).forEach((p,i)=>{const r=12+i;x=xSet(x,'C'+r,(p.nom||'').toUpperCase());x=xSet(x,'F'+r,(p.ape||'').toUpperCase());x=xSet(x,'I'+r,p.rut||'');x=xSet(x,'L'+r,p.car||'');x=xSet(x,'O'+r,p.tipo||'PRINCIPAL');
+      const rows=P.filter(p=>used.has(p.id));if(rows.length>25)x=asGrow(x,rows.length-25);
+      rows.forEach((p,i)=>{const r=12+i;x=xSet(x,'B'+r,i+1);x=xSet(x,'C'+r,(p.nom||'').toUpperCase());x=xSet(x,'F'+r,(p.ape||'').toUpperCase());x=xSet(x,'I'+r,p.rut||'');x=xSet(x,'L'+r,p.car||'');x=xSet(x,'O'+r,p.tipo||'PRINCIPAL');
         days.forEach(d=>{const o=(A[d]||{})[p.id];if(!o||!asHH(o))return;const c=M[+d.slice(8)];if(!c){warn.push(`${fd(d)} no tiene casilla en la planilla de CMPC (${asNm(p)})`);return}if(+o.h)x=xSet(x,asCL(c)+r,+o.h);if(+o.x)x=xSet(x,asCL(c+1)+r,+o.x)})});
       F[path]=new TextEncoder().encode(x)}
     const b=zip(Object.entries(F)),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Asistencia_Chirino_Steel_'+Y+'.xlsx';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800);
@@ -5372,7 +5387,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
     const SH=xlSheets(F),P=asP(),A=asA(),key=p=>(p.rut||'').replace(/[^0-9kK]/g,'').toUpperCase()||asNm(p).toUpperCase().replace(/\s+/g,' ');let np=0,nd=0;const seen=new Set();
     ASMON.forEach((mn,m)=>{const path=SH[mn];if(!path||!F[path])return;const C=xlCells(u8s(F[path]),SS),Y=+((String(C.D1||'').match(/20\d\d/)||[])[0]||HOY.slice(0,4)),day={};
       for(let w=0;w<5;w++)for(let k=0;k<(w===4?6:7);k++){const c=18+18*w+2*k,v=C[asCL(c)+'9'];if(typeof v==='number'&&v>=1&&v<=31)day[c]=v}
-      const rows=[];for(let r=12;r<=36;r++){const nom=String(C['C'+r]||'').trim();if(!nom)continue;const q={nom,ape:String(C['F'+r]||'').trim(),rut:String(C['I'+r]||'').trim(),car:String(C['L'+r]||'').trim(),tipo:String(C['O'+r]||'PRINCIPAL').trim()||'PRINCIPAL'};
+      const rows=[];for(let r=12;r<=400;r++){const nom=String(C['C'+r]||'').trim();if(!nom)continue;if(/^TOTAL/i.test(nom))break;const q={nom,ape:String(C['F'+r]||'').trim(),rut:String(C['I'+r]||'').trim(),car:String(C['L'+r]||'').trim(),tipo:String(C['O'+r]||'PRINCIPAL').trim()||'PRINCIPAL'};
         let p=P.find(z=>key(z)===key(q));if(!p){p=Object.assign({id:tid('w'),act:true},q);P.push(p);np++}else{['rut','car','tipo','ape'].forEach(k=>{if(q[k]&&!p[k])p[k]=q[k]})}rows.push([r,p])}
       const dates={};Object.entries(day).forEach(([c,d])=>{const ds0=Y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');rows.forEach(([r,p])=>{const h=+C[asCL(+c)+r]||0,x=+C[asCL(+c+1)+r]||0;if(h||x)(dates[ds0]=dates[ds0]||{})[p.id]={h,x}})});
       Object.entries(dates).forEach(([d,o])=>{const k=A[d]&&A[d]._rep;A[d]=o;if(k)A[d]._rep=k;if(!seen.has(d)){seen.add(d);nd++}})});
