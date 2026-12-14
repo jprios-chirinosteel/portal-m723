@@ -1316,7 +1316,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 16:13</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 14-12 16:45</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -3818,8 +3818,24 @@ body{background:var(--bg)!important}
   /* fotos: IndexedDB de este computador */
   let FDBp=null;const FDB=()=>FDBp||(FDBp=new Promise((res,rej)=>{const r=indexedDB.open('m723_fotos',1);r.onupgradeneeded=()=>{const s=r.result.createObjectStore('f',{keyPath:'id',autoIncrement:true});s.createIndex('fk','fk')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
   const ftx=(m,fn)=>FDB().then(db=>new Promise((res,rej)=>{const t=db.transaction('f',m),q=fn(t.objectStore('f'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
-  const fList=fk=>ftx('readonly',s=>fk?s.index('fk').getAll(fk):s.getAll()).catch(()=>[]);
-  const fAdd=o=>ftx('readwrite',s=>s.add(o)),fDel=id=>ftx('readwrite',s=>s.delete(id)),fPut=o=>ftx('readwrite',s=>s.put(o));
+  /* fotos y documentos de medición / EDP: en la web se comparten por la nube (bucket «fotos», carpeta med/) y se guardan en caché local */
+  const fList0=fk=>ftx('readonly',s=>fk?s.index('fk').getAll(fk):s.getAll()).catch(()=>[]);
+  const fAdd0=o=>ftx('readwrite',s=>s.add(o)),fDel0=id=>ftx('readwrite',s=>s.delete(id)),fPut0=o=>ftx('readwrite',s=>s.put(o));
+  const FMK='m723_fmeta',fCloud=()=>!!(window.SBF&&SBF.ok()),fExt=b=>{const t=(b&&b.type)||'';return/pdf/.test(t)?'pdf':/png/.test(t)?'png':'jpg'};
+  const fMeta=o=>({id:o.cid,cid:o.cid,fk:o.fk,tg:o.tg||'',d:o.d||'',at:o.at||'',by:o.by||'',obs:o.obs||'',mime:o.mime||((o.b&&o.b.type)||''),fn:o.fn||'',path:o.path});
+  const fMget=()=>{try{return JSON.parse(localStorage.getItem(FMK)||'[]')||[]}catch(e){return[]}},fMset=M=>jset(FMK,M);
+  async function fUp(o){if(!fCloud()||!o.b||o.fk==='terreno'||o.cid)return false;const cid=tid('m'),path='med/'+String(o.fk).replace(/[^\w.-]/g,'_')+'/'+cid+'.'+fExt(o.b);await SBF.up(path,o.b);o.cid=cid;o.path=path;await fPut0(o);const M=fMget();M.push(fMeta(o));fMset(M);return true}
+  let FSP=null,FSYT=0,FSR=null;
+  function fSync(){if(!fCloud())return Promise.resolve();if(FSP)return FSP;const raw=localStorage.getItem(FMK);if(raw===FSR&&Date.now()-FSYT<20000)return Promise.resolve();
+    FSP=(async()=>{const L=await fList0();let up=0;for(const o of L){if(!o.cid&&o.fk!=='terreno'&&o.b){try{if(await fUp(o))up++}catch(e){}}}
+      const M=fMget(),C=new Map(M.map(m=>[m.cid,m])),have=new Map(L.filter(o=>o.cid).map(o=>[o.cid,o]));let dn0=0;
+      for(const m of M){const o=have.get(m.cid);if(!o){if(!m.path)continue;try{const b=await SBF.get(m.path);await fAdd0(Object.assign({},m,{b}));dn0++}catch(e){}}else if(o.obs!==m.obs||o.d!==m.d||o.tg!==m.tg){o.obs=m.obs;o.d=m.d;o.tg=m.tg;await fPut0(o)}}
+      for(const o of L)if(o.cid&&!C.has(o.cid))await fDel0(o.id);
+      FSYT=Date.now();FSR=localStorage.getItem(FMK);if(dn0&&typeof toast==='function')toast(dn0+' foto'+(dn0>1?'s':'')+' nueva'+(dn0>1?'s':'')+' de otros usuarios')})().catch(()=>{}).finally(()=>{FSP=null});return FSP}
+  const fList=async fk=>{try{await fSync()}catch(e){}return fList0(fk)};
+  const fAdd=async o=>{const id=await fAdd0(o);if(o.fk!=='terreno'&&fCloud()){o.id=id;try{await fUp(o)}catch(e){if(typeof toast==='function')toast('Foto guardada en este equipo; se subirá a la nube después ('+e.message+')')}}return id};
+  const fDel=async id=>{const L=await fList0(),o=L.find(x=>x.id===id);await fDel0(id);if(o&&o.cid){fMset(fMget().filter(m=>m.cid!==o.cid))}};
+  const fPut=async o=>{await fPut0(o);if(o.cid){const M=fMget(),i=M.findIndex(m=>m.cid===o.cid);if(i>=0){M[i]=fMeta(o);fMset(M)}}};
   const fShrink=f=>createImageBitmap(f).then(b=>{const k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.82))});
   let FURL=[];const furl=b=>{const u=URL.createObjectURL(b);FURL.push(u);return u};const frel=()=>{FURL.forEach(u=>URL.revokeObjectURL(u));FURL=[]};
   function fPick(fk,tg,d,after){const i=document.createElement('input');i.type='file';i.accept='image/*';i.multiple=true;i.onchange=async()=>{const fs=[...i.files];if(!fs.length)return;let n=0;
@@ -5923,7 +5939,7 @@ window.MP_ONREMOTE=k=>{try{
 /* ===== Portal M-723 · versión web (Supabase) ===== */
 const CFG={url:"https://rfpzzdefnwqsqflhantz.supabase.co",key:"sb_publishable_RojMEyUtPwRUS1z_0Az7lw_V1xe2BXc"};const BUNDLE_V='9600d73c15',BUCKET='privado',BFILE='datos_privados.json';
 const ORIG=Storage.prototype.setItem,RS=(k,v)=>ORIG.call(localStorage,k,v);
-const SYNC=['cs_avance_civil_v1','m723_prog','m723_mont','m723_mec','m723_carp','m723_carpl','m723_civpos','m723_inf','m723_infh','m723_cxok','m723_cxok_rev2','m723_cxok_rev3','m723_exok','m723_exok4','m723_prohh','m723_prores','m723_sup','m723_fotos','m723_rd','m723_asis','m723_asper','m723_lec','m723_supasg','m723_supst','m723_prohe','m723_bod','m723_edp','chirino_ot4502_v2'];
+const SYNC=['cs_avance_civil_v1','m723_prog','m723_mont','m723_mec','m723_carp','m723_carpl','m723_civpos','m723_inf','m723_infh','m723_cxok','m723_cxok_rev2','m723_cxok_rev3','m723_exok','m723_exok4','m723_prohh','m723_prores','m723_sup','m723_fotos','m723_rd','m723_asis','m723_asper','m723_lec','m723_supasg','m723_supst','m723_prohe','m723_bod','m723_edp','m723_fmeta','chirino_ot4502_v2'];
 const ROLN={admin:'Administrador',gerencia:'Gerencia',maes:'Jefe de maestranza',mont:'Jefe de montaje',civil:'Jefe de obra civil',pendiente:'Pendiente de aprobación'};
 let URL0=CFG.url.indexOf('@@')<0?CFG.url:'',KEY0=CFG.key.indexOf('@@')<0?CFG.key:'';
 try{const c=JSON.parse(localStorage.getItem('m723_sb_cfg')||'{}');if(!URL0&&c.url)URL0=c.url;if(!KEY0&&c.key)KEY0=c.key}catch(e){}
