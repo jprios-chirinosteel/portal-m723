@@ -1321,7 +1321,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 15-12 16:22</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 15-12 16:47</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -2428,7 +2428,7 @@ const MP=(()=>{
     const up=()=>{if(K==='xls'){const n=XR?XR.L.filter(r=>r.on).length:0;$('hfT').innerHTML=`Total a cargar: <b>${n1(val())} HH</b> en ${n} día${n===1?'':'s'}`;return}if(K==='rng'){const n=rdays().filter(d=>rrow(d).on).length;$('hfT').innerHTML=`Total: <b>${n0(rval(),1)} HH</b> en ${n} día${n===1?'':'s'}`;return}$('hfT').innerHTML=`Total: <b>${n0(val(),1)} HH</b>`};
     const act=()=>{const v=$('hfA').value;$('hfN').hidden=v!=='__new';const a=actFind(v);$('hfAw').textContent=a&&a.a?'Programada del '+fd(a.a)+' al '+fd(a.b):'';if(/^P\d+$/.test(v)&&PI[+v.slice(1)]&&!$('hfI').dataset.touched){const t=PI[+v.slice(1)];$('hfI').value=(t.src&&t.src[0]&&t.src[0].it)||''}else if(a&&ACTMAP[v]!==undefined&&!$('hfI').dataset.touched)$('hfI').value=ACTMAP[v]||'';else if(a&&!$('hfI').dataset.touched&&!(v in ACTMAP))$('hfI').value=pre||''};
     const LS=(jget('m723_hhlast',{})||{})[lug];if(LS&&!pre){const sel=(id,v)=>{const x=$(id);if(x&&v&&[...x.options].some(o=>o.value===String(v)))x.value=String(v)};sel('hfA',LS.act);act();sel('hfI',LS.it);if(LS.it)$('hfI').dataset.touched=1;sel('hfTk',LS.tk)}
-    $('hfA').onchange=()=>{act();if(K==='xls')xdraw()};$('hfI').onchange=()=>$('hfI').dataset.touched=1;act();if(LS&&!pre){const x=$('hfI');if(LS.it&&[...x.options].some(o=>o.value===LS.it))x.value=LS.it}
+    $('hfA').onchange=()=>{delete $('hfI').dataset.touched;act();if(K==='xls')xdraw()};$('hfI').onchange=()=>$('hfI').dataset.touched=1;act();if(LS&&!pre){const x=$('hfI');if(LS.it&&[...x.options].some(o=>o.value===LS.it))x.value=LS.it}
     $('hfK').querySelectorAll('button').forEach(b=>b.onclick=()=>{K=b.dataset.v;$('hfK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));draw()});
     $('hfL').querySelectorAll('button').forEach(b=>b.onclick=()=>{openHHFull._sw=1;openHHFull(b.dataset.v)});draw();if(openHHFull._xls){openHHFull._xls=0;const xb=$('hfK').querySelector('[data-v="xls"]');if(xb)xb.click()}
     $('hfOk').onclick=()=>{if(K==='xls'){const ac=$('hfA').value;if(!XR){toast('Elige el archivo Excel de partes');return}if(ac==='__new'){toast('Elige una actividad existente');return}const A=actFind(ac),it=$('hfI').value,tk=$('hfTk')&&$('hfTk').value,tx=$('hfE').value.trim(),es=[];
@@ -4937,6 +4937,12 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
     const blob=B.build(),A2=document.createElement('a');A2.href=URL.createObjectURL(blob);A2.download=`Informe_Semanal_${num}_M723_Chirino_${key}.xlsx`;document.body.append(A2);A2.click();setTimeout(()=>{URL.revokeObjectURL(A2.href);A2.remove()},800);toast('Excel del informe descargado')}
   /* ======== Cartas Gantt nuevas: PRO-002 interna · PRO-001 cliente · PRO-002 civil (dic-2026) ======== */
   const PRO=D.pro||{I:[],C:[],V:[],un:[]},PI={},PCI={};PRO.I.forEach(o=>PI[o.id]=o);PRO.C.forEach(o=>PCI[o.id]=o);PRO.I0=PRO.I;PRO.cpf0=PRO.cpf;PRO.cpath0=PRO.cpath;
+  /* HH de partes diarios de maestranza (OT 4503 ductos · OT 4502 estructuras), cargadas una vez */
+  try{if(typeof S!=='undefined'&&S&&!(typeof DEMO!=='undefined'&&DEMO)){const SD=[['4503','1.6','Fabricación de ductos y accesorios','2.1.1',11,'OT 4503 - Fabricación ductos sistema aspiración',[["2026-11-20", 9], ["2026-11-21", 32], ["2026-11-23", 45], ["2026-11-24", 45], ["2026-11-25", 63], ["2026-11-26", 45], ["2026-11-27", 45], ["2026-11-28", 72], ["2026-11-30", 51], ["2026-12-01", 54], ["2026-12-02", 81], ["2026-12-03", 36], ["2026-12-04", 24], ["2026-12-07", 54], ["2026-12-09", 45], ["2026-12-10", 45], ["2026-12-11", 48], ["2026-12-12", 32], ["2026-12-14", 42]]],['4502','1.4','Fabricación de soportes prioritarios','1.1.1.2',10,'OT 4502 - Fabricación estructuras sistema aspiración',[["2026-11-09", 36], ["2026-11-10", 18], ["2026-11-11", 18], ["2026-11-12", 36], ["2026-11-13", 36.07], ["2026-11-14", 40], ["2026-11-16", 81], ["2026-11-17", 81], ["2026-11-18", 36], ["2026-11-19", 36], ["2026-11-20", 36], ["2026-11-23", 72], ["2026-11-24", 45], ["2026-11-25", 27], ["2026-11-26", 16.5], ["2026-11-27", 36], ["2026-11-28", 16], ["2026-11-30", 36], ["2026-12-01", 27], ["2026-12-02", 28.5], ["2026-12-03", 63], ["2026-12-04", 48], ["2026-12-07", 54], ["2026-12-09", 69], ["2026-12-10", 36], ["2026-12-11", 42.07], ["2026-12-12", 56], ["2026-12-14", 45]]]];
+    S.hhlog=S.hhlog||[];const have=new Set(S.hhlog.map(e=>e.id)),dup=new Set(S.hhlog.filter(e=>e.src==='parte').map(e=>e.act+'|'+e.d));let n=0;
+    SD.forEach(([ot,act,actn,it,pt,txt,L])=>L.forEach(([d,v])=>{const id='pm'+ot+'-'+d;if(have.has(id))return;if(dup.has(act+'|'+d)){const o=S.hhlog.find(e=>e.src==='parte'&&e.act===act&&e.d===d);if(o&&o.pt!==pt){o.pt=pt;n++}return}S.hhlog.push({id,d,who:'cs',lug:'maes',tipo:'dia',act,actn,it,pt,e:'Parte diario maestranza · '+txt,hhT:v,src:'parte'});n++}));
+    if(n)save()}}catch(e){}
+
   const PHK='m723_prohh';
   const PHH=()=>{try{const o=JSON.parse(localStorage.getItem(PHK));return o&&typeof o==='object'?o:{}}catch(e){return{}}};
   const phSave=o=>{try{localStorage.setItem(PHK,JSON.stringify(o))}catch(e){}};
@@ -4988,7 +4994,8 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
       <div style="max-height:62vh;overflow:auto"><table class="ttab hhpt" id="hpT"></table></div>${gg>0.05?`<p class="note">${n1(gg)} HH indirectas (administración, prevención, oficina técnica) van a gastos generales, no a las tareas.</p>`:''}${un>0.05?`<p class="note" style="color:#b45309">${n1(un)} HH directas sin tarea asignada (no aparecen arriba): asígnalas en Asistencia → «Asignar tareas a las cuadrillas».</p>`:''}`,{wide:true,after:()=>{document.querySelectorAll('[data-hpv]').forEach(b=>b.onclick=()=>{HHPV=b.dataset.hpv;draw()});draw()}})}
   /* HH gastadas por tarea: registro de HH (ítem + fecha + lugar) y, en el civil, el parte diario repartido por HH cotizadas */
   function proSpent(){const C=hhcalc(),T={},L={},un={},map={},hl={};
-    PRO.I.forEach(o=>(o.src||[]).forEach(s=>(map[s.it]=map[s.it]||[]).push({id:o.id,p:s.p,sh:s.v})));
+    {const nk=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,'').replace(/[^a-z0-9]+/g,' ').trim(),I0=PRO.I0||[],byN={},byId={};I0.forEach(o=>{if(o.src&&o.src.length){byN[nk(o.n)]=o.src;byId[o.id]=o}});
+      PRO.I.forEach(o=>{if(o.sum||o.ms)return;let sr=o.src&&o.src.length?o.src:null;if(!sr){const z=byId[o.id];if(z&&nk(z.n)===nk(o.n))sr=z.src;else sr=byN[nk(o.n)]||null}(sr||[]).forEach(s=>(map[s.it]=map[s.it]||[]).push({id:o.id,p:s.p,sh:s.v}))})}
     const add=(id,v,e)=>{T[id]=(T[id]||0)+v;if(e)(L[id]=L[id]||[]).push([e,v])};
     HHL().forEach(e=>{const v=e.hhT!=null?+e.hhT:(+e.per||0)*(+e.h||0);if(!v)return;hl[e.it]=(hl[e.it]||0)+v;
       if(e.pt&&PI[e.pt]){add(+e.pt,v,e);return}
