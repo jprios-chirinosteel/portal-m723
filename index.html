@@ -395,6 +395,7 @@ details.raw[open] summary{margin-bottom:12px}
 .bcmpl{gap:6px!important}.bcmp{font:inherit;display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:inherit}.bcmp span{flex:1;display:flex;flex-direction:column;min-width:0}.bcmp b{font-size:15px}.bcmp small{color:var(--muted);font-size:12px}.bcmp em{font-style:normal;font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:flex-end;color:#e8692f}.bcmp em.z{color:var(--muted);font-weight:600}.bcmp em small{font-weight:500}
 .bload .blist.bldl{max-height:50vh;overflow:auto;margin:6px 0}.bitm.agot{opacity:.5}.bsum{background:#fff8f1;border-color:#f3c9a6}.bdet summary{cursor:pointer;list-style:none}.bdet summary small{display:block;color:var(--muted)}
 .bfgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin:6px 0}.bod .brow2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.psrow{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}.psrow.ok{border-color:#9ccfa9;background:#f4faf6}.psrow.no{border-color:#f0a3a3;background:#fff6f6}.psh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}.psh small{color:var(--muted);flex:1}.psst{font-weight:700;font-size:12px}.psrow.ok .psst{color:#2e7d32}.psrow.no .psst{color:#c62828}.psrow.pend .psst{color:#b45309}.psd{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0;font-size:12.5px}.psd small{color:var(--muted)}.psck button{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 8px;font-size:11.5px;cursor:pointer}.psck button.on{background:#2e7d32;color:#fff;border-color:#2e7d32}.psck button.on.no{background:#c62828;border-color:#c62828}
 .edchb{cursor:pointer;font:inherit}.edpb{display:block;margin-top:3px}.edpb .lnk{font-size:11.5px;margin-right:8px;white-space:nowrap}
 .edpv{display:grid;grid-template-columns:minmax(260px,34%) 1fr;gap:12px;height:calc(92vh - 290px);min-height:340px}
 .edpt{overflow:auto;border:1px solid var(--line,#ddd);border-radius:10px;padding:6px}.edpr{border:1px solid var(--line,#ddd);border-radius:10px;overflow:auto;display:flex;flex-direction:column;background:#fff}
@@ -1320,7 +1321,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 15-12 09:04</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 15-12 11:15</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -2949,7 +2950,7 @@ body{background:var(--bg)!important}
   const edpFk=(code,n)=>'edpf:'+(n||edpS().cur)+':'+code;
   function edpResp(code,M,src){const cob=(M.pa||0)+(M.pe||0)>0;if(!cob)return{st:'—',cls:'na'};const f=(EDPF&&src.fk.length)?src.fk.reduce((a,k)=>a+(EDPF[k]||0),0):null,pq=EDPF&&src.fk.length?src.fk.reduce((a,k)=>a+(EDPF['pq:'+k]||0),0):0,sg=EDPF?(EDPF[edpFk(code)]||0):0;
     if(src.k==='man')return{st:sg?'ok':'manual',cls:sg?'ok':'warn',f,sg,pq};const pOk=!src.prot||!src.prot[1]||src.prot[0]>=src.prot[1];const ok=pOk&&(f==null||f>0)&&sg>0;return{st:ok?'ok':'warn',cls:ok?'ok':'warn',f,sg,pq}}
-  async function edpLoadF(){try{const L=await fList();const m={};L.forEach(o=>{if(o.fk){const k=o.tg==='pq'?'pq:'+o.fk:o.fk;m[k]=(m[k]||0)+1}});EDPF=m}catch(e){EDPF={}}if(PAGE==='eepp'&&EPV==='edp')edpPage()}
+  async function edpLoadF(){try{const L=await fList();EDPL=L;const m={};L.forEach(o=>{if(o.fk){const k=o.tg==='pq'?'pq:'+o.fk:o.fk;m[k]=(m[k]||0)+1}});EDPF=m}catch(e){EDPF={}}if(PAGE==='eepp'&&EPV==='edp')edpPage()}
   function edpPage(){const c=$('p-eepp');const A=LA();const tabs=TB([['Ver',tSeg([['edp','Estado de pago CMPC'],['proy','Proyección mensual']],EPV,'epv')]]);
     if(!A){c.innerHTML=head(IC.p,'Estados de pago','Sin la Lista A del contrato cargada.')+tabs;wireEpv();return}
     if(EDPF===null){EDPF={};edpLoadF()}
@@ -2962,9 +2963,10 @@ body{background:var(--bg)!important}
       if(s.k!=='man')ln(s.av!=null&&s.av>0,`Avance medido en el portal: <b>${s.av!=null?pct1(s.av):'sin avance'}</b>`);
       if(s.prot&&s.prot[1])ln(s.prot[0]>=s.prot[1],`Puntos de control liberados: <b>${s.prot[0]} de ${s.prot[1]}</b>`);
       if(s.k!=='man')ln(x.f>0,`Fotos cargadas en la Tabla de medición: <b>${x.f==null?'…':x.f}</b>`);
-      if(s.k!=='man')ln(x.pq>0,`Protocolos de calidad adjuntos: <b>${x.pq||0}</b>${x.pq?'':' <small>(se adjuntan en la Tabla de medición)</small>'}`);
       else ln(x.f>0,`Fotos / documentos de respaldo: <b>${x.f==null?'…':x.f}</b><br><small>Se pide: ${esc(s.src)}</small>`,`<button class="lnk" data-edph="${esc(code)}">${can?'＋ Agregar / ver':'Ver'}</button>`);
-      ln(x.sg,`Protocolo de pago firmado por el ITO: <b>${x.sg?'sí':'pendiente'}</b>`,`<button class="lnk" data-edpp="${esc(code)}" title="PDF: portada del protocolo + protocolos de calidad adjuntos">🖨 Protocolo + anexos (PDF)</button>${x.sg?`<button class="lnk" data-edpo="${esc(code)}">Ver firmado</button>`:''}${can?`<button class="lnk" data-edpu="${esc(code)}">⬆ ${x.sg?'Reemplazar':'Subir firmado'}</button>`:''}`);
+      {const PS=psTipo(code)?psDocs(code,s,EDPL,null):[];if(PS.length){const ok=PS.filter(p=>p.st==='ok').length,no=PS.filter(p=>p.st==='no').length;ln(ok===PS.length,`Protocolos de la partida: <b>${ok} de ${PS.length}</b>${no?' · <b style="color:#c62828">'+no+' no cumple</b>':''}<br><small>${PS.map(p=>(p.st==='ok'?'✓ ':p.st==='no'?'✗ ':'· ')+p.n.replace(/^Certificación de /,'')).join(' · ')}</small>`,`<button class="lnk" data-psm="${esc(code)}">📎 Protocolos</button>`)}
+        else if(s.k!=='man')ln(x.pq>0,`Protocolos de calidad adjuntos: <b>${x.pq||0}</b>${x.pq?'':' <small>(se adjuntan en la Tabla de medición)</small>'}`)}
+      ln(x.sg,`Protocolo de pago firmado por el ITO: <b>${x.sg?'sí':'pendiente'}</b>`,`<button class="lnk" data-edpp="${esc(code)}" title="PDF: portada de la partida + sus protocolos como anexos">🖨 Portada + anexos (PDF)</button>${x.sg?`<button class="lnk" data-edpo="${esc(code)}">Ver firmado</button>`:''}${can?`<button class="lnk" data-edpu="${esc(code)}">⬆ ${x.sg?'Reemplazar':'Subir firmado'}</button>`:''}`);
       return`<div class="edcks">${L.join('')}</div>`};
     const prow=(code,r,lab,ds,extra)=>{const s=SRC[code],sug=s&&s.av!=null?Math.max(0,s.av-r.pa):null;if(!vis(code,r))return'';return`<tr class="${r.add?'edadd':r.mod?'edmod':''}"><td class="l"><b>${esc(lab)}</b>${can?`<button class="lnk edpen" data-ede="${esc(code)}" title="Modificar este ítem">✎</button>`:''}</td><td class="l edds">${esc(ds)}${r.add?' <span class="edtag">agregado</span>':r.mod?' <span class="edtag m">modificado</span>':''}<small>${r.un||''} · ${r.ca!=null?n0(r.ca,r.ca%1?1:0):''}${r.pu?' × '+clp(r.pu):''}</small>${s&&s.k!=='man'&&s.src?`<small class="edsrc">Se mide en: ${esc(s.src)}</small>`:''}</td><td class="n">${clp(r.tot)}</td><td>${pcell(r.pa)}</td>
       <td><input class="edin" type="number" min="0" max="${Math.round((1-r.pa)*1000)/10}" step="0.1" data-edp="${code}" value="${r.pe?Math.round(r.pe*1000)/10:''}" placeholder="0" ${dis}><span class="edpc">%</span></td><td class="n"><b>${r.ve?clp(r.ve):''}</b></td><td>${pcell(r.pa+r.pe)}</td>
@@ -2973,7 +2975,7 @@ body{background:var(--bg)!important}
     const trow=(lab,o,cls)=>`<tr class="edt ${cls||''}"><td class="l" colspan="2"><b>${lab}</b></td><td class="n"><b>${clp(o.tot)}</b></td><td>${pcell(o.tot?o.va/o.tot:0)}</td><td></td><td class="n"><b>${clp(o.ve)}</b></td><td>${pcell(o.tot?(o.va+o.ve)/o.tot:0)}</td><td colspan="3"></td></tr>`;
     const st=EDST[E.st]||EDST.borrador;
     let h=head(IC.p,'Estados de pago','Formato CMPC sobre la Lista A del contrato. Escribe el % de cada partida en este EDP; los valores, gastos generales, utilidad y totales se calculan solos. Cada partida muestra si su respaldo está completo.',
-      `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="edX">Excel formato CMPC</button><button class="btn" id="edV">Vista previa carpeta</button><button class="btn pri" id="edZ">Carpeta EDP (.zip)</button></div>`)+tabs;
+      `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="edDs">📕 Dossier de calidad (PDF)</button><button class="btn" id="edX">Excel formato CMPC</button><button class="btn" id="edV">Vista previa carpeta</button><button class="btn pri" id="edZ">Carpeta EDP (.zip)</button></div>`)+tabs;
     h+=TB([['Estado de pago',`<div class="tchips">${S.E.map(e=>`<button class="${e.n===S.cur?'on':''}" data-edn="${e.n}" style="--c:${(EDST[e.st]||EDST.borrador)[1]}">EDP ${e.n}</button>`).join('')}${can?'<button data-edn="new" title="Nuevo estado de pago">+ Nuevo</button>':''}</div>`],
       ['Fecha de corte',`<input class="tdate" type="date" id="edC" value="${E.corte}" ${dis}>`],['Ver',tSeg([['all','Todas las partidas'],['cob','Solo con avance para cobrar']],EDFL,'edfl')],['Estado',`<select id="edSt" ${can?'':'disabled'}>${Object.entries(EDST).map(([k,v])=>`<option value="${k}" ${E.st===k?'selected':''}>${v[0]}</option>`).join('')}</select>`],'>', can?['',`<button class="btn sm" id="edAdd" title="Agregar una partida nueva o adicional">+ Agregar ítem</button>`]:null,can&&E.st!=='aprobado'?['',`<button class="btn sm" id="edAuto" title="Llena cada partida con el avance que registra el portal al corte, menos lo ya cobrado">Usar avance del portal</button>`]:null]);
     h+=`<div class="mp-grid mp-g4"><div class="mc"><div class="lab">Este estado de pago</div><div class="big">${clp(M.T.ve)}</div><div class="txt">EDP ${E.n} · corte ${fd(E.corte)} · <span style="color:${st[1]};font-weight:700">${st[0]}</span></div></div>
@@ -2997,11 +2999,11 @@ body{background:var(--bg)!important}
     c.querySelectorAll('[data-edv]').forEach(b=>b.onclick=()=>edpView(b.dataset.edv,M,SRC));
     c.querySelectorAll('[data-edfl]').forEach(b=>b.onclick=()=>{EDFL=b.dataset.edfl;edpPage()});
     c.querySelectorAll('[data-ede]').forEach(b=>b.onclick=()=>edpEdit(b.dataset.ede,M));const ad=$('edAdd');if(ad)ad.onclick=()=>edpEdit(null,M);
-    c.querySelectorAll('[data-edpp]').forEach(b=>b.onclick=()=>edpProtDl(b.dataset.edpp,S,M));
+    c.querySelectorAll('[data-edpp]').forEach(b=>b.onclick=()=>edpProtDl(b.dataset.edpp,S,M));c.querySelectorAll('[data-psm]').forEach(b=>b.onclick=()=>psModal(b.dataset.psm,()=>edpLoadF()));
     c.querySelectorAll('[data-edph]').forEach(b=>b.onclick=()=>edpPh(b.dataset.edph,M));
     c.querySelectorAll('[data-edpu]').forEach(b=>b.onclick=()=>edpUp(b.dataset.edpu));
     c.querySelectorAll('[data-edpo]').forEach(b=>b.onclick=async()=>{const A=(await fList(edpFk(b.dataset.edpo))).sort((a,b)=>a.at<b.at?1:-1);if(!A[0])return;const u=URL.createObjectURL(A[0].b);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)});
-    $('edX').onclick=()=>edpXls(S);$('edZ').onclick=()=>edpZip(S);$('edV').onclick=()=>edpPrev(S)}
+    $('edX').onclick=()=>edpXls(S);$('edDs').onclick=()=>edpDossier(S).catch(e=>alert('No se pudo armar el dossier: '+e.message));$('edZ').onclick=()=>edpZip(S);$('edV').onclick=()=>edpPrev(S)}
   function edpEdit(code,M){const S=edpS(),r=code?(M.leaf.find(x=>(x.code||x.it)===code)||M.ind.find(x=>x.code===code)):null,isX=!!(r&&r.add),A=LA();
     const orig=r&&!isX?(code.startsWith('I')?(()=>{const z=A.ind.find(i=>'I'+i[0]===code);return{ds:z[1],un:'GL',ca:1,pu:z[2]}})():A.items.find(i=>i.it===code)):null;
     openM(`<div class="gc-head"><h3>${r?'Modificar ítem '+esc(r.it):'Agregar ítem'}</h3></div>
@@ -3031,28 +3033,67 @@ body{background:var(--bg)!important}
   const edpImg=(blob,max)=>new Promise(res=>{try{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const k=Math.min(1,(max||900)/Math.max(im.naturalWidth,im.naturalHeight)),W=Math.max(1,Math.round(im.naturalWidth*k)),H=Math.max(1,Math.round(im.naturalHeight*k)),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(im,0,0,W,H);URL.revokeObjectURL(u);c.toBlob(async b=>res(b?{u:await blobU8(b),w:W,h:H}:null),'image/jpeg',.82)};im.onerror=()=>{URL.revokeObjectURL(u);res(null)};im.src=u}catch(e){res(null)}});
   const edpIsImg=o=>{const ty=(o.b&&o.b.type)||o.mime||'';return /^image\//.test(ty)||(!ty&&!/\.pdf$/i.test(o.fn||''))};
   /* todo lo de cada partida cobrada en este EDP: medición, protocolos, fotos, firma */
-  async function edpItems(S,M0){const E=M0.E;let all=[];try{await fSync()}catch(e){}try{all=await fList0()}catch(e){}const C=carpS();
-    const L=M0.leaf.map(r=>({code:r.code||r.it,r})).concat(M0.ind.map(r=>({code:r.code,r}))).filter(o=>o.r.pe>0);
+
+  /* ---------- Protocolos fijos por partida (portada) ---------- */
+  const PSDEF={est:[['mat','Certificación de material','Certificados de calidad del acero (colada) y trazabilidad'],['sol','Certificación de soldadura','WPS/PQR, calificación de soldadores e inspección visual'],['gal','Certificación de galvanizado','Certificado de galvanizado en caliente y espesor de zinc']],
+    duc:[['mat','Certificación de material','Certificados de calidad del acero (colada) y trazabilidad'],['sol','Certificación de soldadura','WPS/PQR, calificación de soldadores e inspección visual'],['pin','Certificación de pintura','Preparación superficial, espesor de película seca (EPS) y adherencia']],
+    civ:[['tra','Trazado y niveles topográficos','Protocolo de trazado, ejes y niveles'],['enf','Enfierradura','Protocolo de enfierradura: diámetros, espaciamiento, recubrimientos'],['hor','Hormigonado','Protocolo de hormigonado, guías de despacho y probetas']],
+    fae:[['fae','Protocolo de recepción de faena','Estándar GPM-STD-SST-950 firmado']]};
+  const PSRX={tra:/traz|topogr|nivel/i,enf:/enfierr|armadur/i,hor:/hormig/i};
+  const psTipo=code=>code==='I2'?'fae':code==='2.1.1'?'duc':EDKG[code]?'est':EDCIV[code]?'civ':'';
+  const PSTIT={duc:'Ductos · Fabricación y montaje',est:'Estructuras · Fabricación y montaje',civ:'Obra civil · Fundaciones',fae:'Instalación de faena'};
+  /* documentos de cada protocolo: los de la partida (edpq:code) + en civil los de cada fundación con esa etapa */
+  function psDocs(code,s,all,corte){const t=psTipo(code),D=PSDEF[t]||[];const P=all.filter(o=>o.tg==='pq'&&(!corte||!o.d||o.d<=corte));
+    return D.map(([k,n,sub])=>{const L=P.filter(o=>o.fk==='edpq:'+code&&o.ps===k).concat(t==='civ'?P.filter(o=>(s.fk||[]).includes(o.fk)&&!o.ps&&PSRX[k].test((o.et||'')+' '+(o.obs||''))):[]);
+      const st=!L.length?'pend':L.some(o=>o.ck==='no')?'no':'ok';return{k,n,sub,L,st}})}
+  /* avance de fabricación y recubrimiento (galvanizado / pintura) de una partida de maestranza */
+  function psFab(code){const f=EDKG[code];if(!f)return null;let kg=0,fab=0,rec=0;try{cjData().filter(o=>f(o.c)).forEach(o=>{kg+=o.pz.kg;fab+=o.pz.fab;rec+=o.pz.rec})}catch(e){}return kg?{fab:fab/kg,rec:rec/kg,kg}:{fab:0,rec:0,kg:0}}
+  /* modal: protocolos de la partida */
+  async function psModal(code,after){const M=edpModel(edpS()),r=M.leaf.find(x=>(x.code||x.it)===code)||M.ind.find(x=>x.code===code);if(!r)return;const s=edpSrc(code,M.E.corte,code),all=await fList0(),PS=psDocs(code,s,all,null),can=window.MP_CAN?MP_CAN('eepp')||MP_CAN('med'):true;
+    openM(`<div class="gc-head"><h3>Protocolos de la partida · ${esc((r.code?'Ind. ':'')+r.it)} ${esc(r.ds)}</h3></div><p class="note">Cada protocolo va como fila en la portada de la partida, con su documento detrás como anexo. Marca <b>No cumple</b> si al revisarlo no está conforme.${psTipo(code)==='civ'?' En obra civil también cuentan los protocolos subidos en cada fundación (Tabla de medición) con esa etapa.':''}</p>
+      ${PS.map((p,j)=>`<div class="psrow ${p.st}"><div class="psh"><b>${j+1}. ${esc(p.n)}</b><small>${esc(p.sub)}</small><span class="psst">${p.st==='ok'?'✔ Cumple':p.st==='no'?'✖ No cumple':'Pendiente'}</span></div>
+        ${p.L.map(o=>`<div class="psd"><button class="lnk" data-pso="${o.id}">📄 ${esc(o.obs||o.fn||'Documento')}</button><small>${esc(o.em||'')}${o.em?' · ':''}${fd(o.d)}${o.fk!=='edpq:'+code?' · desde '+esc(o.fk):''}</small>${can?`<span class="psck"><button class="${o.ck!=='no'?'on':''}" data-psk="${o.id}" data-v="si">Cumple</button><button class="${o.ck==='no'?'on no':''}" data-psk="${o.id}" data-v="no">No cumple</button></span>${o.fk==='edpq:'+code?`<button class="lnk" data-psx="${o.id}">Quitar</button>`:''}`:''}</div>`).join('')}
+        ${can?`<button class="btn sm" data-psa="${p.k}">📎 Adjuntar ${esc(p.n.toLowerCase())}</button>`:''}</div>`).join('')||'<p class="muted">Esta partida no tiene protocolos fijos. Usa los respaldos de la fila.</p>'}`,{wide:true,after:bx=>{
+      const re=()=>{closeM();after&&after();psModal(code,after)};
+      bx.querySelectorAll('[data-pso]').forEach(b=>b.onclick=()=>{const o=all.find(z=>z.id===+b.dataset.pso);if(o){const u=URL.createObjectURL(o.b);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)}});
+      bx.querySelectorAll('[data-psk]').forEach(b=>b.onclick=async()=>{const o=all.find(z=>z.id===+b.dataset.psk);if(!o)return;o.ck=b.dataset.v;await fPut(o);re()});
+      bx.querySelectorAll('[data-psx]').forEach(b=>b.onclick=async()=>{if(!confirm('¿Quitar este documento?'))return;await fDel(+b.dataset.psx);re()});
+      bx.querySelectorAll('[data-psa]').forEach(b=>b.onclick=()=>{const k=b.dataset.psa,p=PS.find(x=>x.k===k),nm=prompt('Nombre del documento',p.n+' · '+r.ds.slice(0,40));if(!nm)return;const em=prompt('Emitido por (ej: Chirino Steel, Proveedor, Galvanizadora, Corval)','Chirino Steel')||'';
+        const i=document.createElement('input');i.type='file';i.accept='application/pdf,image/*';i.onchange=async()=>{const f=i.files[0];if(!f)return;try{const img=/^image\//.test(f.type),bl=img?await fShrink(f):f;await fAdd({fk:'edpq:'+code,tg:'pq',ps:k,et:p.n,em,d:HOY,at:new Date().toISOString(),by:meN(),obs:nm,mime:f.type||'application/pdf',fn:f.name,b:bl});toast('Adjuntado: '+nm);re()}catch(e){alert('No se pudo guardar: '+e.message)}};i.click()})}})}
+  async function edpItems(S,M0,only){const E=M0.E;let all=[];try{await fSync()}catch(e){}try{all=await fList0()}catch(e){}const C=carpS();
+    const L=M0.leaf.map(r=>({code:r.code||r.it,r})).concat(M0.ind.map(r=>({code:r.code,r}))).filter(o=>only?o.code===only:o.r.pe>0);
     return L.map(({code,r})=>{const s=edpSrc(r.add?'X':code,E.corte,code),x=edpResp(code,r,s),per=s.k==='kg'?2:1,lab={};s.fk.forEach((k,j)=>lab[k]=(s.det[Math.floor(j/per)]||[r.ds])[0]);
       const sg=all.filter(o=>o.fk===edpFk(code,E.n)).sort((a,b)=>a.at<b.at?1:-1)[0]||null,ph=all.filter(o=>s.fk.includes(o.fk)&&o.tg!=='pq'&&(!o.d||o.d<=E.corte)).sort((a,b)=>(a.d||'').localeCompare(b.d||'')),pq=all.filter(o=>s.fk.includes(o.fk)&&o.tg==='pq'&&(!o.d||o.d<=E.corte)).sort((a,b)=>s.fk.indexOf(a.fk)-s.fk.indexOf(b.fk)||(a.d||'').localeCompare(b.d||''));
       const pts=s.det.map((d,i)=>{const ks=s.fk.slice(i*per,i*per+per),o=[];ks.forEach(k=>{const c=C[k]||{};Object.keys(c).forEach(t=>o.push(`${t}: ${c[t]&&c[t].ok?'✓ liberado':'pendiente'}${c[t]&&c[t].by?' · '+c[t].by:''}${c[t]&&c[t].d?' · '+c[t].d:''}`))});return o.join('\n')});
-      return{code,r,s,x,sg,ph,pq,lab,pts,name:(r.code?'Indirecto '+r.it:'Ítem '+r.it)}})}
+      const PS=psDocs(code,s,all,E.corte),FB=psFab(code),psIds=new Set(PS.flatMap(p=>p.L.map(o=>o.id)));
+      return{code,r,s,x,sg,ph,pq:pq.filter(o=>!psIds.has(o.id)),PS,FB,lab,pts,name:(r.code?'Indirecto '+r.it:'Ítem '+r.it)}})}
   function edpSheetName(n,used){let b=String(n).replace(/[\[\]:*?\/\\]/g,'-').slice(0,31),k=b,i=2;while(used.has(k.toLowerCase())){const sfx=' ('+(i++)+')';k=b.slice(0,31-sfx.length)+sfx}used.add(k.toLowerCase());return k}
-  async function edpXlsItems(B,S,M0,IT,CM){const E=M0.E,used=new Set(['lista a','respaldos']),NAV='1F3864',LB='DDEBF7';
+  async function edpXlsItems(B,S,M0,IT,CM){const E=M0.E,used=new Set(['lista a','resumen']),NAV='1F3864',LB='DDEBF7';
     const H={b:1,f:NAV,c:'FFFFFF',bd:1,al:'center'},cell={bd:1,va:'top'},pc={nf:'0.0%',bd:1,al:'center'},money={nf:'"$"#,##0',bd:1,al:'right'};
-    /* hoja resumen */
-    const R=B.sheet('Respaldos',[2,10,46,10,16,10,14,10,12,22,22],{});let r=1;if(CM)R.img(CM.u,'png',1,2,100,44,0,2);
-    R.box(1,4,1,11,`ESTADO DE PAGO N° ${E.n} · RESPALDOS POR PARTIDA · corte ${fd(E.corte)}`,{b:1,sz:14,c:NAV});R.box(2,4,2,11,'Contrato M-723 · OC 4902649693 · Chirino Steel · CMPC Maderas, Planta Los Ángeles. Cada partida tiene su hoja con medición, protocolos, fotos y firma.',{sz:9,c:'595959'});R.h(1,30);r=4;
-    ['Ítem','Descripción','Este EDP','Valor este EDP','Acumulado','Puntos de control','Fotos / doc.','Firma ITO','Estado','Hoja con el detalle'].forEach((t,i)=>R.set(r,2+i,t,H));R.h(r,30);r++;
-    const shn={};IT.forEach(o=>shn[o.code]=edpSheetName((o.r.code?'Ind '+o.r.it:o.r.it)+' '+o.r.ds,used));
-    IT.forEach(o=>{const ok=o.x.st==='ok';R.set(r,2,o.r.code?'Ind. '+o.r.it:o.r.it,cell).set(r,3,o.r.ds,cell).set(r,4,o.r.pe,pc).set(r,5,o.r.ve,money).set(r,6,o.r.pa+o.r.pe,pc).set(r,7,o.s.prot&&o.s.prot[1]?o.s.prot[0]+' de '+o.s.prot[1]:'—',{bd:1,al:'center'}).set(r,8,o.ph.length,{bd:1,al:'center'}).set(r,9,o.sg?'Sí':'Pendiente',{bd:1,al:'center',b:1,c:o.sg?'2E7D32':'C2410C'}).set(r,10,ok?'Completo':'Falta respaldo',{bd:1,al:'center',b:1,c:ok?'2E7D32':'C2410C'}).set(r,11,shn[o.code],{bd:1,c:'1F3864'});r++});
-    R.box(r+1,2,r+1,11,'Los PDF (protocolos firmados escaneados y documentos) no se pueden insertar en Excel: van en la carpeta .zip del EDP, en la carpeta de cada partida.',{i:1,sz:9,c:'595959'});
+    /* hoja resumen (igual al dossier) */
+    const LGx=await pdLogos(),CH=LGx.ch;const R=B.sheet('Resumen',[2,9,50,10,10,11,11,16,34,22],{portrait:1});if(CM)R.img(CM.u,'png',1,2,100,44,0,2);if(CH)R.img(CH.u,'png',1,9,150,40,0,40);
+    R.box(1,4,1,8,`DOSSIER DE CALIDAD · ESTADO DE PAGO N° ${E.n} · corte ${fd(E.corte)}`,{b:1,sz:13,c:NAV,al:'center'});R.box(2,4,2,8,'Contrato M-723 · OC 4902649693 · CMPC Maderas, Planta Los Ángeles',{sz:9,c:'595959',al:'center'});R.h(1,30);let r=4;
+    ['Ítem','Partida (Lista A)','Anterior','Este EDP','Acumulado','Por cobrar','Valor este EDP','Protocolos','Hoja con su portada'].forEach((t,i)=>R.set(r,2+i,t,H));R.h(r,30);r++;
+    const shn={};IT.forEach(o=>shn[o.code]=edpSheetName((o.r.code?'Ind '+o.r.it:o.r.it)+' '+o.r.ds,used));const byC=new Map(IT.map(o=>[o.code,o]));
+    const pst=o=>{const P=psSum(o);return P?P.map(p=>p.n+' '+(p.st==='ok'?'✔':p.st==='no'?'✖':'pend.')).join(' · '):'—'};
+    const rw=(it,code,ds,x,gray)=>{const ch=x.pe>0,o=byC.get(code),g=gray?{c:'8A958F'}:{};R.set(r,2,it,Object.assign({bd:1},g)).set(r,3,ds,Object.assign({bd:1,sz:9},g)).set(r,4,x.pa||'',Object.assign({},pc,g)).set(r,5,x.pe||'',Object.assign({},pc,g,ch?{b:1,c:NAV}:{})).set(r,6,(x.pa+x.pe)||'',Object.assign({},pc,g)).set(r,7,1-x.pa-x.pe,Object.assign({},pc,g)).set(r,8,ch?Math.round(x.ve):'',Object.assign({},money,g)).set(r,9,ch?pst(o):'—',Object.assign({bd:1,sz:8},g)).set(r,10,ch&&shn[code]?shn[code]:'',{bd:1,sz:8,c:NAV});r++};
+    M0.rows.forEach(x=>{if(x.g){if(x.lv<=2){R.box(r,2,r,10,`${x.it} · ${x.ds}`,{b:1,f:'EEF2F6',c:NAV,bd:1});r++}return}rw(x.it,x.code||x.it,x.ds,x,!(x.pe>0))});
+    R.box(r,2,r,7,'Total costo directo',{b:1,bd:1,f:'F6F8F7'});R.set(r,8,Math.round(M0.CD.ve),Object.assign({},money,{b:1}));r++;
+    R.box(r,2,r,10,'Costos indirectos del contrato',{b:1,f:'EEF2F6',c:NAV,bd:1});r++;M0.ind.forEach(x=>rw('Ind. '+x.it,x.code,x.ds,x,!(x.pe>0)));
+    R.box(r,2,r,7,'Total costo indirecto',{b:1,bd:1,f:'F6F8F7'});R.set(r,8,Math.round(M0.CI.ve),Object.assign({},money,{b:1}));r+=2;
+    [['Costo directo',M0.CD.ve],['Costo indirecto',M0.CI.ve]].concat(M0.gg.map(g=>[g.ds+' (proporcional)',g.ve])).concat([['TOTAL ESTE ESTADO DE PAGO (neto)',M0.T.ve]]).forEach(([a,v],k,A)=>{const last=k===A.length-1;R.box(r,5,r,7,a,Object.assign({bd:1},last?{b:1,f:NAV,c:'FFFFFF'}:{}));R.set(r,8,Math.round(v),Object.assign({},money,last?{b:1,f:NAV,c:'FFFFFF'}:{}));r++});
+    r++;R.box(r,2,r,10,'Protocolos: ✔ adjunto y cumple · ✖ no cumple · pend. falta el documento · — no corresponde. En gris, partidas sin cobro en este EDP. Los PDF van en la carpeta .zip y en el dossier PDF.',{i:1,sz:8,c:'595959'});r+=2;
+    R.box(r,2,r+1,10,'Observaciones del ITO:',{bd:1,sz:9,va:'top'});R.h(r,18).h(r+1,18);r+=4;[[2,3,'Control de calidad · Chirino Steel'],[4,7,'Administrador de contrato · Chirino Steel'],[8,10,'ITO · CMPC']].forEach(([a,b])=>R.box(r,a,r,b,'',{bd:1}));R.h(r,44);r++;[[2,3,'Control de calidad · Chirino Steel'],[4,7,'Administrador de contrato · Chirino Steel'],[8,10,'ITO · CMPC']].forEach(([a,b,t])=>R.box(r,a,r,b,t,{bd:1,sz:8,f:LB,al:'center'}));
     /* una hoja por partida */
     for(const o of IT){const{r:it,s:sr}=o,fae=o.code==='I2';const Sh=B.sheet(shn[o.code],[2,6,34,12,12,12,12,20],{portrait:1});let y=1;
-      if(CM)Sh.img(CM.u,'png',1,2,100,44,0,2);Sh.box(1,4,1,8,fae?'PROTOCOLO DE RECEPCIÓN DE INSTALACIÓN DE FAENA':'PROTOCOLO DE AVANCE PARA ESTADO DE PAGO',{b:1,sz:13,c:NAV,al:'center'});Sh.h(1,30);
+      if(CM)Sh.img(CM.u,'png',1,2,100,44,0,2);if(CH)Sh.img(CH.u,'png',1,8,130,36,0,10);const tp=psTipo(o.code);Sh.box(1,4,1,7,(PSTIT[tp]||(fae?'Instalación de faena':'Portada de partida')).toUpperCase(),{b:1,sz:13,c:NAV,al:'center'});Sh.h(1,30);
       Sh.box(2,4,2,8,`Contrato M-723 · OC 4902649693 · Chirino Steel · EDP N° ${E.n} · corte ${fd(E.corte)}`,{sz:9,al:'center',c:'595959'});y=4;
       Sh.box(y,2,y,8,`${o.name} · ${it.ds}`,{b:1,sz:12,f:LB,bd:1});Sh.h(y,24);y++;
       if(sr.src){Sh.box(y,2,y,8,'Cómo se mide / respalda: '+sr.src,{i:1,sz:9,c:'595959'});y++}
+      if(tp==='duc'||tp==='est'){const FBk=o.FB||{fab:0,rec:0};y++;Sh.box(y,2,y,3,'Fabricación',{b:1,bd:1,f:LB,al:'center'});Sh.box(y,4,y,5,tp==='duc'?'Pintura':'Galvanizado',{b:1,bd:1,f:'E8F5EC',al:'center'});Sh.box(y,6,y,8,'Cobrado este EDP (acumulado)',{b:1,bd:1,f:LB,al:'center'});y++;
+        Sh.box(y,2,y,3,FBk.fab,Object.assign({},pc,{b:1,sz:14}));Sh.box(y,4,y,5,FBk.rec,Object.assign({},pc,{b:1,sz:14,c:'1D8649'}));Sh.box(y,6,y,8,`${(it.pe*100).toFixed(1)}% (${((it.pa+it.pe)*100).toFixed(1)}%)`,{b:1,sz:14,bd:1,al:'center',c:NAV});Sh.h(y,26);y++}
+      if((o.PS||[]).length){y++;Sh.box(y,2,y,8,'PROTOCOLOS DE LA PARTIDA',{b:1,c:NAV});y++;Sh.set(y,2,'N°',Object.assign({},H,{sz:9}));Sh.set(y,3,'Protocolo',Object.assign({},H,{sz:9}));Sh.box(y,4,y,5,'Documento adjunto (anexo)',Object.assign({},H,{sz:9}));Sh.set(y,6,'Cumple',Object.assign({},H,{sz:9}));Sh.set(y,7,'No cumple',Object.assign({},H,{sz:9}));Sh.set(y,8,'Observación',Object.assign({},H,{sz:9}));y++;
+        o.PS.forEach((p,j)=>{const dl=p.L.map(a=>(a.obs||a.fn||'Documento')+(a.em?' · '+a.em:'')+' · '+fd(a.d)).join('\n')||'— pendiente —';Sh.set(y,2,j+1,{bd:1,al:'center'});Sh.set(y,3,p.n+'\n'+p.sub,{bd:1,sz:9});Sh.box(y,4,y,5,dl,{bd:1,sz:9,c:p.L.length?'000000':'C2410C'});Sh.set(y,6,p.st==='ok'?'✔':'',{bd:1,al:'center',b:1,c:'2E7D32',sz:13});Sh.set(y,7,p.st==='no'?'✖':'',{bd:1,al:'center',b:1,c:'C62828',sz:13});Sh.set(y,8,'',{bd:1});Sh.h(y,Math.max(34,12*Math.max(2,p.L.length)+8));y++});y++}
       y++;Sh.box(y,2,y,8,'1. AVANCE QUE SE COBRA',{b:1,c:NAV});y++;
       ['Unidad','Cantidad','Total partida','Cobrado anterior','Este EDP','Acumulado','Valor este EDP'].forEach((t,i)=>Sh.set(y,2+i,t,Object.assign({},H,{sz:9})));Sh.h(y,28);y++;
       Sh.set(y,2,it.un||'',{bd:1,al:'center'}).set(y,3,it.ca!=null?it.ca:'',{bd:1,al:'center'}).set(y,4,it.tot,money).set(y,5,it.pa,pc).set(y,6,it.pe,Object.assign({},pc,{b:1})).set(y,7,it.pa+it.pe,pc).set(y,8,it.ve,Object.assign({},money,{b:1}));y+=2;
@@ -3083,7 +3124,7 @@ body{background:var(--bg)!important}
       else{Sh.box(y,2,y,8,'Firmado: escaneo en PDF en la carpeta .zip de esta partida (0_Protocolo_firmado_ITO.pdf) · subido el '+fd(String(o.sg.at||'').slice(0,10)),{b:1,c:'2E7D32'});y+=2}
       /* firmas */
       Sh.box(y,2,y,8,'5. RESULTADO Y FIRMAS',{b:1,c:NAV});y++;Sh.box(y,2,y,8,'☐ Conforme     ☐ Conforme con observaciones     ☐ No conforme',{sz:9});y++;Sh.box(y,2,y+1,8,'Observaciones:',{bd:1,sz:9,va:'top'});Sh.h(y,18).h(y+1,18);y+=3;
-      const FS=fae?[[2,4,'Prevencionista · Chirino Steel'],[5,6,'Adm. de contrato · Chirino Steel'],[7,8,'ITO · CMPC']]:[[2,4,'Control de calidad · Chirino Steel'],[5,6,'Adm. de contrato · Chirino Steel'],[7,8,'ITO · CMPC']];
+      const FS=fae?[[2,4,'Prevencionista · Chirino Steel'],[5,6,'Adm. de contrato · Chirino Steel'],[7,8,'ITO · CMPC']]:(tp==='duc'||tp==='est')?[[2,4,'Control de calidad · Chirino Steel'],[5,6,'Jefe de maestranza · Chirino Steel'],[7,8,'ITO · CMPC']]:[[2,4,'Control de calidad · Chirino Steel'],[5,6,'Adm. de contrato · Chirino Steel'],[7,8,'ITO · CMPC']];
       FS.forEach(([a,b])=>Sh.box(y,a,y,b,'',{bd:1}));Sh.h(y,48);y++;FS.forEach(([a,b,t])=>Sh.box(y,a,y,b,t+'\nNombre y fecha:',{bd:1,sz:8,f:LB,al:'center'}));Sh.h(y,28)}}
   async function edpXls(S,pre){if(!pre)toast('Armando el Excel completo (Lista A + una hoja por partida con fotos)…');const M0=edpModel(S),A=LA();const NAV='1F3864',LB='DDEBF7',GRN='00B050',Y='FFFF00';const B=XBook();
     const CM=await toPng(CMPCLOGO,300,130).catch(()=>null);
@@ -3149,45 +3190,112 @@ body{background:var(--bg)!important}
   /* ---------- PDF: portada del protocolo de pago + protocolos de calidad adjuntos ---------- */
   const pdfLib=()=>{if(!window.PDFLib){const t=($('pdflibSrc')||{}).textContent||'';if(!t)throw new Error('Falta la librería PDF');const sc=document.createElement('script');sc.textContent=t;document.head.append(sc)}return window.PDFLib};
   const wa=t=>String(t==null?'':t).replace(/→/g,'->').replace(/✓/g,'OK').replace(/✗/g,'X').replace(/≥/g,'>=').replace(/≤/g,'<=').replace(/[^\x09\x0a\x0d\x20-\x7e\xa0-\xff–—‘’“”•…€]/g,'');
-  async function edpPdf(o,E){const PL=pdfLib(),{PDFDocument,StandardFonts,rgb}=PL,doc=await PDFDocument.create(),F=await doc.embedFont(StandardFonts.Helvetica),FB=await doc.embedFont(StandardFonts.HelveticaBold);
-    const W=595.28,H=841.89,mx=42,NAV=rgb(.12,.22,.39),GR=rgb(.35,.35,.35),LN=rgb(.75,.75,.75);let pg,y;
-    const{r:it,s:sr}=o,fae=o.code==='I2',lab=(it.code?'Indirecto ':'Ítem ')+it.it;
-    /* anexos: protocolos de calidad (y en partidas sin medición, los PDF de respaldo) */
-    const AX=(o.pq||[]).concat(sr.k==='man'?(o.ph||[]).filter(p=>!edpIsImg(p)):[]);const AXD=[];
-    for(const a of AX){let n=0,src=null;try{const u8=await blobU8(a.b);if(edpIsImg(a)){n=1;src={img:u8,png:/png/.test((a.b&&a.b.type)||'')}}else{const d=await PDFDocument.load(u8,{ignoreEncryption:true});n=d.getPageCount();src={pdf:d}}}catch(e){src=null}AXD.push({a,n,src})}
+  let EDPL=[];
+  let PDLOGO=null;async function pdLogos(){if(PDLOGO)return PDLOGO;const cm=await toPng(CMPCLOGO,300,130).catch(()=>null),ci=document.querySelector('img[alt="Chirino Steel"]'),ch=ci?await toPng(ci.src,360).catch(()=>null):null;PDLOGO={cm,ch};return PDLOGO}
+  async function edpPdf(o,E,opt){opt=opt||{};const PL=pdfLib(),{PDFDocument,StandardFonts,rgb}=PL,doc=await PDFDocument.create(),F=await doc.embedFont(StandardFonts.Helvetica),FB=await doc.embedFont(StandardFonts.HelveticaBold);
+    const W=612,H=792,mx=40,NAV=rgb(.12,.22,.39),GR=rgb(.35,.39,.37),LN=rgb(.79,.82,.8),GRN=rgb(.11,.52,.29),RED=rgb(.78,.16,.16),ORA=rgb(.71,.33,.04);let pg,y;
+    const{r:it,s:sr}=o,code=o.code,tp=psTipo(code),fae=tp==='fae',lab=(it.code?'Indirecto ':'Ítem ')+it.it;
+    const LG=await pdLogos(),lcm=LG.cm?await doc.embedPng(LG.cm.u).catch(()=>null):null,lch=LG.ch?await doc.embedPng(LG.ch.u).catch(()=>null):null;
+    /* anexos en orden: protocolos de la partida, luego otros protocolos, luego PDF de respaldo */
+    const AXL=[];(o.PS||[]).forEach(p=>p.L.forEach(a=>AXL.push({a,ps:p.n})));(o.pq||[]).forEach(a=>AXL.push({a,ps:a.et||''}));if(sr.k==='man')(o.ph||[]).filter(p=>!edpIsImg(p)).forEach(a=>AXL.push({a,ps:'Respaldo'}));
+    const AXD=[];for(const x of AXL){let n=0,src=null;try{const u8=await blobU8(x.a.b);if(edpIsImg(x.a)){n=1;src={img:u8,png:/png/.test((x.a.b&&x.a.b.type)||'')}}else{const d=await PDFDocument.load(u8,{ignoreEncryption:true});n=d.getPageCount();src={pdf:d}}}catch(e){}AXD.push(Object.assign(x,{n,src}))}
     const wrap=(t,f,sz,w)=>{const out=[];String(wa(t)).split('\n').forEach(par=>{let ln='';par.split(' ').forEach(wd=>{const tt=ln?ln+' '+wd:wd;if(f.widthOfTextAtSize(tt,sz)>w&&ln){out.push(ln);ln=wd}else ln=tt});out.push(ln)});return out};
-    const np=()=>{pg=doc.addPage([W,H]);y=H-40;pg.drawText(wa('CHIRINO STEEL · Obra CMPC Planta Los Ángeles · Contrato M-723 · OC 4902649693'),{x:mx,y,size:7.5,font:FB,color:GR});pg.drawText(wa('EDP N° '+E.n+' · '+lab),{x:W-mx-F.widthOfTextAtSize(wa('EDP N° '+E.n+' · '+lab),7.5),y,size:7.5,font:F,color:GR});y-=6;pg.drawLine({start:{x:mx,y},end:{x:W-mx,y},thickness:1,color:rgb(.11,.52,.29)});y-=16};
-    const need=h=>{if(y-h<50)np()};
-    const txt=(t,o2={})=>{const f=o2.b?FB:F,sz=o2.sz||9.5,w=o2.w||W-2*mx,L=wrap(t,f,sz,w);L.forEach(l=>{need(sz+3);pg.drawText(l,{x:o2.x||mx,y:y-sz,size:sz,font:f,color:o2.c||rgb(.1,.1,.1)});y-=sz+3});};
-    const h2=t=>{need(30);y-=8;txt(t,{b:1,sz:10.5,c:NAV});y-=2};
-    const table=(cols,rows,o2={})=>{const tw=W-2*mx,ws=cols.map(c=>c[1]*tw),sz=o2.sz||8;const row=(cells,hd)=>{const f=hd?FB:F,L=cells.map((c,i)=>wrap(c,f,sz,ws[i]-6)),h=Math.max(...L.map(l=>l.length))*(sz+2)+6;need(h);let x=mx;if(hd)pg.drawRectangle({x:mx,y:y-h,width:tw,height:h,color:rgb(.87,.92,.97)});cells.forEach((c,i)=>{pg.drawRectangle({x,y:y-h,width:ws[i],height:h,borderColor:LN,borderWidth:.6});L[i].forEach((l,k)=>pg.drawText(l,{x:x+3,y:y-4-(k+1)*(sz+2)+2,size:sz,font:f}));x+=ws[i]});y-=h};row(cols.map(c=>c[0]),1);rows.forEach(r=>row(r))};
-    np();txt(fae?'Protocolo de recepción de instalación de faena':'Protocolo de avance para estado de pago',{b:1,sz:16});y-=2;
-    txt(`Estado de pago N° ${E.n} · corte ${fd(E.corte)} · ${lab} · ${it.ds}`,{sz:9.5,c:GR});if(sr.src)txt('Cómo se mide / respalda: '+sr.src,{sz:8,c:GR});
-    h2('1. Avance que se cobra');table([['Partida',.34],['Unidad',.08],['Cantidad',.1],['Cobrado anterior',.15],['Este estado de pago',.17],['Acumulado',.16]],[[`${lab} · ${it.ds}`,it.un||'',it.ca!=null?n0(it.ca,it.ca%1?1:0):'',pct1(it.pa),pct1(it.pe),pct1(it.pa+it.pe)]]);
-    if(fae){h2('2. Verificación de la instalación de faena (Estándar GPM-STD-SST-950)');table([['N°',.05],['Requisito',.55],['Ref. ETE',.1],['Cumple',.09],['No cumple',.1],['N/A',.11]],FAENA18.map((q,j)=>[String(j+1),q[1]+(j===17?' (se verifica al término de la obra)':''),q[0],'','','']),{sz:7})}
-    else if(sr.det.length){h2(`2. Elementos medidos (${sr.src})`);table([['N°',.05],['Elemento',.37],['Avance portal',.12],['Puntos de control',.13],['Anexos',.1],['Cumple',.08],['No cumple',.08],['N/A',.07]],sr.det.map((d,j)=>{const per=sr.k==='kg'?2:1,ks=sr.fk.slice(j*per,j*per+per),na=AXD.filter(x=>ks.includes(x.a.fk)).length;return[String(j+1),d[0],pct1(d[1]),d[2]&&d[2].n?d[2].ok+' de '+d[2].n:'—',na?String(na):'—','','','']}),{sz:7.5})}
-    else{h2('2. Descripción de lo ejecutado');txt('Se pide como respaldo: '+(sr.src||''),{sz:8.5,c:GR});for(let i=0;i<3;i++){need(20);y-=18;pg.drawLine({start:{x:mx,y},end:{x:W-mx,y},thickness:.6,color:LN})}}
-    /* índice de anexos */
-    h2(`3. Protocolos de calidad adjuntos (${AXD.length})`);
-    let pno=0;const pg0=()=>doc.getPageCount();
-    if(!AXD.length)txt('Sin protocolos adjuntos al corte. Se adjuntan en la Tabla de medición (botón «Protocolos de calidad»).',{sz:8.5,c:rgb(.76,.25,.05)});
-    const idxPos=AXD.length?{page:pg,y}:null;if(AXD.length){need(AXD.length*14+20);table([['Anexo',.09],['Elemento',.22],['Protocolo',.31],['Emitido por',.12],['Etapa',.12],['Fecha',.07],['Págs.',.07]],AXD.map((x,k)=>['Anexo '+(k+1),o.lab[x.a.fk]||it.ds,x.a.obs||x.a.fn||'Protocolo',x.a.em||'—',x.a.et||'—',fd(x.a.d).slice(0,6),String(x.n||'?')]),{sz:7.5})}
+    const foot=()=>{pg.drawLine({start:{x:mx,y:28},end:{x:W-mx,y:28},thickness:.5,color:LN});pg.drawText(wa('CHIRINO STEEL · Obra CMPC Los Ángeles · Contrato M-723'),{x:mx,y:18,size:7,font:F,color:GR})};
+    const np=()=>{pg=doc.addPage([W,H]);y=H-36;foot();if(doc.getPageCount()>1&&pg!==doc.getPage(0)){pg.drawText(wa(`${lab} · ${it.ds}`.slice(0,95)),{x:mx,y,size:7.5,font:FB,color:GR});y-=8;pg.drawLine({start:{x:mx,y},end:{x:W-mx,y},thickness:1,color:NAV});y-=14}};
+    const need=h=>{if(y-h<44)np()};
+    const txt=(t,o2={})=>{const f=o2.b?FB:F,sz=o2.sz||9.5,w=o2.w||W-2*mx;wrap(t,f,sz,w).forEach(l=>{need(sz+3);const x=o2.ctr?(W-f.widthOfTextAtSize(l,sz))/2:(o2.x||mx);pg.drawText(l,{x,y:y-sz,size:sz,font:f,color:o2.c||rgb(.1,.13,.12)});y-=sz+3})};
+    const h2=t=>{need(30);y-=10;txt(String(t).toUpperCase(),{b:1,sz:9.5,c:NAV});y-=3};
+    const table=(cols,rows,o2={})=>{const tw=W-2*mx,ws=cols.map(c=>c[1]*tw),sz=o2.sz||8;const row=(cells,hd,minh)=>{const f=hd?FB:F,L=cells.map((c,i)=>c&&typeof c==='object'?[]:wrap(c,f,sz,ws[i]-6)),h=Math.max(minh||0,Math.max(1,...L.map(l=>l.length))*(sz+2.5)+7);need(h);let x=mx;
+        if(hd)pg.drawRectangle({x:mx,y:y-h,width:tw,height:h,color:NAV});
+        cells.forEach((c,i)=>{pg.drawRectangle({x,y:y-h,width:ws[i],height:h,borderColor:LN,borderWidth:.6});if(c&&typeof c==='object'){const cx=x+ws[i]/2,cy=y-h/2;if(c.mk==='ok'){pg.drawLine({start:{x:cx-5,y:cy},end:{x:cx-1.5,y:cy-4},thickness:1.8,color:GRN});pg.drawLine({start:{x:cx-1.5,y:cy-4},end:{x:cx+5.5,y:cy+5},thickness:1.8,color:GRN})}else if(c.mk==='no'){pg.drawLine({start:{x:cx-4,y:cy-4},end:{x:cx+4,y:cy+4},thickness:1.8,color:RED});pg.drawLine({start:{x:cx-4,y:cy+4},end:{x:cx+4,y:cy-4},thickness:1.8,color:RED})}}else L[i].forEach((l,k)=>pg.drawText(l,{x:x+3,y:y-5-(k+1)*(sz+2.5)+3,size:sz,font:(o2.bold0&&i===o2.bold0)?FB:f,color:hd?rgb(1,1,1):rgb(.12,.14,.13)}));x+=ws[i]});y-=h};
+      row(cols.map(c=>c[0]),1);rows.forEach(r=>row(r,0,o2.minh))};
+    /* ---- PORTADA ---- */
+    pg=doc.addPage([W,H]);y=H-34;foot();
+    if(lcm){const sc=34/lcm.height;pg.drawImage(lcm,{x:mx,y:y-34,width:lcm.width*sc,height:34})}if(lch){const sc=34/lch.height;pg.drawImage(lch,{x:W-mx-lch.width*sc,y:y-34,width:lch.width*sc,height:34})}
+    const kk=wa('PROTOCOLOS DE CALIDAD · PORTADA DE PARTIDA');pg.drawText(kk,{x:(W-FB.widthOfTextAtSize(kk,7))/2,y:y-6,size:7,font:FB,color:GR});
+    const ttl=wa(PSTIT[tp]||(fae?'Instalación de faena':it.ds.slice(0,48)));pg.drawText(ttl,{x:(W-FB.widthOfTextAtSize(ttl,16))/2,y:y-24,size:16,font:FB,color:NAV});
+    const sb=wa('Contrato M-723 · OC 4902649693 · CMPC Maderas, Planta Los Ángeles');pg.drawText(sb,{x:(W-F.widthOfTextAtSize(sb,7.5))/2,y:y-35,size:7.5,font:F,color:GR});
+    y-=44;pg.drawLine({start:{x:mx,y},end:{x:W-mx,y},thickness:2.2,color:NAV});y-=10;
+    /* identificación */
+    {const tw=W-2*mx,cw=[.15,.43,.15,.27].map(v=>v*tw),R2=[['Partida Lista A',`${it.code?'Ind. ':''}${it.it} · ${it.ds}`,'Estado de pago',E?`N° ${E.n} · corte ${fd(E.corte)}`:'—'],['Elementos',sr.src||'—','Emitido',fd(HOY)]];
+      R2.forEach(rw=>{const L=rw.map((c,i)=>wrap(c,i%2?F:FB,8,cw[i]-8)),h=Math.max(...L.map(l=>l.length))*10+8;let x=mx;rw.forEach((c,i)=>{if(i%2===0)pg.drawRectangle({x,y:y-h,width:cw[i],height:h,color:rgb(.87,.92,.97)});pg.drawRectangle({x,y:y-h,width:cw[i],height:h,borderColor:LN,borderWidth:.6});L[i].forEach((l,k)=>pg.drawText(l,{x:x+4,y:y-11-k*10,size:8,font:i%2?F:FB}));x+=cw[i]});y-=h})}
+    /* indicadores */
+    y-=10;{const FBk=o.FB,ptsL=sr.prot&&sr.prot[1]?sr.prot:null;const K=tp==='duc'||tp==='est'?[['Fabricación',pct1(FBk?FBk.fab:0),'corte, armado y soldadura',0],[tp==='duc'?'Pintura':'Galvanizado',pct1(FBk?FBk.rec:0),'medido aparte',1],['Cobrado este EDP',E?pct1(it.pe):'—',E?'acumulado '+pct1(it.pa+it.pe):'',0]]
+        :[['Avance medido',sr.av!=null?pct1(sr.av):'—','según el portal',0],[ptsL?'Puntos de control':'Protocolos',ptsL?ptsL[0]+' de '+ptsL[1]:((o.PS||[]).filter(p=>p.st==='ok').length+' de '+(o.PS||[]).length),ptsL?'liberados':'completos',1],['Cobrado este EDP',E?pct1(it.pe):'—',E?'acumulado '+pct1(it.pa+it.pe):'',0]];
+      const bw=(W-2*mx-20)/3,bh=50;K.forEach(([a,b,c,hl],i)=>{const x=mx+i*(bw+10);pg.drawRectangle({x,y:y-bh,width:bw,height:bh,borderColor:hl?GRN:LN,borderWidth:hl?1:.6,color:hl?rgb(.95,.98,.96):rgb(1,1,1)});pg.drawText(wa(a.toUpperCase()),{x:x+9,y:y-13,size:7,font:FB,color:GR});pg.drawText(wa(b),{x:x+9,y:y-33,size:18,font:FB,color:hl?GRN:NAV});pg.drawText(wa(c),{x:x+9,y:y-44,size:6.8,font:F,color:GR})});y-=bh+4}
+    /* protocolos de la partida */
+    let ax=0;const axNo=new Map();AXD.forEach(x=>{ax++;axNo.set(x.a.id,ax)});
+    if((o.PS||[]).length){h2('Protocolos de la partida');table([['N°',.05],['Protocolo',.3],['Documento adjunto (anexo)',.3],['Cumple',.08],['No cumple',.09],['N/A',.06],['Observación',.12]],o.PS.map((p,j)=>[String(j+1),p.n+'\n'+p.sub,p.L.length?p.L.map(a=>`Anexo ${axNo.get(a.id)} · ${a.obs||a.fn||'Documento'}${a.em?' · '+a.em:''} · ${fd(a.d)}`).join('\n'):'— pendiente —',{mk:p.st==='ok'?'ok':''},{mk:p.st==='no'?'no':''},'','']),{sz:7.6,minh:30})
+      txt('Los documentos van como anexos detrás de esta portada, en el mismo orden.',{sz:7,c:GR})}
+    if(fae){h2('Verificación de la instalación de faena (Estándar GPM-STD-SST-950)');table([['N°',.05],['Requisito',.55],['Ref. ETE',.1],['Cumple',.09],['No cumple',.1],['N/A',.11]],FAENA18.map((q,j)=>[String(j+1),q[1]+(j===17?' (se verifica al término de la obra)':''),q[0],'','','']),{sz:7})}
+    else if(sr.det.length){h2(`Elementos medidos (${sr.src})`);table([['N°',.05],['Elemento',.47],['Avance portal',.14],['Puntos de control',.16],['Otros anexos',.18]],sr.det.map((d,j)=>{const per=sr.k==='kg'?2:1,ks=sr.fk.slice(j*per,j*per+per),na=AXD.filter(x=>ks.includes(x.a.fk)).map(x=>'Anexo '+axNo.get(x.a.id));return[String(j+1),d[0],pct1(d[1]),d[2]&&d[2].n?d[2].ok+' de '+d[2].n:'—',na.join(', ')||'—']}),{sz:7.4})}
+    else if(!(o.PS||[]).length){h2('Descripción de lo ejecutado');txt('Se pide como respaldo: '+(sr.src||''),{sz:8.5,c:GR});for(let i=0;i<3;i++){need(20);y-=18;pg.drawLine({start:{x:mx,y},end:{x:W-mx,y},thickness:.6,color:LN})}}
+    const extra=AXD.filter(x=>!(o.PS||[]).some(p=>p.L.includes(x.a)));if(extra.length&&!sr.det.length){h2('Otros anexos');table([['Anexo',.1],['Documento',.6],['Emitido por',.15],['Fecha',.15]],extra.map(x=>['Anexo '+axNo.get(x.a.id),x.a.obs||x.a.fn||'Documento',x.a.em||'—',fd(x.a.d)]),{sz:7.5})}
     /* fotos */
-    const imgs=(o.ph||[]).filter(edpIsImg);h2(`4. Registro fotográfico (${imgs.length})`);
-    if(!imgs.length)txt('Sin fotos registradas al corte.',{sz:8.5,c:GR});else{const G={};imgs.forEach(p=>{const k=o.lab[p.fk]||it.ds;(G[k]=G[k]||[]).push(p)});const cw=(W-2*mx-16)/3,ch=cw*.75;
+    const imgs=(o.ph||[]).filter(edpIsImg);if(imgs.length){h2(`Registro fotográfico (${imgs.length})`);const G={};imgs.forEach(p=>{const k=o.lab[p.fk]||it.ds;(G[k]=G[k]||[]).push(p)});const cw=(W-2*mx-16)/3,ch=cw*.75;
       for(const k of Object.keys(G)){need(ch+40);txt(`${k} · ${G[k].length} foto${G[k].length>1?'s':''}`,{b:1,sz:8.5});let col=0;for(const p of G[k]){if(col===0){need(ch+16)}const im=await edpImg(p.b,700);if(im){try{const e=await doc.embedJpg(im.u),sc=Math.min(cw/e.width,ch/e.height),w=e.width*sc,h=e.height*sc,x=mx+col*(cw+8);pg.drawImage(e,{x:x+(cw-w)/2,y:y-ch+(ch-h)/2,width:w,height:h});pg.drawText(wa(`${sr.k==='man'?'':tgLab(p.tg)+' · '}${fd(p.d)}${p.obs?' · '+p.obs:''}`).slice(0,60),{x,y:y-ch-9,size:6.5,font:F,color:GR})}catch(e){}}col++;if(col===3){col=0;y-=ch+16}}if(col)y-=ch+16;y-=4}}
-    h2('5. Resultado');txt('[  ] Conforme      [  ] Conforme con observaciones      [  ] No conforme',{sz:9});txt('Observaciones:',{sz:9});for(let i=0;i<2;i++){need(20);y-=18;pg.drawLine({start:{x:mx,y},end:{x:W-mx,y},thickness:.6,color:LN})}
-    need(90);y-=10;txt('6. Firmas',{b:1,sz:10.5,c:NAV});y-=44;const FS=fae?['Prevencionista · Chirino Steel','Adm. de contrato · Chirino Steel','ITO · CMPC','Prevención · GPM CMPC']:['Control de calidad · Chirino Steel','Adm. de contrato · Chirino Steel','ITO · CMPC'],fw=(W-2*mx-(FS.length-1)*14)/FS.length;
+    h2('Resultado');txt('[  ] Conforme      [  ] Conforme con observaciones      [  ] No conforme',{sz:9});need(40);pg.drawRectangle({x:mx,y:y-34,width:W-2*mx,height:34,borderColor:LN,borderWidth:.6});pg.drawText('Observaciones:',{x:mx+5,y:y-11,size:8,font:F,color:GR});y-=40;
+    need(80);y-=40;const FS=fae?['Prevencionista · Chirino Steel','Adm. de contrato · Chirino Steel','ITO · CMPC','Prevención · GPM CMPC']:(tp==='duc'||tp==='est')?['Control de calidad · Chirino Steel','Jefe de maestranza · Chirino Steel','ITO · CMPC']:['Control de calidad · Chirino Steel','Adm. de contrato · Chirino Steel','ITO · CMPC'],fw=(W-2*mx-(FS.length-1)*14)/FS.length;
     FS.forEach((t,i)=>{const x=mx+i*(fw+14);pg.drawLine({start:{x,y},end:{x:x+fw,y},thickness:.8,color:rgb(.2,.2,.2)});wrap(t,F,7.5,fw).forEach((l,k)=>pg.drawText(l,{x:x+(fw-F.widthOfTextAtSize(l,7.5))/2,y:y-11-k*9,size:7.5,font:F}))});
     const nPort=doc.getPageCount();
     /* anexos */
-    let k=0;for(const x of AXD){k++;const tag=wa(`ANEXO ${k} · ${o.lab[x.a.fk]||''} · ${x.a.obs||x.a.fn||'Protocolo'}`).slice(0,110);
+    for(const x of AXD){const tag=wa(`ANEXO ${axNo.get(x.a.id)} · ${x.ps?x.ps+' · ':''}${x.a.obs||x.a.fn||'Documento'}`).slice(0,110);
       if(x.src&&x.src.pdf){const P=await doc.copyPages(x.src.pdf,x.src.pdf.getPageIndices());P.forEach((p,i)=>{doc.addPage(p);const{width:pw,height:ph}=p.getSize();p.drawRectangle({x:0,y:ph-14,width:pw,height:14,color:rgb(1,1,1),opacity:.85});p.drawText(tag+(P.length>1?` (pág. ${i+1}/${P.length})`:''),{x:10,y:ph-10,size:7,font:FB,color:NAV})})}
       else if(x.src&&x.src.img){const p=doc.addPage([W,H]);let e;try{e=x.src.png?await doc.embedPng(x.src.img):await doc.embedJpg(x.src.img)}catch(er){e=null}p.drawText(tag,{x:mx,y:H-36,size:9,font:FB,color:NAV});if(e){const sc=Math.min((W-2*mx)/e.width,(H-90)/e.height),w=e.width*sc,h=e.height*sc;p.drawImage(e,{x:(W-w)/2,y:H-50-h,width:w,height:h})}}
-      else{const p=doc.addPage([W,H]);p.drawText(tag,{x:mx,y:H-36,size:9,font:FB,color:NAV});p.drawText(wa('No se pudo leer este archivo ('+(x.a.fn||'')+'). Revisarlo en la carpeta del EDP.'),{x:mx,y:H-56,size:9,font:F})}}
-    /* números de página */
-    const tot=doc.getPageCount();doc.getPages().forEach((p,i)=>{if(i<nPort){p.drawText(wa(`Página ${i+1} de ${tot}`),{x:W-mx-60,y:24,size:7,font:F,color:GR})}});
-    return await doc.save()}
+      else{const p=doc.addPage([W,H]);p.drawText(tag,{x:mx,y:H-36,size:9,font:FB,color:NAV});p.drawText(wa('No se pudo leer este archivo ('+(x.a.fn||'')+').'),{x:mx,y:H-56,size:9,font:F})}}
+    const tot=doc.getPageCount();doc.getPages().forEach((p,i)=>{if(i<nPort)p.drawText(wa(`Página ${i+1} de ${tot}`),{x:W-mx-55,y:18,size:7,font:F,color:GR})});
+    return opt.doc?doc:await doc.save()}
+
+  /* ---------- Dossier de calidad del EDP: resumen + portada y anexos de cada partida cobrada ---------- */
+  function psSum(o){if(!o||!(o.PS||[]).length)return null;return o.PS.map(p=>({n:p.n.replace(/^Certificación de /,'').replace(/^Protocolo de recepción de /,''),st:p.st}))}
+  async function edpResumenPdf(PL,M,IT,pages,F,FB){const{rgb}=PL,doc=await PL.PDFDocument.create();F=await doc.embedFont(PL.StandardFonts.Helvetica);FB=await doc.embedFont(PL.StandardFonts.HelveticaBold);
+    const W=612,H=792,mx=32,NAV=rgb(.12,.22,.39),GR=rgb(.4,.45,.42),LN=rgb(.82,.85,.83),GRN=rgb(.11,.52,.29),RED=rgb(.78,.16,.16),ORA=rgb(.71,.33,.04),E=M.E;let pg,y;
+    const LG=await pdLogos(),lcm=LG.cm?await doc.embedPng(LG.cm.u).catch(()=>null):null,lch=LG.ch?await doc.embedPng(LG.ch.u).catch(()=>null):null;
+    const clp=v=>'$'+Math.round(v).toLocaleString('es-CL'),pc=v=>Math.abs(v)<1e-9?'—':(v*100).toFixed(1).replace('.',',')+'%';
+    const cols=[['ÍTEM',.07],['PARTIDA (LISTA A)',.33],['ANTERIOR',.075],['ESTE EDP',.075],['ACUMULADO',.08],['POR COBRAR',.08],['VALOR ESTE EDP',.11],['PROTOCOLOS',.13],['PÁGS.',.05]],tw=W-2*mx,ws=cols.map(c=>c[1]*tw);
+    const foot=()=>{pg.drawLine({start:{x:mx,y:26},end:{x:W-mx,y:26},thickness:.5,color:LN});pg.drawText(wa('CHIRINO STEEL · Obra CMPC Los Ángeles · Contrato M-723 · Dossier de calidad EDP N° '+E.n),{x:mx,y:16,size:6.8,font:F,color:GR})};
+    const hdr=()=>{let x=mx;const h=18;pg.drawRectangle({x:mx,y:y-h,width:tw,height:h,color:NAV});cols.forEach((c,i)=>{pg.drawText(wa(c[0]),{x:x+3,y:y-12,size:6,font:FB,color:rgb(1,1,1)});x+=ws[i]});y-=h};
+    const np=first=>{pg=doc.addPage([W,H]);y=H-30;foot();if(!first){pg.drawText(wa(`Resumen del estado de pago N° ${E.n} · continuación`),{x:mx,y,size:7.5,font:FB,color:GR});y-=10;hdr()}};
+    np(1);if(lcm){const sc=30/lcm.height;pg.drawImage(lcm,{x:mx,y:y-30,width:lcm.width*sc,height:30})}if(lch){const sc=30/lch.height;pg.drawImage(lch,{x:W-mx-lch.width*sc,y:y-30,width:lch.width*sc,height:30})}
+    const ctr=(t,yy,sz,f,c)=>{t=wa(t);pg.drawText(t,{x:(W-f.widthOfTextAtSize(t,sz))/2,y:yy,size:sz,font:f,color:c})};
+    ctr('DOSSIER DE CALIDAD · RESUMEN DEL ESTADO DE PAGO',y-5,6.8,FB,GR);ctr(`Estado de pago N° ${E.n} · corte ${fd(E.corte)}`,y-21,15,FB,NAV);ctr('Contrato M-723 · OC 4902649693 · CMPC Maderas, Planta Los Ángeles',y-31,7,F,GR);y-=38;pg.drawLine({start:{x:mx,y},end:{x:W-mx,y},thickness:2,color:NAV});y-=8;
+    const PSall=IT.flatMap(o=>o.PS||[]),nOk=PSall.filter(p=>p.st==='ok').length,nNo=PSall.filter(p=>p.st==='no').length,nPe=PSall.filter(p=>p.st==='pend').length,nTot=M.leaf.length+M.ind.length;
+    const K=[['PARTIDAS COBRADAS',IT.length+' de '+nTot,'en este estado de pago'],['PROTOCOLOS COMPLETOS',nOk+' de '+PSall.length,'documento adjunto y cumple'],['PENDIENTES · NO CUMPLE',nPe+' · '+nNo,'naranja / rojo en la tabla'],['TOTAL ESTE EDP',clp(M.T.ve),'neto, incluye GG y utilidad']],bw=(tw-18)/4;
+    K.forEach(([a,b,c],i)=>{const x=mx+i*(bw+6);pg.drawRectangle({x,y:y-40,width:bw,height:40,borderColor:LN,borderWidth:.6});pg.drawText(wa(a),{x:x+6,y:y-10,size:6,font:FB,color:GR});pg.drawText(wa(b),{x:x+6,y:y-26,size:i===3?11:13,font:FB,color:NAV});pg.drawText(wa(c),{x:x+6,y:y-35,size:5.8,font:F,color:GR})});y-=48;hdr();
+    const byC=new Map(IT.map(o=>[o.code,o]));
+    const row=(cells,o2={})=>{const sz=6.6,L=cells.map((c,i)=>i===7?null:wrap0(c,i===1&&o2.b?FB:F,sz,ws[i]-5)),ps=cells[7],h=Math.max(13,Math.max(...L.filter(Boolean).map(l=>l.length))*(sz+2)+5,ps&&ps.length?20:0);if(y-h<34){np()}
+      let x=mx;if(o2.bg)pg.drawRectangle({x:mx,y:y-h,width:tw,height:h,color:o2.bg});cells.forEach((c,i)=>{pg.drawRectangle({x,y:y-h,width:ws[i],height:h,borderColor:LN,borderWidth:.5});
+        if(i===7){if(ps&&ps.length){const cw=ws[i]/ps.length;ps.forEach((p,k)=>{const cx=x+cw*k+cw/2,cy=y-8;if(p.st==='ok'){pg.drawLine({start:{x:cx-3.5,y:cy},end:{x:cx-1,y:cy-3},thickness:1.3,color:GRN});pg.drawLine({start:{x:cx-1,y:cy-3},end:{x:cx+4,y:cy+3.5},thickness:1.3,color:GRN})}else if(p.st==='no'){pg.drawLine({start:{x:cx-3,y:cy-3},end:{x:cx+3,y:cy+3},thickness:1.3,color:RED});pg.drawLine({start:{x:cx-3,y:cy+3},end:{x:cx+3,y:cy-3},thickness:1.3,color:RED})}else{const t='pend.';pg.drawText(t,{x:cx-F.widthOfTextAtSize(t,5.5)/2,y:cy-2,size:5.5,font:FB,color:ORA})}
+          const nm=wa(p.n).slice(0,12);pg.drawText(nm,{x:cx-F.widthOfTextAtSize(nm,4.6)/2,y:y-h+3,size:4.6,font:F,color:GR})})}else{pg.drawText('—',{x:x+ws[i]/2-2,y:y-h/2-2,size:6.5,font:F,color:LN})}}
+        else L[i].forEach((l,k)=>{const r=i>=2&&i<=6,f=(o2.b&&(i===1||i===6))||(i===3&&!o2.g)?FB:F,w=f.widthOfTextAtSize(l,sz);pg.drawText(l,{x:r?x+ws[i]-3-w:i===8?x+(ws[i]-w)/2:x+3,y:y-3-(k+1)*(sz+2)+1,size:sz,font:f,color:o2.c||(i===3?NAV:rgb(.12,.14,.13))})});x+=ws[i]});y-=h};
+    const leafBy=new Map(M.leaf.map(r=>[r.code||r.it,r]));
+    M.rows.forEach(r=>{if(r.g){if(r.lv<=2)row(['',`${r.it} · ${r.ds}`,'','','','','','',''],{bg:rgb(.93,.95,.97),b:1,c:NAV});return}
+      const o=byC.get(r.code||r.it),ch=r.pe>0,pp=pages.get(r.code||r.it);row([r.it,r.ds,pc(r.pa),pc(r.pe),pc(r.pa+r.pe),pc(1-r.pa-r.pe),ch?clp(r.ve):'—',ch?psSum(o):null,pp||''],{c:ch?null:rgb(.55,.58,.56),g:!ch})});
+    row(['','Total costo directo','','','','',clp(M.CD.ve),null,''],{b:1,bg:rgb(.965,.97,.97)});
+    row(['','Costos indirectos del contrato','','','','','','',''],{bg:rgb(.93,.95,.97),b:1,c:NAV});
+    M.ind.forEach(r=>{const o=byC.get(r.code),ch=r.pe>0,pp=pages.get(r.code);row(['Ind. '+r.it,r.ds,pc(r.pa),pc(r.pe),pc(r.pa+r.pe),pc(1-r.pa-r.pe),ch?clp(r.ve):'—',ch?psSum(o):null,pp||''],{c:ch?null:rgb(.55,.58,.56),g:!ch})});
+    row(['','Total costo indirecto','','','','',clp(M.CI.ve),null,''],{b:1,bg:rgb(.965,.97,.97)});
+    /* totales */
+    const TT=[['Costo directo',M.CD.ve],['Costo indirecto',M.CI.ve]].concat(M.gg.map(g=>[g.ds+' (proporcional)',g.ve])).concat([['Total este estado de pago (neto)',M.T.ve]]);if(y-TT.length*14-20<34)np();y-=8;
+    TT.forEach(([a,v],i)=>{const last=i===TT.length-1,x=W-mx-250;if(last)pg.drawRectangle({x,y:y-14,width:250,height:14,color:NAV});pg.drawRectangle({x,y:y-14,width:250,height:14,borderColor:LN,borderWidth:.5});pg.drawText(wa(a),{x:x+5,y:y-10,size:7.2,font:last?FB:F,color:last?rgb(1,1,1):rgb(.12,.14,.13)});const t=clp(v);pg.drawText(t,{x:x+245-FB.widthOfTextAtSize(t,7.5),y:y-10,size:7.5,font:FB,color:last?rgb(1,1,1):NAV});y-=14});
+    y-=8;if(y<150)np();wrap0('Anterior = % cobrado en estados de pago previos · Este EDP = % que se cobra ahora · Por cobrar = lo que queda de la partida. En gris, partidas sin cobro en este EDP. Protocolos: visto = adjunto y cumple · X = no cumple · pend. = falta el documento · — no corresponde. Págs. = dónde están su portada y anexos en este dossier.',F,6.5,tw).forEach(l=>{pg.drawText(l,{x:mx,y:y-7,size:6.5,font:F,color:GR});y-=9});
+    y-=6;pg.drawRectangle({x:mx,y:y-34,width:tw,height:34,borderColor:LN,borderWidth:.6});pg.drawText('Observaciones del ITO:',{x:mx+5,y:y-10,size:7.5,font:F,color:GR});y-=74;
+    ['Control de calidad · Chirino Steel','Administrador de contrato · Chirino Steel','ITO · CMPC'].forEach((t,i)=>{const fw=(tw-40)/3,x=mx+i*(fw+20);pg.drawLine({start:{x,y},end:{x:x+fw,y},thickness:.8,color:rgb(.2,.2,.2)});const l=wa(t);pg.drawText(l,{x:x+(fw-F.widthOfTextAtSize(l,7))/2,y:y-10,size:7,font:F})});
+    return doc}
+  const wrap0=(t,f,sz,w)=>{const out=[];String(wa(t)).split('\n').forEach(par=>{let ln='';par.split(' ').forEach(wd=>{const tt=ln?ln+' '+wd:wd;if(f.widthOfTextAtSize(tt,sz)>w&&ln){out.push(ln);ln=wd}else ln=tt});out.push(ln)});return out};
+  async function edpDossier(S,ret){if(!ret)toast('Armando el dossier de calidad (resumen + portadas + anexos)…');const PL=pdfLib(),M=edpModel(S),IT=await edpItems(S,M);
+    const P=[];for(const o of IT)P.push({o,d:await edpPdf(o,M.E,{doc:true})});
+    let R=await edpResumenPdf(PL,M,IT,new Map());const nR=R.getPageCount();let at=nR+1;const pages=new Map();P.forEach(x=>{const n=x.d.getPageCount();pages.set(x.o.code,n>1?at+'–'+(at+n-1):String(at));at+=n});
+    R=await edpResumenPdf(PL,M,IT,pages);const out=R;for(const x of P){const cp=await out.copyPages(x.d,x.d.getPageIndices());cp.forEach(p=>out.addPage(p))}
+    const tot=out.getPageCount(),F=await out.embedFont(PL.StandardFonts.Helvetica);out.getPages().forEach((p,i)=>{if(i<nR)p.drawText(`Página ${i+1} de ${tot}`,{x:612-32-55,y:16,size:6.8,font:F,color:PL.rgb(.4,.45,.42)})});
+    const u8=await out.save();if(ret)return u8;const b=new Blob([u8],{type:'application/pdf'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Dossier_calidad_EDP${String(M.E.n).padStart(2,'0')}_M-723_corte-${M.E.corte}.pdf`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(`Dossier listo: ${tot} páginas`)}
+
+  async function psPortada(code){toast('Armando la portada…');try{const S=edpS(),M=edpModel(S),IT=await edpItems(S,M,code),o=IT[0];if(!o){toast('Partida no encontrada');return}
+      const u8=await edpPdf(o,o.r.pe>0?M.E:null),b=new Blob([u8],{type:'application/pdf'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Portada_${o.r.it}_${String(o.r.ds).replace(/[\\/:*?"<>|]/g,'-').slice(0,40)}.pdf`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}catch(e){alert('No se pudo armar la portada: '+e.message)}}
+  function psCard(tipo){const A=LA();if(!A)return'';const codes=tipo==='fab'?Object.keys(EDKG):Object.keys(EDCIV);const all=EDPL||[];
+    return`<div class="mc" style="margin-top:14px"><div class="card-h" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0;font-size:16px">Portadas por partida (Lista A)</h2><span class="mini">cada partida con sus protocolos y su portada para firmar</span></div>
+      <table class="mdt"><thead><tr><th class="l">Partida</th>${tipo==='fab'?'<th>Fabricación</th><th>Galvanizado / pintura</th>':'<th>Avance</th>'}<th class="l">Protocolos</th><th></th></tr></thead><tbody>${codes.map(code=>{const it=A.items.find(i=>i.it===code);if(!it)return'';const s=edpSrc(code,HOY,code),PS=psDocs(code,s,all,null),FBk=psFab(code),tp=psTipo(code);
+        return`<tr><td class="l"><b>${code}</b> · ${esc(it.ds)}</td>${tipo==='fab'?`<td>${pct1(FBk?FBk.fab:0)}</td><td><b style="color:#1D8649">${pct1(FBk?FBk.rec:0)}</b> <small>${tp==='duc'?'pintura':'galv.'}</small></td>`:`<td>${s.av!=null?pct1(s.av):'—'}</td>`}<td class="l"><small>${PS.map(p=>(p.st==='ok'?'✓ ':p.st==='no'?'✗ ':'· ')+p.n.replace(/^Certificación de /,'')).join(' · ')}</small></td><td style="white-space:nowrap"><button class="btn sm" data-psm="${code}">📎 Protocolos</button> <button class="btn sm" data-psp="${code}">🖨 Portada</button></td></tr>`}).join('')}</tbody></table></div>`}
   async function edpProtDl(code,S,M){toast('Armando el protocolo con sus anexos…');try{const IT=await edpItems(S,M),o=IT.find(x=>x.code===code);if(!o){toast('Esta partida no tiene % cobrado en este EDP');return}
       const u8=await edpPdf(o,M.E),b=new Blob([u8],{type:'application/pdf'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Protocolo_EDP${String(M.E.n).padStart(2,'0')}_${(o.r.code?'Ind'+o.r.it:o.r.it)}_${String(o.r.ds).replace(/[\\/:*?"<>|]/g,'-').slice(0,40)}.pdf`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(`Protocolo listo: portada + ${(o.pq||[]).length} anexo${(o.pq||[]).length===1?'':'s'}`)}catch(e){alert('No se pudo armar el PDF: '+e.message)}}
   /* adjuntar protocolos de calidad (Tabla de medición) */
@@ -3208,11 +3316,12 @@ body{background:var(--bg)!important}
     const IT=await edpItems(S,M0),L=IT;
     for(const o of IT){const{code,r,s,x,sg,ph}=o,dir=root+safe(`${r.code?'Indirecto '+r.it:r.it} ${r.ds}`)+'/';
       if(sg){try{const u8=await blobU8(sg.b),ty=(sg.b&&sg.b.type)||sg.mime||'';files.push([dir+'0_Protocolo_firmado_ITO.'+(/pdf/.test(ty)?'pdf':/png/.test(ty)?'png':'jpg'),u8])}catch(e){}}
-      try{const u8=await edpPdf(o,E);files.push([dir+'1_Protocolo_EDP_portada_y_anexos.pdf',u8 instanceof Uint8Array?u8:new Uint8Array(u8)])}catch(e){}
-      {let j=0;for(const p of (o.pq||[])){try{const u8=await blobU8(p.b);j++;const ty=(p.b&&p.b.type)||p.mime||'';files.push([dir+'Protocolos_de_calidad/'+String(j).padStart(2,'0')+'_'+String((o.lab[p.fk]||'').split(' · ')[0]+' '+(p.obs||'protocolo')).replace(/[\\/:*?"<>|]/g,'-').slice(0,70).trim()+'.'+(/pdf/.test(ty)?'pdf':/png/.test(ty)?'png':'jpg'),u8])}catch(e){}}}
+      try{const u8=await edpPdf(o,E);files.push([dir+'1_Portada_y_anexos.pdf',u8 instanceof Uint8Array?u8:new Uint8Array(u8)])}catch(e){}
+      {let j=0;for(const p of (o.PS||[]).flatMap(x=>x.L).concat(o.pq||[])){try{const u8=await blobU8(p.b);j++;const ty=(p.b&&p.b.type)||p.mime||'';files.push([dir+'Protocolos_de_calidad/'+String(j).padStart(2,'0')+'_'+String((o.lab[p.fk]||'').split(' · ')[0]+' '+(p.obs||'protocolo')).replace(/[\\/:*?"<>|]/g,'-').slice(0,70).trim()+'.'+(/pdf/.test(ty)?'pdf':/png/.test(ty)?'png':'jpg'),u8])}catch(e){}}}
       let i=0;for(const p of ph){try{let u8=null;if(p.b)u8=await blobU8(p.b);else if(p.url)u8=new Uint8Array(await (await fetch(p.url)).arrayBuffer());if(u8){i++;const ty=(p.b&&p.b.type)||p.ty||'',ext=/pdf/.test(ty)||/\.pdf$/i.test(p.fn||'')?'pdf':/png/.test(ty)?'png':'jpg',tg=(s.k==='man'?(p.obs||''):(o.lab[p.fk]?String(o.lab[p.fk]).split(' · ')[0]+' ':'')+tgLab(p.tg)).replace(/[\\/:*?"<>|]/g,'-').slice(0,50).trim();files.push([dir+'Fotos_y_documentos/'+String(i).padStart(3,'0')+'_'+(p.d||'')+(tg?'_'+tg:'')+'.'+ext,u8])}}catch(e){}}
       if(!sg&&!ph.length&&!(o.pq||[]).length)files.push([dir+'FALTA_respaldo.txt',`Falta: ${!sg?'protocolo firmado por el ITO. ':''}${!ph.length?'fotos o documentos. ':''}Se pide: ${s.src||''}`]);
       files.st[dir]=x.st==='ok'?'ok':'falta'}
+    try{const dz=await edpDossier(S,1);files.unshift([root+`Dossier_calidad_EDP_${String(E.n).padStart(2,'0')}_M-723.pdf`,dz instanceof Uint8Array?dz:new Uint8Array(dz)])}catch(e){}
     const xb=await edpXls(S,{ret:1,IT});files.unshift([root+`EDP_${String(E.n).padStart(2,'0')}_M-723_corte-${E.corte}.xlsx`,new Uint8Array(await xb.arrayBuffer())]);
     return{root,files,L,E,M0}}
   async function edpZip(S,B){if(!B){toast('Armando la carpeta del EDP…');B=await edpBuild(S)}const{root,files,L}=B;
@@ -3404,7 +3513,7 @@ body{background:var(--bg)!important}
   const CJA=['3.2','3.2','3.2','3.2','3.2','3.2','3.2','3.2','3.2','3.2','3.2','3.2','3.7','3.3','3.6'];
   const mman=()=>{try{return JSON.parse(localStorage.getItem('m723_mont'))||{}}catch(e){return{}}};
   function cjData(){const fk=fabK(),P=fk.P,MM=mman();return VIS.conj.map((c,i)=>{const ot=/Tramo norte/.test(c.n)?P.filter(p=>p.proyectoId==='ot4502'):/Ducter/.test(c.n)?P.filter(isDu):P.filter(p=>p.proyectoId==='estructuras'&&(p.notas||'').includes(c.n)),s=f=>ot.filter(f).reduce((a,p)=>a+(+p.kg||0),0);
-      const pz={kg:s(()=>1),fab:s(p=>['terminada','despachada','montada'].includes(p.estado)),des:s(p=>['despachada','montada'].includes(p.estado)),mon:s(p=>p.estado==='montada'),n:ot.length};
+      const pz={kg:s(()=>1),rec:s(p=>(p.estado==='terminada'&&p.galv===true)||['despachada','montada'].includes(p.estado)),fab:s(p=>['terminada','despachada','montada'].includes(p.estado)),des:s(p=>['despachada','montada'].includes(p.estado)),mon:s(p=>p.estado==='montada'),n:ot.length};
       const man=MM[i];const mon=man!=null?c.kg*man/100:pz.mon;
       const fr=CJF[i].map(id=>({id,s:fst(id,CUT)})),ready=fr.length?fr.every(o=>o.s.poured):true,act=D.rev.find(r=>r.c===CJA[i]);
       return{i,c,pz,mon,man,fr,ready,act,du:/Ducter/.test(c.n)}})}
@@ -3905,14 +4014,14 @@ body{background:var(--bg)!important}
   const fList0=fk=>ftx('readonly',s=>fk?s.index('fk').getAll(fk):s.getAll()).catch(()=>[]);
   const fAdd0=o=>ftx('readwrite',s=>s.add(o)),fDel0=id=>ftx('readwrite',s=>s.delete(id)),fPut0=o=>ftx('readwrite',s=>s.put(o));
   const FMK='m723_fmeta',fCloud=()=>!!(window.SBF&&SBF.ok()),fExt=b=>{const t=(b&&b.type)||'';return/pdf/.test(t)?'pdf':/png/.test(t)?'png':'jpg'};
-  const fMeta=o=>({id:o.cid,cid:o.cid,fk:o.fk,et:o.et||'',em:o.em||'',pts:o.pts||[],tg:o.tg||'',d:o.d||'',at:o.at||'',by:o.by||'',obs:o.obs||'',mime:o.mime||((o.b&&o.b.type)||''),fn:o.fn||'',path:o.path});
+  const fMeta=o=>({id:o.cid,cid:o.cid,fk:o.fk,et:o.et||'',em:o.em||'',pts:o.pts||[],ps:o.ps||'',ck:o.ck||'',tg:o.tg||'',d:o.d||'',at:o.at||'',by:o.by||'',obs:o.obs||'',mime:o.mime||((o.b&&o.b.type)||''),fn:o.fn||'',path:o.path});
   const fMget=()=>{try{return JSON.parse(localStorage.getItem(FMK)||'[]')||[]}catch(e){return[]}},fMset=M=>jset(FMK,M);
   async function fUp(o){if(!fCloud()||!o.b||o.fk==='terreno'||o.cid)return false;const cid=tid('m'),path='med/'+String(o.fk).replace(/[^\w.-]/g,'_')+'/'+cid+'.'+fExt(o.b);await SBF.up(path,o.b);o.cid=cid;o.path=path;await fPut0(o);const M=fMget();M.push(fMeta(o));fMset(M);return true}
   let FSP=null,FSYT=0,FSR=null,FERR=[],FREP=0;const fErr=m=>{FERR.unshift(new Date().toLocaleTimeString('es-CL')+' · '+m);FERR=FERR.slice(0,6)};
   function fSync(){if(!fCloud())return Promise.resolve();if(FSP)return FSP;const raw=localStorage.getItem(FMK);if(raw===FSR&&Date.now()-FSYT<20000)return Promise.resolve();
     FSP=(async()=>{const L=await fList0();let up=0;for(const o of L){if(!o.cid&&o.fk!=='terreno'&&o.b){try{if(await fUp(o))up++}catch(e){fErr('No se pudo subir una foto: '+e.message)}}}
       const M=fMget(),C=new Map(M.map(m=>[m.cid,m])),have=new Map(L.filter(o=>o.cid).map(o=>[o.cid,o]));let dn0=0;
-      for(const m of M){const o=have.get(m.cid);if(!o){if(!m.path)continue;try{const b=await SBF.get(m.path);await fAdd0(Object.assign({},m,{b}));dn0++}catch(e){fErr('No se pudo bajar '+m.path+': '+e.message)}}else if(o.obs!==m.obs||o.d!==m.d||o.tg!==m.tg||o.em!==m.em||JSON.stringify(o.pts||[])!==JSON.stringify(m.pts||[])){o.obs=m.obs;o.d=m.d;o.tg=m.tg;o.em=m.em;o.pts=m.pts;await fPut0(o)}}
+      for(const m of M){const o=have.get(m.cid);if(!o){if(!m.path)continue;try{const b=await SBF.get(m.path);await fAdd0(Object.assign({},m,{b}));dn0++}catch(e){fErr('No se pudo bajar '+m.path+': '+e.message)}}else if(o.obs!==m.obs||o.d!==m.d||o.tg!==m.tg||o.em!==m.em||(o.ck||'')!==(m.ck||'')||JSON.stringify(o.pts||[])!==JSON.stringify(m.pts||[])){o.obs=m.obs;o.d=m.d;o.tg=m.tg;o.em=m.em;o.pts=m.pts;o.ck=m.ck;o.ps=m.ps;await fPut0(o)}}
       for(const o of L)if(o.cid&&!C.has(o.cid))await fDel0(o.id);
       if(window.MP_REPUSH&&(!FREP||up)){FREP=1;try{const ok=await MP_REPUSH(FMK);if(!ok)fErr('La lista de fotos no se pudo guardar en la nube: '+(window.MP_SYNCST?MP_SYNCST(FMK):''))}catch(e){fErr('Lista de fotos: '+e.message)}}
       FSYT=Date.now();FSR=localStorage.getItem(FMK);if(dn0){if(typeof toast==='function')toast(dn0+' foto'+(dn0>1?'s':'')+' nueva'+(dn0>1?'s':'')+' de otros usuarios');try{if(!document.querySelector('.mpm')){if(PAGE==='med')med();else if(PAGE==='eepp')eepp()}}catch(e){}}})().catch(e=>fErr(e.message)).finally(()=>{FSP=null});return FSP}
@@ -4023,7 +4132,8 @@ body{background:var(--bg)!important}
   function medFM(){frel();const c=$('p-med');if(MDK){medFMd(MDK);return}const T=MDT;let kp,body,cols;
     const tabs=TB([['Medición de',tSeg([['civ','Obra civil'],['fab','Fabricación'],['mon','Montaje']],MDT,'mdt')]]);
     if(T==='fab'){const R=fabRows(),E=R.filter(r=>!r.du),Du=R.filter(r=>r.du),sk=L=>L.reduce((a,r)=>a+r.kg,0),st=L=>L.reduce((a,r)=>a+r.t,0),K=sk(R)||1,lib=R.filter(r=>{const n=protN('fab',r.fk);return n.ok===n.n}).length;
-      kp=[['Avance de fabricación',pct1(st(R)/K),n0(st(R))+' de '+n0(sk(R))+' kg terminados'],['Estructuras',pct1(st(E)/(sk(E)||1)),n0(st(E))+' de '+n0(sk(E))+' kg'],['Ductos',pct1(st(Du)/(sk(Du)||1)),n0(st(Du))+' de '+n0(sk(Du))+' kg'],['Protocolos de fabricación',lib+' de '+R.length,'Liberados con todos sus puntos']];
+      const PA=PZ()||[],gal=p=>p.estado==='terminada'&&p.galv===true||['despachada','montada'].includes(p.estado),skp=L=>L.reduce((a,p)=>a+(+p.kg||0),0),ge=skp(PA.filter(p=>p.proyectoId!=='ductos'&&gal(p))),pd=skp(PA.filter(p=>p.proyectoId==='ductos'&&gal(p))),gk=sk(E),pk=sk(Du);
+      kp=[['Estructuras · fabricación',pct1(st(E)/(sk(E)||1)),n0(st(E))+' de '+n0(sk(E))+' kg'],['Estructuras · galvanizado',pct1(gk?ge/gk:0),n0(ge)+' de '+n0(gk)+' kg galvanizados'],['Ductos · fabricación',pct1(st(Du)/(sk(Du)||1)),n0(st(Du))+' de '+n0(sk(Du))+' kg'],['Ductos · pintura',pct1(pk?pd/pk:0),n0(pd)+' de '+n0(pk)+' kg pintados']];
       cols=['Conjunto','Kg','Peso','Kg terminados','Avance','Protocolo','Fotos'];
       const tr=L=>L.map(r=>`<tr class="mdr" data-fmk="${r.fk}"><td class="l"><b>${esc(r.n)}</b>${r.man?'<small>Kg ingresados en la medición</small>':''}</td><td>${n0(r.kg)}</td><td>${pct1(r.kg/K)}</td><td>${n0(r.t)}</td><td class="mdav">${fmBar(r.r)}</td><td>${protCell('fab',r.fk)}</td><td class="mdfn" data-fk="${r.fk}">·</td></tr>`).join('');
       body=`<tr class="mdg"><td colspan="7">Estructuras · ${n0(sk(E))} kg</td></tr>${tr(E)}<tr class="mdg"><td colspan="7">Ductos · ${n0(sk(Du))} kg</td></tr>${tr(Du)}`}
@@ -4036,9 +4146,11 @@ body{background:var(--bg)!important}
     c.innerHTML=head('<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>','Tabla de medición',T==='fab'?'Avance de fabricación por conjunto (kg terminados) con su protocolo de calidad y fotos. Es el respaldo para cobrar la fabricación en el estado de pago.':'Prearmado, armado y montaje de equipos, estructuras y ductos, con su protocolo de calidad y fotos. Es el respaldo para cobrar el montaje en el estado de pago.',xMenu('mdX',[['s','Estado de fotos compartidas','Ver si las fotos subieron y bajaron de la nube'],['f','Respaldar fotos','Archivo para pasarlas a otro computador']].concat(MCE()?[['g','Cargar fotos','Desde un respaldo de fotos']]:[]),'Fotos'))+tabs+
       `<div class="kst" style="margin-top:12px">${kp.map(k=>`<div class="k"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join('')}</div>
       <div class="mc pad0" style="overflow-x:auto"><table class="mdt"><thead><tr>${cols.map((h,j)=>`<th class="${j?'':'l'}">${h}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div>
+      ${T==='fab'?psCard('fab'):''}
       <p class="note" style="margin-top:10px">${T==='fab'?'El avance sale de los kg terminados del planificador de maestranza; si falta un dato, ingrésalo en el conjunto.':'El avance de equipos sale de Tareas mecánicas y el de estructuras y ductos de Montaje de estructuras; también se puede ingresar aquí.'} Clic en una fila para medir, completar el protocolo y subir fotos.</p>`;
     c.querySelectorAll('[data-mdt]').forEach(b=>b.onclick=()=>{MDT=b.dataset.mdt;MDK=null;med()});
     c.querySelectorAll('[data-fmk]').forEach(r=>r.onclick=()=>{MDK=r.dataset.fmk;med();scrollTo(0,0)});
+    c.querySelectorAll('[data-psm]').forEach(b=>b.onclick=e=>{e.stopPropagation();psModal(b.dataset.psm,()=>{fList().then(L=>{EDPL=L;med()})})});c.querySelectorAll('[data-psp]').forEach(b=>b.onclick=e=>{e.stopPropagation();psPortada(b.dataset.psp)});if(T==='fab'&&!EDPL.length)fList().then(L=>{if(L.length){EDPL=L;if(!MDK&&MDT==='fab')med()}});
     xBind('mdX',{f:fExport,g:fImport,s:()=>fDiag()});
     fList().then(A=>{const n={};A.forEach(p=>n[p.fk]=(n[p.fk]||0)+1);c.querySelectorAll('.mdfn').forEach(td=>td.textContent=n[td.dataset.fk]||'')})}
   /* piezas del planificador por conjunto, con su tramo de la Gantt y su plano */
