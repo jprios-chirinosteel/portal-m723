@@ -1337,7 +1337,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 16-12 01:12</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 16-12 01:47</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -2299,7 +2299,7 @@ const MP=(()=>{
         if(!Object.keys(W).length)M.L.forEach(x=>{if(d>=x.s&&d<=x.f){const it=FRI[x.l.fr]||'gen';W[it]=(W[it]||0)+x.w/x.l.dur}});
         const t=hsum(Object.values(W));if(t>0)Object.entries(W).forEach(([it,w])=>{sp[it]=(sp[it]||0)+sub*w/t;addM(k,it,sub*w/t)});else{sp.gen+=sub;addM(k,'gen',sub)}addW_(k,'sub',sub)}
       const o=ASOWN(k,di);ind.sup+=(o.sup||0)*h;ind.pre+=(o.pre||0)*h;sp.cssa+=(o.otr||0)*h;if(o.otr)addM(k,'cssa',(o.otr||0)*h);const oh=((o.sup||0)+(o.pre||0)+(o.otr||0))*h;if(oh)addW_(k,'cs',oh)});
-    const lp={maes:0,fae:0,civ:0};Object.entries(S.days||{}).forEach(([k,di])=>{const h=+di.hh||0;lp.civ+=(sumO(di.sub)||(!di.sub?di.dot||0:0))*h;const o=ASOWN(k,di);lp.fae+=((o.sup||0)+(o.pre||0)+(o.otr||0))*h});
+    const lp={maes:0,fae:0,civ:0,ofi:0};Object.entries(S.days||{}).forEach(([k,di])=>{const h=+di.hh||0;lp.civ+=(sumO(di.sub)||(!di.sub?di.dot||0:0))*h;const o=ASOWN(k,di);lp.fae+=((o.sup||0)+(o.pre||0)+(o.otr||0))*h});
     HHL().forEach(e=>{const v=e.hhT!=null?+e.hhT:(+e.per||0)*(+e.h||0);sp[e.it]=(sp[e.it]||0)+v;addM(e.d,e.it,v);const lg=e.lug||(e.who==='sub'?'civ':'fae');lp[lg]=(lp[lg]||0)+v;addW_(e.d,e.who==='sub'?'sub':'cs',v)});
     // avance físico: subcontrato desde el parte; Chirino manual
     const frA={},frW={};M.L.forEach(x=>{const it=FRI[x.l.fr];if(!it)return;frA[it]=(frA[it]||0)+x.w*realF(x,CUT);frW[it]=(frW[it]||0)+x.w});
@@ -2350,7 +2350,7 @@ const MP=(()=>{
   /* ---------- HH por lugar: maestranza Concepción · faena Los Ángeles · subcontrato ---------- */
   const isFab=e=>/fabricaci|maestranza/i.test(e);
   const BUDL=()=>{let m=0,f=0,c=0;D.items.forEach(i=>{if(i.who==='sub'){c+=i.hh;return}const lf=(i.lines||[]).filter(l=>isFab(l.e)).reduce((a,l)=>a+l.hh,0);m+=lf;f+=i.hh-lf});return{maes:m,fae:f,civ:c}};
-  const LUG={maes:['Maestranza · Concepción','Fabricación en taller','#7c3aed'],fae:['Faena · Los Ángeles','Montaje Chirino en terreno','#334155'],civ:['Subcontrato civil','Obra civil en faena','#eb6834']};
+  const LUG={maes:['Maestranza · Concepción','Fabricación en taller','#7c3aed'],ofi:['Oficina · Concepción','Oficina técnica y adquisiciones','#0f766e'],fae:['Faena · Los Ángeles','Montaje Chirino en terreno','#334155'],civ:['Subcontrato civil','Obra civil en faena','#eb6834']};
   function hhPlaces(C){const B=BUDL();return`<div class="hlp">${Object.keys(LUG).map(k=>{const [n,s,c]=LUG[k],r=C.lp[k]||0,b=B[k],L=HHL().filter(e=>(e.lug||(e.who==='sub'?'civ':'fae'))===k).sort((a,b)=>b.d.localeCompare(a.d));
       return`<div class="hlc" style="--c:${c}"><div class="hlh"><b>${n}</b><span>${s}</span></div>
         <div class="hln"><div><small>Presupuesto</small><b>${n0(b)}</b></div><div><small>Reales</small><b>${n0(r)}</b></div><div><small>Usado</small><b>${b?Math.round(r/b*100):0}%</b></div></div>
@@ -5069,7 +5069,10 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
   try{if(typeof S!=='undefined'&&S&&!(typeof DEMO!=='undefined'&&DEMO)){const SD=[['4503','1.6','Fabricación de ductos y accesorios','2.1.1',11,'OT 4503 - Fabricación ductos sistema aspiración',[["2026-11-20", 9], ["2026-11-21", 32], ["2026-11-23", 45], ["2026-11-24", 45], ["2026-11-25", 63], ["2026-11-26", 45], ["2026-11-27", 45], ["2026-11-28", 72], ["2026-11-30", 51], ["2026-12-01", 54], ["2026-12-02", 81], ["2026-12-03", 36], ["2026-12-04", 24], ["2026-12-07", 54], ["2026-12-09", 45], ["2026-12-10", 45], ["2026-12-11", 48], ["2026-12-12", 32], ["2026-12-14", 42]]],['4502','1.4','Fabricación de soportes prioritarios','1.1.1.2',10,'OT 4502 - Fabricación estructuras sistema aspiración',[["2026-11-09", 36], ["2026-11-10", 18], ["2026-11-11", 18], ["2026-11-12", 36], ["2026-11-13", 36.07], ["2026-11-14", 40], ["2026-11-16", 81], ["2026-11-17", 81], ["2026-11-18", 36], ["2026-11-19", 36], ["2026-11-20", 36], ["2026-11-23", 72], ["2026-11-24", 45], ["2026-11-25", 27], ["2026-11-26", 16.5], ["2026-11-27", 36], ["2026-11-28", 16], ["2026-11-30", 36], ["2026-12-01", 27], ["2026-12-02", 28.5], ["2026-12-03", 63], ["2026-12-04", 48], ["2026-12-07", 54], ["2026-12-09", 69], ["2026-12-10", 36], ["2026-12-11", 42.07], ["2026-12-12", 56], ["2026-12-14", 45]]]];
     if(!S.hhseed1){S.hhlog=S.hhlog||[];const have=new Set(S.hhlog.map(e=>e.id)),dup=new Set(S.hhlog.filter(e=>e.src==='parte').map(e=>e.act+'|'+e.d));let n=0;
     SD.forEach(([ot,act,actn,it,pt,txt,L])=>L.forEach(([d,v])=>{const id='pm'+ot+'-'+d;if(have.has(id))return;if(dup.has(act+'|'+d)){const o=S.hhlog.find(e=>e.src==='parte'&&e.act===act&&e.d===d);if(o&&o.pt!==pt){o.pt=pt;n++}return}S.hhlog.push({id,d,who:'cs',lug:'maes',tipo:'dia',act,actn,it,pt,e:'Parte diario maestranza · '+txt,hhT:v,src:'parte'});n++}));
-    S.hhseed1=1;save()}}}catch(e){}
+    S.hhseed1=1;save()}
+    if(!S.hhseed2){S.hhlog=S.hhlog||[];const have=new Set(S.hhlog.map(e=>e.id));let n=0;
+      [['pd','P7','Planos de taller y coordinación de suministros','GG.4',7,'Dibujante · planos de taller (1 persona, 6 h/día L-V)',6,["2026-11-02", "2026-11-03", "2026-11-04", "2026-11-05", "2026-11-06", "2026-11-09", "2026-11-10", "2026-11-11", "2026-11-12", "2026-11-13", "2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15"]],['pa','P9','Compra y recepción de materias primas','GG.2',9,'Adquisiciones · compras y OC (10 HH/día L-V desde la 1ª OC)',10,["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-30", "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-07", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-14", "2026-12-15"]]].forEach(([p,act,actn,it,pt,txt,v,L])=>L.forEach(d=>{const id=p+'-'+d;if(have.has(id))return;S.hhlog.push({id,d,who:'cs',lug:'ofi',tipo:'dia',act,actn,it,pt,e:txt,hhT:v,src:'oficina'});n++}));
+      S.hhseed2=1;save()}}}catch(e){}
 
   const PHK='m723_prohh';
   const PHH=()=>{try{const o=JSON.parse(localStorage.getItem(PHK));return o&&typeof o==='object'?o:{}}catch(e){return{}}};
