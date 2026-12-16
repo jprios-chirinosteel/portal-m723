@@ -1349,7 +1349,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 16-12 16:55</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 16-12 17:25</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -3024,7 +3024,7 @@ body{background:var(--bg)!important}
   function edpResp(code,M,src){const cob=(M.pa||0)+(M.pe||0)>0;if(!cob)return{st:'—',cls:'na'};const f=(EDPF&&src.fk.length)?src.fk.reduce((a,k)=>a+(EDPF[k]||0),0):null,pq=EDPF&&src.fk.length?src.fk.reduce((a,k)=>a+(EDPF['pq:'+k]||0),0):0,sg=EDPF?(EDPF[edpFk(code)]||0):0;
     if(src.k==='man')return{st:sg?'ok':'manual',cls:sg?'ok':'warn',f,sg,pq};const pOk=!src.prot||!src.prot[1]||src.prot[0]>=src.prot[1];const ok=pOk&&(f==null||f>0)&&sg>0;return{st:ok?'ok':'warn',cls:ok?'ok':'warn',f,sg,pq}}
   async function edpLoadF(){try{const L=(await fList()).filter(o=>!o.off);EDPL=L;const m={};L.forEach(o=>{if(o.fk){const k=o.tg==='pq'?'pq:'+o.fk:o.fk;m[k]=(m[k]||0)+1}});EDPF=m}catch(e){EDPF={}}if(PAGE==='eepp'&&EPV==='edp')edpPage()}
-  function edpPage(){const c=$('p-eepp');const A=LA();const GBX=!!(A&&A.gb==='cd'),PG=p=>(Math.round(p*1e6)/1e4).toLocaleString('es-CL',{maximumFractionDigits:4})+'%';const tabs=TB([['Ver',tSeg([['edp','Estado de pago CMPC'],['proy','Proyección mensual']],EPV,'epv')]]);
+  function edpPage(){setTimeout(()=>seedTopo().then(n=>{if(n&&PAGE==='eepp'){EDPF=null;edpPage()}}),600);const c=$('p-eepp');const A=LA();const GBX=!!(A&&A.gb==='cd'),PG=p=>(Math.round(p*1e6)/1e4).toLocaleString('es-CL',{maximumFractionDigits:4})+'%';const tabs=TB([['Ver',tSeg([['edp','Estado de pago CMPC'],['proy','Proyección mensual']],EPV,'epv')]]);
     if(!A){c.innerHTML=head(IC.p,'Estados de pago','Sin la Lista A del contrato cargada.')+tabs;wireEpv();return}
     if(EDPF===null||Date.now()-(edpLoadF.t||0)>8000){if(EDPF===null)EDPF={};edpLoadF.t=Date.now();edpLoadF()}
     const S=edpS(),M=edpModel(S),E=M.E,can=window.MP_CAN?MP_CAN('eepp'):true,dis=can&&E.st!=='aprobado'?'':'disabled';
@@ -3281,7 +3281,7 @@ body{background:var(--bg)!important}
     r++;R.box(r,2,r,10,'Protocolos: ✔ adjunto y cumple · ✖ no cumple · pend. falta el documento · — no corresponde. En gris, partidas sin cobro en este EDP. Los PDF van en la carpeta .zip y en el dossier PDF.',{i:1,sz:8,c:'595959'});r+=2;
     R.box(r,2,r+1,10,'Observaciones del ITO:',{bd:1,sz:9,va:'top'});R.h(r,18).h(r+1,18);r+=4;[[2,3,'Control de calidad · Chirino Steel'],[4,7,'Administrador de contrato · Chirino Steel'],[8,10,'ITO · CMPC']].forEach(([a,b])=>R.box(r,a,r,b,'',{bd:1}));R.h(r,44);r++;[[2,3,'Control de calidad · Chirino Steel'],[4,7,'Administrador de contrato · Chirino Steel'],[8,10,'ITO · CMPC']].forEach(([a,b,t])=>R.box(r,a,r,b,t,{bd:1,sz:8,f:LB,al:'center'}));
     /* una hoja por partida */
-    for(const o of IT){const{r:it,s:sr}=o,fae=o.code==='I2';const Sh=B.sheet(shn[o.code],[2,6,34,12,12,12,12,20],{portrait:1});let y=1;
+    const XSEEN=new Map();for(const o of IT){const{r:it,s:sr}=o,fae=o.code==='I2';const Sh=B.sheet(shn[o.code],[2,6,34,12,12,12,12,20],{portrait:1});let y=1;
       if(CM)Sh.img(CM.u,'png',1,2,100,44,0,2);if(CH)Sh.img(CH.u,'png',1,8,130,36,0,10);const tp=psTipo(o.code);Sh.box(1,4,1,7,(PSTIT[tp]||(fae?'Instalación de faena':'Portada de partida')).toUpperCase(),{b:1,sz:13,c:NAV,al:'center'});Sh.h(1,30);
       Sh.box(2,4,2,8,`Contrato M-723 · OC 4902649693 · Chirino Steel · EDP N° ${E.n} · corte ${fd(E.corte)}`,{sz:9,al:'center',c:'595959'});y=4;
       Sh.box(y,2,y,8,`${o.name} · ${it.ds}`,{b:1,sz:12,f:LB,bd:1});Sh.h(y,24);y++;
@@ -3289,7 +3289,7 @@ body{background:var(--bg)!important}
       if(tp==='duc'||tp==='est'){const FBk=o.FB||{fab:0,rec:0};y++;Sh.box(y,2,y,3,'Fabricación',{b:1,bd:1,f:LB,al:'center'});Sh.box(y,4,y,5,tp==='duc'?'Pintura':'Galvanizado',{b:1,bd:1,f:'E8F5EC',al:'center'});Sh.box(y,6,y,8,'Cobrado este EDP (acumulado)',{b:1,bd:1,f:LB,al:'center'});y++;
         Sh.box(y,2,y,3,FBk.fab,Object.assign({},pc,{b:1,sz:14}));Sh.box(y,4,y,5,FBk.rec,Object.assign({},pc,{b:1,sz:14,c:'1D8649'}));Sh.box(y,6,y,8,`${(it.pe*100).toFixed(1)}% (${((it.pa+it.pe)*100).toFixed(1)}%)`,{b:1,sz:14,bd:1,al:'center',c:NAV});Sh.h(y,26);y++}
       if((o.PS||[]).length){y++;Sh.box(y,2,y,8,'PROTOCOLOS DE LA PARTIDA',{b:1,c:NAV});y++;Sh.set(y,2,'N°',Object.assign({},H,{sz:9}));Sh.set(y,3,'Protocolo',Object.assign({},H,{sz:9}));Sh.box(y,4,y,5,'Documento adjunto (anexo)',Object.assign({},H,{sz:9}));Sh.set(y,6,'Cumple',Object.assign({},H,{sz:9}));Sh.set(y,7,'No cumple',Object.assign({},H,{sz:9}));Sh.set(y,8,'Observación',Object.assign({},H,{sz:9}));y++;
-        o.PS.forEach((p,j)=>{const dl=p.L.map(a=>(a.obs||a.fn||'Documento')+(a.em?' · '+a.em:'')+' · '+fd(a.d)).join('\n')||(p.st==='na'?'No aplica en este EDP · '+(p.why||''):'— pendiente —');Sh.set(y,2,j+1,{bd:1,al:'center'});Sh.set(y,3,p.n+'\n'+p.sub,{bd:1,sz:9});Sh.box(y,4,y,5,dl,{bd:1,sz:9,c:p.L.length?'000000':'C2410C'});Sh.set(y,6,p.st==='ok'?'✔':'',{bd:1,al:'center',b:1,c:'2E7D32',sz:13});Sh.set(y,7,p.st==='no'?'✖':'',{bd:1,al:'center',b:1,c:'C62828',sz:13});Sh.set(y,8,'',{bd:1});Sh.h(y,Math.max(34,12*Math.max(2,p.L.length)+8));y++});y++}
+        o.PS.forEach((p,j)=>{const dl=p.L.map(a=>{const kx=axKeys(a),pv=kx.map(k=>XSEEN.get(k)).find(v=>v&&v!==shn[o.code]);if(!pv)kx.forEach(k=>{if(!XSEEN.has(k))XSEEN.set(k,shn[o.code])});return(a.obs||a.fn||'Documento').replace(pv?/ · aplica a .*/:/$^/,'')+(pv?' · documento común, ya presentado en hoja '+pv:(a.em?' · '+a.em:'')+' · '+fd(a.d))}).join('\n')||(p.st==='na'?'No aplica en este EDP · '+(p.why||''):'— pendiente —');Sh.set(y,2,j+1,{bd:1,al:'center'});Sh.set(y,3,p.n+'\n'+p.sub,{bd:1,sz:9});Sh.box(y,4,y,5,dl,{bd:1,sz:9,c:p.L.length?'000000':'C2410C'});Sh.set(y,6,p.st==='ok'?'✔':'',{bd:1,al:'center',b:1,c:'2E7D32',sz:13});Sh.set(y,7,p.st==='no'?'✖':'',{bd:1,al:'center',b:1,c:'C62828',sz:13});Sh.set(y,8,'',{bd:1});Sh.h(y,Math.max(34,12*Math.max(2,p.L.length)+8));y++});y++}
       y++;Sh.box(y,2,y,8,'1. AVANCE QUE SE COBRA',{b:1,c:NAV});y++;
       ['Unidad','Cantidad','Total partida','Cobrado anterior','Este EDP','Acumulado','Valor este EDP'].forEach((t,i)=>Sh.set(y,2+i,t,Object.assign({},H,{sz:9})));Sh.h(y,28);y++;
       Sh.set(y,2,it.un||'',{bd:1,al:'center'}).set(y,3,it.ca!=null?it.ca:'',{bd:1,al:'center'}).set(y,4,it.tot,money).set(y,5,it.pa,pc).set(y,6,it.pe,Object.assign({},pc,{b:1})).set(y,7,it.pa+it.pe,pc).set(y,8,it.ve,Object.assign({},money,{b:1}));y+=2;
@@ -3317,7 +3317,7 @@ body{background:var(--bg)!important}
       else{Sh.box(y,2,y,8,'2. RESPALDO DE LA PARTIDA',{b:1,c:NAV});y++;Sh.box(y,2,y,8,'Se pide: '+(sr.src||''),{bd:1,sz:9});y+=2}
       {const AQ=o.pq||[];Sh.box(y,2,y,8,`PROTOCOLOS DE CALIDAD ADJUNTOS (${AQ.length}) · van como anexos detrás de la portada en el PDF de la partida`,{b:1,c:NAV});y++;
         if(!AQ.length){Sh.box(y,2,y,8,'Sin protocolos de calidad adjuntos al corte.',{i:1,c:'C2410C'});y+=2}else{Sh.set(y,2,'Anexo',Object.assign({},H,{sz:9}));Sh.box(y,3,y,4,'Elemento',Object.assign({},H,{sz:9}));Sh.box(y,5,y,6,'Protocolo',Object.assign({},H,{sz:9}));Sh.set(y,7,'Emitido por · etapa',Object.assign({},H,{sz:9}));Sh.set(y,8,'Fecha · archivo',Object.assign({},H,{sz:9}));y++;
-          AQ.forEach((p,k)=>{Sh.set(y,2,k+1,{bd:1,al:'center'});Sh.box(y,3,y,4,p.apl?p.apl.join(', '):(o.lab[p.fk]||it.ds),{bd:1,sz:9});Sh.box(y,5,y,6,p.obs||p.fn||'Protocolo',{bd:1,sz:9,b:1});Sh.set(y,7,(p.em||'—')+' · '+(p.et||'—'),{bd:1,sz:9});Sh.set(y,8,fd(p.d)+' · '+(p.fn||''),{bd:1,sz:8});y++});y++}}
+          AQ.forEach((p,k)=>{Sh.set(y,2,k+1,{bd:1,al:'center'});Sh.box(y,3,y,4,p.apl?p.apl.join(', '):(o.lab[p.fk]||it.ds),{bd:1,sz:9});Sh.box(y,5,y,6,p.obs||p.fn||'Protocolo',{bd:1,sz:9,b:1});Sh.set(y,7,(p.em||'—')+' · '+(p.et||'—'),{bd:1,sz:9});{const kx=axKeys(p),pv=kx.map(k=>XSEEN.get(k)).find(v=>v&&v!==shn[o.code]);if(pv)Sh.set(y,8,'Documento común · ya incluido en hoja '+pv,{bd:1,sz:8,i:1,c:'6B7280'});else{Sh.set(y,8,fd(p.d)+' · '+(p.fn||''),{bd:1,sz:8});kx.forEach(k=>{if(!XSEEN.has(k))XSEEN.set(k,shn[o.code])})}}y++});y++}}
       /* fotos */
       const imgs=o.ph.filter(edpIsImg),docs=o.ph.filter(x=>!edpIsImg(x));
       Sh.box(y,2,y,8,`3. REGISTRO FOTOGRÁFICO (${imgs.length} foto${imgs.length===1?'':'s'} al corte)`,{b:1,c:NAV});y++;
@@ -3435,15 +3435,16 @@ body{background:var(--bg)!important}
         :[['Avance medido',sr.av!=null?pct1(sr.av):'—','según tabla de medición',0],['Protocolos',(q=>q.ok+' de '+q.n)(psN(o.PS||[])),(q=>q.na?q.na+' aún no aplica'+(q.na>1?'n':'')+' (sin avance)':'con su documento adjunto')(psN(o.PS||[])),1],['Cobrado este EDP',E?pct1(it.pe):'—',E?'acumulado '+pct1(it.pa+it.pe):'',0]];
       const bw=(W-2*mx-20)/3,bh=50;K.forEach(([a,b,c,hl],i)=>{const x=mx+i*(bw+10);pg.drawRectangle({x,y:y-bh,width:bw,height:bh,borderColor:hl?GRN:LN,borderWidth:hl?1:.6,color:hl?rgb(.95,.98,.96):rgb(1,1,1)});pg.drawText(wa(a.toUpperCase()),{x:x+9,y:y-13,size:7,font:FB,color:GR});pg.drawText(wa(b),{x:x+9,y:y-33,size:18,font:FB,color:hl?GRN:NAV});pg.drawText(wa(c),{x:x+9,y:y-44,size:6.8,font:F,color:GR})});y-=bh+4}
     /* protocolos de la partida */
-    let ax=0;const axNo=new Map();AXD.forEach(x=>{ax++;axNo.set(x.a.id,ax)});
-    if((o.PS||[]).length){h2('Protocolos de la partida');table([['N°',.05],['Protocolo',.3],['Documento adjunto (anexo)',.3],['Cumple',.08],['No cumple',.09],['N/A',.06],['Observación',.12]],o.PS.map((p,j)=>[String(j+1),p.n+'\n'+p.sub,p.L.length?p.L.map(a=>`Anexo ${axNo.get(a.id)} · ${a.obs||a.fn||'Documento'}${a.em?' · '+a.em:''} · ${fd(a.d)}`).join('\n'):(p.st==='na'?'No aplica en este EDP · '+(p.why||''):'— pendiente —'),{mk:p.st==='ok'?'ok':''},{mk:p.st==='no'?'no':''},{mk:p.st==='na'?'ok':''},'']),{sz:7.6,minh:30})
+    let ax=0;const axNo=new Map(),AREF=new Map(),SK=opt.skip||new Map(),LOC=new Map();AXD.forEach(x=>{const ks=axKeys(x.a),rf=ks.map(k=>SK.get(k)).find(Boolean);if(rf){x.skip=1;AREF.set(x.a.id,rf);return}const lo=ks.map(k=>LOC.get(k)).find(v=>v!=null);if(lo!=null){x.skip=1;axNo.set(x.a.id,lo);return}ax++;axNo.set(x.a.id,ax);ks.forEach(k=>LOC.set(k,ax));if(opt.reg)ks.forEach(k=>{if(!opt.reg.has(k))opt.reg.set(k,`${lab}, anexo ${ax}`)})});
+    const AN=a=>axNo.has(a.id)?'Anexo '+axNo.get(a.id):'Documento común · ver '+(AREF.get(a.id)||'anexo común');
+    if((o.PS||[]).length){h2('Protocolos de la partida');table([['N°',.05],['Protocolo',.3],['Documento adjunto (anexo)',.3],['Cumple',.08],['No cumple',.09],['N/A',.06],['Observación',.12]],o.PS.map((p,j)=>[String(j+1),p.n+'\n'+p.sub,p.L.length?p.L.map(a=>`${AN(a)} · ${a.obs||a.fn||'Documento'}${a.em?' · '+a.em:''} · ${fd(a.d)}`).join('\n'):(p.st==='na'?'No aplica en este EDP · '+(p.why||''):'— pendiente —'),{mk:p.st==='ok'?'ok':''},{mk:p.st==='no'?'no':''},{mk:p.st==='na'?'ok':''},'']),{sz:7.6,minh:30})
       txt('Los documentos van como anexos detrás de esta portada, en el mismo orden.',{sz:7,c:GR})}
     if(fae){h2('Verificación de la instalación de faena (Estándar GPM-STD-SST-950)');table([['N°',.05],['Requisito',.55],['Ref. ETE',.1],['Cumple',.09],['No cumple',.1],['N/A',.11]],FAENA18.map((q,j)=>[String(j+1),q[1]+(j===17?' (se verifica al término de la obra)':''),q[0],'','','']),{sz:7})}
     else if(sr.det.length){const PE=psPer(o);h2(PE?'Protocolos por elemento':'Elementos medidos');if(PE)txt('OK = protocolo subido para ese elemento (con su número de anexo) · — = falta',{sz:7,c:GR});
       const hd=PE?[['N°',.05],['Elemento',.29],['Avance',.09]].concat(PE.cols.map(c=>[c,.15]),[['Liberación H',.12]]):[['N°',.05],['Elemento',.55],['Avance',.15],['Anexos',.25]];
-      table(hd,sr.det.map((d,j)=>{const per=sr.k==='kg'?2:1,ks=sr.fk.slice(j*per,j*per+per),na=AXD.filter(x=>ks.includes(x.a.fk)).map(x=>'Anexo '+axNo.get(x.a.id));return[String(j+1),d[0],pct1(d[1])].concat(PE?PE.cell(ks[0]).map(L=>L.length?'OK · '+L.map(a=>'Anexo '+axNo.get(a.id)).join(', '):'—').concat([(g=>g.length?'Pend.: '+g.map(x=>hShort(x.t).replace(/ · .*/,'')).join(', '):(d[1]>0?'OK':'—'))(hGaps(ks[0],dn(E.corte||HOY)))]):[na.join(', ')||'—'])}),{sz:7.4})}
+      table(hd,sr.det.map((d,j)=>{const per=sr.k==='kg'?2:1,ks=sr.fk.slice(j*per,j*per+per),na=AXD.filter(x=>ks.includes(x.a.fk)).map(x=>AN(x.a)).filter((v,i,A)=>A.indexOf(v)===i);return[String(j+1),d[0],pct1(d[1])].concat(PE?PE.cell(ks[0]).map(L=>L.length?'OK · '+L.map(a=>AN(a)).filter((v,i,A)=>A.indexOf(v)===i).join(', '):'—').concat([(g=>g.length?'Pend.: '+g.map(x=>hShort(x.t).replace(/ · .*/,'')).join(', '):(d[1]>0?'OK':'—'))(hGaps(ks[0],dn(E.corte||HOY)))]):[na.join(', ')||'—'])}),{sz:7.4})}
     else if(!(o.PS||[]).length){h2('Descripción de lo ejecutado');txt('Se pide como respaldo: '+(sr.src||''),{sz:8.5,c:GR});for(let i=0;i<3;i++){need(20);y-=18;pg.drawLine({start:{x:mx,y},end:{x:W-mx,y},thickness:.6,color:LN})}}
-    const extra=AXD.filter(x=>!(o.PS||[]).some(p=>p.L.includes(x.a)));if(extra.length&&!sr.det.length){h2('Otros anexos');table([['Anexo',.1],['Documento',.6],['Emitido por',.15],['Fecha',.15]],extra.map(x=>['Anexo '+axNo.get(x.a.id),x.a.obs||x.a.fn||'Documento',x.a.em||'—',fd(x.a.d)]),{sz:7.5})}
+    const extra=AXD.filter(x=>!(o.PS||[]).some(p=>p.L.includes(x.a)));if(extra.length&&!sr.det.length){h2('Otros anexos');table([['Anexo',.1],['Documento',.6],['Emitido por',.15],['Fecha',.15]],extra.filter(x=>!x.skip||AREF.has(x.a.id)).map(x=>[AN(x.a),x.a.obs||x.a.fn||'Documento',x.a.em||'—',fd(x.a.d)]),{sz:7.5})}
     /* fotos */
     const imgs=(o.ph||[]).filter(edpIsImg);if(imgs.length){h2(`Registro fotográfico (${imgs.length})`);const G={};imgs.forEach(p=>{const k=p.apl?'Común a '+p.apl.join(', '):(o.lab[p.fk]||it.ds);(G[k]=G[k]||[]).push(p)});const cw=(W-2*mx-16)/3,ch=cw*.75;
       for(const k of Object.keys(G)){need(ch+40);txt(`${k} · ${G[k].length} foto${G[k].length>1?'s':''}`,{b:1,sz:8.5});let col=0;for(const p of G[k]){if(col===0){need(ch+16)}const im=await edpImg(p.b,700);if(im){try{const e=await doc.embedJpg(im.u),sc=Math.min(cw/e.width,ch/e.height),w=e.width*sc,h=e.height*sc,x=mx+col*(cw+8);pg.drawImage(e,{x:x+(cw-w)/2,y:y-ch+(ch-h)/2,width:w,height:h});pg.drawText(wa(`${sr.k==='man'?'':tgLab(p.tg)+' · '}${fd(p.d)}${p.obs?' · '+p.obs:''}`).slice(0,60),{x,y:y-ch-9,size:6.5,font:F,color:GR})}catch(e){}}col++;if(col===3){col=0;y-=ch+16}}if(col)y-=ch+16;y-=4}}
@@ -3452,13 +3453,67 @@ body{background:var(--bg)!important}
     FS.forEach((t,i)=>{const x=mx+i*(fw+14);pg.drawLine({start:{x,y},end:{x:x+fw,y},thickness:.8,color:rgb(.2,.2,.2)});wrap(t,F,7.5,fw).forEach((l,k)=>pg.drawText(l,{x:x+(fw-F.widthOfTextAtSize(l,7.5))/2,y:y-11-k*9,size:7.5,font:F}))});
     const nPort=doc.getPageCount();
     /* anexos */
-    for(const x of AXD){const tag=wa(`ANEXO ${axNo.get(x.a.id)} · ${x.ps?x.ps+' · ':''}${x.a.obs||x.a.fn||'Documento'}`).slice(0,110);
-      if(x.src&&x.src.pdf){const P=await doc.copyPages(x.src.pdf,x.src.pdf.getPageIndices());P.forEach((p,i)=>{doc.addPage(p);const{width:pw,height:ph}=p.getSize();p.drawRectangle({x:0,y:ph-14,width:pw,height:14,color:rgb(1,1,1),opacity:.85});p.drawText(tag+(P.length>1?` (pág. ${i+1}/${P.length})`:''),{x:10,y:ph-10,size:7,font:FB,color:NAV})})}
+    for(const x of AXD){if(x.skip)continue;const tag=(t=>t.length>110?t.slice(0,110).replace(/ · [^·]*$/,'')+'…':t)(wa(`ANEXO ${axNo.get(x.a.id)} · ${x.ps?x.ps+' · ':''}${x.a.obs||x.a.fn||'Documento'}`));
+      if(x.src&&x.src.pdf){let EP=[];try{EP=await doc.embedPdf(x.src.pdf,x.src.pdf.getPageIndices())}catch(er){EP=[]}EP.forEach((e,i)=>{const p=doc.addPage([W,H]);const top=H-50,bw=W-2*mx,bh=top-30;p.drawText(tag+(EP.length>1?` (pág. ${i+1}/${EP.length})`:''),{x:mx,y:H-36,size:9,font:FB,color:NAV});const ew=e.width,eh=e.height,rot=ew>eh*1.05;
+          if(rot){const sc=Math.min(bw/eh,bh/ew),w=ew*sc,h=eh*sc;p.drawPage(e,{x:mx+(bw+h)/2,y:30+(bh-w)/2,width:w,height:h,rotate:PDFLib.degrees(90)})}else{const sc=Math.min(bw/ew,bh/eh),w=ew*sc,h=eh*sc;p.drawPage(e,{x:mx+(bw-w)/2,y:top-h,width:w,height:h})}
+          p.drawRectangle({x:mx-2,y:28,width:bw+4,height:bh+4,borderColor:LN,borderWidth:.5})})}
       else if(x.src&&x.src.img){const p=doc.addPage([W,H]);let e;try{e=x.src.png?await doc.embedPng(x.src.img):await doc.embedJpg(x.src.img)}catch(er){e=null}p.drawText(tag,{x:mx,y:H-36,size:9,font:FB,color:NAV});if(e){const sc=Math.min((W-2*mx)/e.width,(H-90)/e.height),w=e.width*sc,h=e.height*sc;p.drawImage(e,{x:(W-w)/2,y:H-50-h,width:w,height:h})}}
       else{const p=doc.addPage([W,H]);p.drawText(tag,{x:mx,y:H-36,size:9,font:FB,color:NAV});p.drawText(wa('No se pudo leer este archivo ('+(x.a.fn||'')+').'),{x:mx,y:H-56,size:9,font:F})}}
     const tot=doc.getPageCount();doc.getPages().forEach((p,i)=>{if(i<nPort)p.drawText(wa(`Página ${i+1} de ${tot}`),{x:W-mx-55,y:18,size:7,font:F,color:GR})});
     return opt.doc?doc:await doc.save()}
 
+  /* claves para no repetir un mismo documento en el dossier */
+  const axKeys=a=>{const k=['f:'+(a.fn||'')+'|'+((a.b&&a.b.size)||0)];if(a.gid)k.unshift('g:'+a.gid);return k};
+  const axListOf=o=>{const L=[];(o.PS||[]).forEach(p=>p.L.forEach(a=>L.push(a)));(o.pq||[]).forEach(a=>L.push(a));if(o.s&&o.s.k==='man')(o.ph||[]).filter(p=>!edpIsImg(p)).forEach(a=>L.push(a));return L};
+  /* portada de grupo (fundaciones o indirectos) con tabla + documentos comunes una sola vez */
+  async function edpGrpPdf(kind,G,E,opt){const PL=pdfLib(),{rgb}=PL,doc=await PL.PDFDocument.create(),F=await doc.embedFont(PL.StandardFonts.Helvetica),FB=await doc.embedFont(PL.StandardFonts.HelveticaBold);
+    const W=612,H=792,mx=40,NAV=rgb(.12,.22,.39),GR=rgb(.35,.39,.37),LN=rgb(.79,.82,.8),GRN=rgb(.11,.52,.29),RED=rgb(.78,.16,.16);let pg,y;
+    const LG=await pdLogos(),lcm=LG.cm?await doc.embedPng(LG.cm.u).catch(()=>null):null,lch=LG.ch?await doc.embedPng(LG.ch.u).catch(()=>null):null;
+    const wrap=(t,f,sz,w)=>wrap0(t,f,sz,w);const ttlG=kind==='civ'?'Obras civiles · Fundaciones':'Indirectos del contrato';
+    const foot=()=>{pg.drawLine({start:{x:mx,y:28},end:{x:W-mx,y:28},thickness:.5,color:LN});pg.drawText(wa('CHIRINO STEEL · Obra CMPC Los Ángeles · Contrato M-723'),{x:mx,y:18,size:7,font:F,color:GR})};
+    const np=()=>{pg=doc.addPage([W,H]);y=H-36;foot();pg.drawText(wa(ttlG+' · continuación'),{x:mx,y,size:7.5,font:FB,color:GR});y-=8;pg.drawLine({start:{x:mx,y},end:{x:W-mx,y},thickness:1,color:NAV});y-=14};
+    const need=h=>{if(y-h<44)np()};
+    const txt=(t,o2={})=>{const f=o2.b?FB:F,sz=o2.sz||9;wrap(t,f,sz,W-2*mx).forEach(l=>{need(sz+3);pg.drawText(l,{x:mx,y:y-sz,size:sz,font:f,color:o2.c||rgb(.1,.13,.12)});y-=sz+3})};
+    const h2=t=>{need(30);y-=10;txt(String(t).toUpperCase(),{b:1,sz:9.5,c:NAV});y-=3};
+    const table=(cols,rows,sz)=>{const tw=W-2*mx,ws=cols.map(c=>c[1]*tw);sz=sz||7.6;const row=(cells,hd)=>{const f=hd?FB:F,L=cells.map((c,i)=>c&&typeof c==='object'?[]:wrap(c,f,sz,ws[i]-6)),h=Math.max(hd?1:2,...L.map(l=>l.length))*(sz+2.5)+7;need(h);let x=mx;if(hd)pg.drawRectangle({x:mx,y:y-h,width:tw,height:h,color:NAV});
+        cells.forEach((c,i)=>{pg.drawRectangle({x,y:y-h,width:ws[i],height:h,borderColor:LN,borderWidth:.6});if(c&&typeof c==='object'){const cx=x+ws[i]/2,cy=y-h/2;if(c.mk==='ok'){pg.drawLine({start:{x:cx-5,y:cy},end:{x:cx-1.5,y:cy-4},thickness:1.8,color:GRN});pg.drawLine({start:{x:cx-1.5,y:cy-4},end:{x:cx+5.5,y:cy+5},thickness:1.8,color:GRN})}else if(c.mk==='no'){pg.drawLine({start:{x:cx-4,y:cy-4},end:{x:cx+4,y:cy+4},thickness:1.8,color:RED});pg.drawLine({start:{x:cx-4,y:cy+4},end:{x:cx+4,y:cy-4},thickness:1.8,color:RED})}}else L[i].forEach((l,k)=>pg.drawText(l,{x:x+3,y:y-5-(k+1)*(sz+2.5)+3,size:sz,font:f,color:hd?rgb(1,1,1):rgb(.12,.14,.13)}));x+=ws[i]});y-=h};
+      row(cols.map(c=>c[0]),1);rows.forEach(r=>row(r,0))};
+    /* portada */
+    pg=doc.addPage([W,H]);y=H-34;foot();
+    if(lcm){const sc=34/lcm.height;pg.drawImage(lcm,{x:mx,y:y-34,width:lcm.width*sc,height:34})}if(lch){const sc=34/lch.height;pg.drawImage(lch,{x:W-mx-lch.width*sc,y:y-34,width:lch.width*sc,height:34})}
+    const kk=wa('PROTOCOLOS DE CALIDAD · PORTADA DE GRUPO');pg.drawText(kk,{x:(W-FB.widthOfTextAtSize(kk,7))/2,y:y-6,size:7,font:FB,color:GR});
+    const tt=wa(ttlG);pg.drawText(tt,{x:(W-FB.widthOfTextAtSize(tt,15))/2,y:y-24,size:15,font:FB,color:NAV});
+    const sb=wa(`Contrato M-723 · OC 4902649693 · Estado de pago N° ${E.n} · corte ${fd(E.corte)}`);pg.drawText(sb,{x:(W-F.widthOfTextAtSize(sb,7.5))/2,y:y-35,size:7.5,font:F,color:GR});
+    y-=44;pg.drawLine({start:{x:mx,y},end:{x:W-mx,y},thickness:2.2,color:NAV});y-=6;
+    /* documentos del grupo: comunes (civil) o todos (indirectos), sin repetir */
+    const SK=opt.skip||new Map(),cnt=new Map(),first=new Map();G.forEach(o=>{const seen=new Set();axListOf(o).forEach(a=>{const k=axKeys(a)[0];if(seen.has(k))return;seen.add(k);cnt.set(k,(cnt.get(k)||0)+1);if(!first.has(k))first.set(k,a)})});
+    const DOCS=[],dno=new Map();for(const[k,a]of first){if(axKeys(a).some(x=>SK.has(x)))continue;if(kind==='civ'&&cnt.get(k)<2)continue;DOCS.push(a);dno.set(k,DOCS.length)}
+    const pre=kind==='civ'?'C':'I',lab=kind==='civ'?'portada de fundaciones':'portada de indirectos';
+    DOCS.forEach((a,i)=>axKeys(a).forEach(k=>{if(opt.reg&&!opt.reg.has(k))opt.reg.set(k,`${lab}, anexo ${pre}${i+1}`)}));
+    const dref=a=>{const k=axKeys(a);const n=dno.get(k[0]);if(n)return'Anexo '+pre+n;const r=k.map(x=>SK.get(x)).find(Boolean);return r?'ver '+r:''};
+    if(kind==='civ'){txt('Avance y protocolos de cada partida de obra civil. Los documentos que sirven para varias fundaciones (por ejemplo el protocolo topográfico de replanteo) van una sola vez, detrás de esta portada; en la portada de cada partida se indica «documento común».',{sz:7.6,c:GR});
+      h2('Partidas de obra civil cobradas');
+      table([['Ítem',.08],['Partida',.36],['Avance medido',.11],['Este EDP',.09],['Acumulado',.1],['Protocolos',.12],['Docs. comunes',.14]],G.map(o=>{const q=psN(o.PS||[]),cm=[...new Set(axListOf(o).map(a=>{const n=dno.get(axKeys(a)[0]);return n?pre+n:''}).filter(Boolean))];return[o.r.it,o.r.ds,o.s.av!=null?pct1(o.s.av):'—',pct1(o.r.pe),pct1(o.r.pa+o.r.pe),q.n?q.ok+' de '+q.n:'—',cm.join(', ')||'—']}))}
+    else{txt('Instalación de faena, gastos generales y demás indirectos cobrados en este estado de pago: una línea por ítem, con su respaldo y si cumple (lo sin respaldo queda en blanco para verificación del ITO en terreno). Los documentos van una sola vez detrás de esta portada.',{sz:7.6,c:GR});
+      h2('Ítems de indirectos cobrados');
+      table([['Ítem',.07],['Descripción',.27],['Este EDP',.08],['Acum.',.08],['Respaldo',.36],['Cumple',.07],['No cumple',.07]],G.map(o=>{const AL=axListOf(o),ph=(o.ph||[]).filter(edpIsImg).length,q=psN(o.PS||[]),rs=[...new Set(AL.map(a=>dref(a)+' · '+(a.obs||a.fn||'Documento')))];if(ph)rs.push(ph+' foto'+(ph>1?'s':''));const ok=rs.length>0&&(!q.n||q.ok===q.n);return['Ind. '+o.r.it,o.r.ds,pct1(o.r.pe),pct1(o.r.pa+o.r.pe),rs.join('\n')||'— sin respaldo —',{mk:ok?'ok':''},'']}),7.2);
+      if(G.some(o=>o.code==='I2')){h2('Verificación de la instalación de faena (Estándar GPM-STD-SST-950)');table([['N°',.05],['Requisito',.55],['Ref. ETE',.1],['Cumple',.09],['No cumple',.1],['N/A',.11]],FAENA18.map((q,j)=>[String(j+1),q[1]+(j===17?' (se verifica al término de la obra)':''),q[0],'','','']),7)}
+      const imgs=[];G.forEach(o=>(o.ph||[]).filter(edpIsImg).forEach(p=>imgs.push({p,l:'Ind. '+o.r.it+' · '+o.r.ds})));
+      if(imgs.length){h2(`Registro fotográfico (${imgs.length})`);const cw=(W-2*mx-16)/3,ch=cw*.75;let col=0;for(const{p,l}of imgs){if(col===0)need(ch+16);const im=await edpImg(p.b,700);if(im){try{const e=await doc.embedJpg(im.u),sc=Math.min(cw/e.width,ch/e.height),w=e.width*sc,h=e.height*sc,x=mx+col*(cw+8);pg.drawImage(e,{x:x+(cw-w)/2,y:y-ch+(ch-h)/2,width:w,height:h});pg.drawText(wa(l+' · '+fd(p.d)).slice(0,60),{x,y:y-ch-9,size:6.5,font:F,color:GR})}catch(e){}}col++;if(col===3){col=0;y-=ch+16}}if(col)y-=ch+16}}
+    if(DOCS.length){h2('Documentos (van detrás de esta portada, una sola vez)');table([['Anexo',.1],['Documento',.5],['Emitido por',.2],['Fecha',.2]],DOCS.map((a,i)=>[pre+(i+1),a.obs||a.fn||'Documento',a.em||'—',fd(a.d)]))}
+    h2('Resultado');txt('[  ] Conforme      [  ] Conforme con observaciones      [  ] No conforme',{sz:9});need(80);y-=50;
+    ['Control de calidad · Chirino Steel','Adm. de contrato · Chirino Steel','ITO · CMPC'].forEach((t,i)=>{const fw=(W-2*mx-28)/3,x=mx+i*(fw+14);pg.drawLine({start:{x,y},end:{x:x+fw,y},thickness:.8,color:rgb(.2,.2,.2)});const l=wa(t);pg.drawText(l,{x:x+(fw-F.widthOfTextAtSize(l,7.5))/2,y:y-11,size:7.5,font:F})});
+    const nPort=doc.getPageCount();
+    for(let i=0;i<DOCS.length;i++){const a=DOCS[i];await axAppend(PL,doc,F,FB,a,(t=>t.length>110?t.slice(0,110)+'…':t)(wa(`ANEXO ${pre}${i+1} · ${a.obs||a.fn||'Documento'}`)))}
+    const tot=doc.getPageCount();doc.getPages().forEach((p,i)=>{if(i<nPort)p.drawText(wa(`Página ${i+1} de ${tot}`),{x:W-mx-55,y:18,size:7,font:F,color:GR})});
+    return doc}
+  async function axAppend(PL,doc,F,FB,a,tag){const{rgb}=PL,W=612,H=792,mx=40,NAV=rgb(.12,.22,.39),LN=rgb(.79,.82,.8);let u8=null;try{u8=await blobU8(a.b)}catch(e){}
+    if(u8&&!edpIsImg(a)){let EP=[];try{const d=await PL.PDFDocument.load(u8,{ignoreEncryption:true});EP=await doc.embedPdf(d,d.getPageIndices())}catch(er){EP=[]}
+      if(EP.length){EP.forEach((e,i)=>{const p=doc.addPage([W,H]),top=H-50,bw=W-2*mx,bh=top-30;p.drawText(tag+(EP.length>1?` (pág. ${i+1}/${EP.length})`:''),{x:mx,y:H-36,size:9,font:FB,color:NAV});const ew=e.width,eh=e.height;
+        if(ew>eh*1.05){const sc=Math.min(bw/eh,bh/ew),w=ew*sc,h=eh*sc;p.drawPage(e,{x:mx+(bw+h)/2,y:30+(bh-w)/2,width:w,height:h,rotate:PL.degrees(90)})}else{const sc=Math.min(bw/ew,bh/eh),w=ew*sc,h=eh*sc;p.drawPage(e,{x:mx+(bw-w)/2,y:top-h,width:w,height:h})}
+        p.drawRectangle({x:mx-2,y:28,width:bw+4,height:bh+4,borderColor:LN,borderWidth:.5})});return}}
+    if(u8&&edpIsImg(a)){const p=doc.addPage([W,H]);let e=null;try{e=/png/.test((a.b&&a.b.type)||'')?await doc.embedPng(u8):await doc.embedJpg(u8)}catch(er){e=null}p.drawText(tag,{x:mx,y:H-36,size:9,font:FB,color:NAV});if(e){const sc=Math.min((W-2*mx)/e.width,(H-90)/e.height),w=e.width*sc,h=e.height*sc;p.drawImage(e,{x:(W-w)/2,y:H-50-h,width:w,height:h})}return}
+    const p=doc.addPage([W,H]);p.drawText(tag,{x:mx,y:H-36,size:9,font:FB,color:NAV});p.drawText(wa('No se pudo leer este archivo ('+(a.fn||'')+').'),{x:mx,y:H-56,size:9,font:F})}
   /* ---------- Dossier de calidad del EDP: resumen + portada y anexos de cada partida cobrada ---------- */
   function psSum(o){if(!o||!(o.PS||[]).length)return null;return o.PS.map(p=>({n:p.n.replace(/^Certificación de /,'').replace(/^Protocolo de recepción de /,''),st:p.st}))}
   async function edpResumenPdf(PL,M,IT,pages,F,FB){const{rgb}=PL,doc=await PL.PDFDocument.create();F=await doc.embedFont(PL.StandardFonts.Helvetica);FB=await doc.embedFont(PL.StandardFonts.HelveticaBold);
@@ -3505,8 +3560,11 @@ body{background:var(--bg)!important}
     return doc}
   const wrap0=(t,f,sz,w)=>{const out=[];String(wa(t)).split('\n').forEach(par=>{let ln='';par.split(' ').forEach(wd=>{const tt=ln?ln+' '+wd:wd;if(f.widthOfTextAtSize(tt,sz)>w&&ln){out.push(ln);ln=wd}else ln=tt});out.push(ln)});return out};
   async function edpDossier(S,ret){if(!ret)toast('Armando el dossier de calidad (resumen + portadas + anexos)…');const PL=pdfLib(),M=edpModel(S),IT=await edpItems(S,M);
-    const P=[];for(const o of IT)P.push({o,d:await edpPdf(o,M.E,{doc:true})});
-    let R=await edpResumenPdf(PL,M,IT,new Map());const nR=R.getPageCount();let at=nR+1;const pages=new Map();P.forEach(x=>{const n=x.d.getPageCount();pages.set(x.o.code,n>1?at+'–'+(at+n-1):String(at));at+=n});
+    const P=[],SEEN=new Map(),civ=IT.filter(o=>psTipo(o.code)==='civ'),ind=IT.filter(o=>o.r.code);let civDone=false,indDone=false;
+    for(const o of IT){if(o.r.code){if(!indDone){indDone=true;const d=await edpGrpPdf('ind',ind,M.E,{skip:SEEN,reg:SEEN});P.push({o,d,codes:ind.map(x=>x.code)})}continue}
+      if(psTipo(o.code)==='civ'&&civ.length>1&&!civDone){civDone=true;const d=await edpGrpPdf('civ',civ,M.E,{skip:SEEN,reg:SEEN});P.push({o:null,d,codes:[]})}
+      P.push({o,d:await edpPdf(o,M.E,{doc:true,skip:SEEN,reg:SEEN})})}
+    let R=await edpResumenPdf(PL,M,IT,new Map());const nR=R.getPageCount();let at=nR+1;const pages=new Map();P.forEach(x=>{const n=x.d.getPageCount(),v=n>1?at+'–'+(at+n-1):String(at);if(x.codes)x.codes.forEach(c=>pages.set(c,v));else pages.set(x.o.code,v);at+=n});
     R=await edpResumenPdf(PL,M,IT,pages);const out=R;for(const x of P){const cp=await out.copyPages(x.d,x.d.getPageIndices());cp.forEach(p=>out.addPage(p))}
     const tot=out.getPageCount(),F=await out.embedFont(PL.StandardFonts.Helvetica);out.getPages().forEach((p,i)=>{if(i<nR)p.drawText(`Página ${i+1} de ${tot}`,{x:612-32-55,y:16,size:6.8,font:F,color:PL.rgb(.4,.45,.42)})});
     const u8=await out.save();if(ret)return u8;const b=new Blob([u8],{type:'application/pdf'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`Dossier_calidad_EDP${String(M.E.n).padStart(2,'0')}_M-723_corte-${M.E.corte}.pdf`;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(`Dossier listo: ${tot} páginas`)}
@@ -3522,12 +3580,13 @@ body{background:var(--bg)!important}
   /* adjuntar protocolos de calidad (Tabla de medición) */
 
   /* carga única del protocolo topográfico CHS-REG-TOP-OC-001 en todas las fundaciones que cubre */
-  async function seedTopo(){try{const SD=D.seeds||[];if(!SD.length||!MCE()||seedTopo.run)return;const todo=SD.filter(T=>!S['sd_'+T.gid]);if(!todo.length)return;seedTopo.run=1;try{await fSync()}catch(e){}const L=await fList0(),ok=new Set(CROWS().map(r=>r.key));
+  async function seedTopo(){let added=0;try{const SD=D.seeds||[];if(!SD.length||!MCE()||seedTopo.run)return 0;const todo=SD.filter(T=>!S['sd_'+T.gid]);if(!todo.length)return 0;seedTopo.run=1;try{await fSync()}catch(e){}const L=await fList0(),ok=new Set(CROWS().map(r=>r.key));
     for(const T of todo){const have=new Set(L.filter(o=>o.gid===T.gid).map(o=>o.fk)),ALL=T.fks.filter(k=>ok.has(k)),FK=ALL.filter(k=>!have.has(k)),pt=T.pt?carpL().find(x=>x.startsWith(T.pt)):null;S['sd_'+T.gid]=1;save();if(!FK.length)continue;
-      const bin=atob(T.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const b=new Blob([u],{type:'application/pdf'});
-      for(const fk of FK)await fAdd({fk,tg:'pq',et:T.et,em:T.em,pts:pt?[pt]:[],d:T.d,at:new Date().toISOString(),by:'Carga inicial',obs:T.obs,mime:'application/pdf',fn:T.fn,b,gid:T.gid,gn:ALL.length});
+      const bin=atob(T.b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const b=new Blob([u],{type:T.mime||'application/pdf'});
+      if(T.kind==='img'){for(const fk of FK){const ln=(mdLines(fk)||[]).find(x=>x.l.t===T.lt);if(!ln)continue;await fAdd({fk,tg:'ln:'+ln.l.id,d:T.d,at:new Date().toISOString(),by:'Carga inicial',obs:T.obs,mime:T.mime,fn:T.fn,b,gid:T.gid,gn:ALL.length});added++}if(typeof toast==='function')toast(T.obs+' · imagen agregada en '+FK.length+' fundaciones');continue}
+      for(const fk of FK){await fAdd({fk,tg:'pq',et:T.et,em:T.em,pts:pt?[pt]:[],d:T.d,at:new Date().toISOString(),by:'Carga inicial',obs:T.obs,mime:'application/pdf',fn:T.fn,b,gid:T.gid,gn:ALL.length});added++}
       if(pt){const A=carpS();FK.forEach(k=>{const o=A[k]=A[k]||{};if(!(o[pt]&&o[pt].ok))o[pt]={ok:1,d:T.d,by:'Protocolo '+T.em}});carpSave(A)}
-      if(typeof toast==='function')toast(T.obs+' · cargado en '+FK.length+' fundaciones (un solo archivo)')}}catch(e){console.warn('seedTopo',e)}}
+      if(typeof toast==='function')toast(T.obs+' · cargado en '+FK.length+' fundaciones (un solo archivo)')}}catch(e){console.warn('seedTopo',e)}return added}
   function pqPeers(fk){try{const d=CUT;if(/^fab:/.test(fk))return fabRows().filter(r=>r.fk!==fk).map(r=>({fk:r.fk,lab:r.n,av:r.kg?r.t/r.kg:0}));if(/^mon:/.test(fk))return monRows().filter(r=>r.fk!==fk).map(r=>({fk:r.fk,lab:r.n,av:r.r}));if(/^eq:/.test(fk))return eqRows().filter(r=>r.fk!==fk).map(r=>({fk:r.fk,lab:r.n,av:r.r}));
       return CROWS().filter(r=>r.key!==fk&&mdLines(r.key).length).map(r=>({fk:r.key,lab:r.lab+(r.sub?' · '+r.sub:''),av:mdCalc(r.key,d).r}))}catch(e){return[]}}
   async function pqModal(fk,lab,etapas,after,opt){opt=opt||{};const PTS=opt.pts||[];const can=MCE();const L=(await fList(fk)).filter(p=>p.tg==='pq').sort((a,b)=>(a.d||'').localeCompare(b.d||''));
@@ -6544,7 +6603,7 @@ window.MP_ONREMOTE=k=>{try{
 (function(){
 'use strict';
 /* ===== Portal M-723 · versión web (Supabase) ===== */
-const CFG={url:"https://rfpzzdefnwqsqflhantz.supabase.co",key:"sb_publishable_RojMEyUtPwRUS1z_0Az7lw_V1xe2BXc"};const BUNDLE_V='51f4eb3bb5',BUCKET='privado',BFILE='datos_privados.json';
+const CFG={url:"https://rfpzzdefnwqsqflhantz.supabase.co",key:"sb_publishable_RojMEyUtPwRUS1z_0Az7lw_V1xe2BXc"};const BUNDLE_V='cf76d18671',BUCKET='privado',BFILE='datos_privados.json';
 const ORIG=Storage.prototype.setItem,RS=(k,v)=>ORIG.call(localStorage,k,v);
 const SYNC=['cs_avance_civil_v1','m723_prog','m723_mont','m723_mec','m723_carp','m723_carpl','m723_civpos','m723_inf','m723_infh','m723_cxok','m723_cxok_rev2','m723_cxok_rev3','m723_exok','m723_exok4','m723_prohh','m723_prores','m723_sup','m723_fotos','m723_rd','m723_asis','m723_asper','m723_lec','m723_supasg','m723_supst','m723_prohe','m723_bod','m723_edp','m723_fmeta','chirino_ot4502_v2'];
 const ROLN={admin:'Administrador',gerencia:'Gerencia',maes:'Jefe de maestranza',mont:'Jefe de montaje',civil:'Jefe de obra civil',pendiente:'Pendiente de aprobación'};
