@@ -1340,7 +1340,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 16-12 02:08</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 16-12 02:14</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -5138,6 +5138,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
       const d=dn(e.d),inW=c.filter(x=>{const o=PI[x.id];return d>=dn(o.s)-10&&d<=dn(o.f)+10});if(inW.length)c=inW;
       const t=c.reduce((a,x)=>a+x.sh,0)||1;c.forEach(x=>add(x.id,v*x.sh/t,e))});
     D.items.filter(i=>i.who==='sub').forEach(i=>{const v=(C.sp[i.c]||0)-(hl[i.c]||0),c=map[i.c];if(v<=0||!c)return;const t=c.reduce((a,x)=>a+x.sh,0)||1;c.forEach(x=>add(x.id,v*x.sh/t,null))});
+    if(un['GG.1']){const f=PRO.I.find(t=>!t.sum&&/instalaci[oó]n faena chirino/i.test(t.n));if(f){add(f.id,un['GG.1'],null);delete un['GG.1']}}
     return{T,L,un}}
   const pBlq=t=>(t.dep||[]).filter(d=>d.blq&&d.d>0);
   const pEl=t=>{const a=dn(t.s),b=dn(t.f),n=wcount(a-1,b)||1;return Math.max(0,Math.min(1,wcount(a-1,Math.min(CUT,b))/n))};
@@ -5220,7 +5221,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
     const heT=PRO.I.filter(t=>!t.sum&&t.id!==1).reduce((a,t)=>a+heLeaf(t),0),spT=Object.values(SP.T).reduce((a,v)=>a+v,0)+Object.values(SP.un).reduce((a,v)=>a+v,0),HO=HEO();
     const over=LI.filter(t=>!t.sum&&heLeaf(t)&&VV(t).sp>heLeaf(t)).length,risk=LI.filter(t=>!t.sum&&heLeaf(t)&&VV(t).sp/heLeaf(t)>pEl(t)+.15).length;
     const RS=[...new Set(RSALL().concat(PRO.I.flatMap(t=>rsOf(t).map(r=>r[0]))))].sort((a,b)=>a.localeCompare(b,'es'));
-    const GGD=(()=>{const I=D.ind||[],h=re=>I.filter(x=>re.test(x.e)).reduce((a,x)=>a+(+x.hh||0),0),un=SP.un||{};return[{k:'GG.2',n:'Dirección, supervisión y administración',hh:h(/^Supervisor$|Administrador|Administrativo/i),q:'Supervisores, administrador, administrativos'},{k:'GG.3',n:'Prevención de riesgos',hh:h(/Prevencion/i),q:'Prevencionistas'},{k:'GG.4',n:'Oficina técnica, calidad y topografía',hh:h(/Oficina|calidad/i),q:'Oficina técnica, calidad, topógrafo, secretaría técnica'},{k:'GG.1',n:'Instalación de faena',hh:0,q:'HH registradas a instalación de faena'}].map(o=>Object.assign(o,{sp:+un[o.k]||0}))})();
+    const GGD=(()=>{const I=D.ind||[],h=re=>I.filter(x=>re.test(x.e)).reduce((a,x)=>a+(+x.hh||0),0),un=SP.un||{};return[{k:'GG.2',n:'Dirección, supervisión y administración',hh:h(/^Supervisor$|Administrador|Administrativo/i),q:'Supervisores, administrador, administrativos'},{k:'GG.3',n:'Prevención de riesgos',hh:h(/Prevencion/i),q:'Prevencionistas'},{k:'GG.4',n:'Oficina técnica, calidad y topografía',hh:h(/Oficina|calidad/i),q:'Oficina técnica, calidad, topógrafo, secretaría técnica'}].map(o=>Object.assign(o,{sp:+un[o.k]||0}))})();
     const GGH=GGD.reduce((a,o)=>a+o.hh,0),GGS=GGD.reduce((a,o)=>a+o.sp,0);
     const P1g=v=>(Math.round(v*1000)/10).toLocaleString('es-CL')+'%',GGT={};HHL().forEach(e=>{if(/^GG\./.test(e.it||'')&&e.pt){const v=e.hhT!=null?+e.hhT:(+e.per||0)*(+e.h||0);GGT[e.it]=(GGT[e.it]||0)+v}});
     const PAVg0=(()=>{try{const A=(typeof LA==='function'&&LA())?LA().items:[],C=hhcalc();let t=0,a=0;A.forEach(i=>{const T=(+i.ca||0)*(+i.pu||0);if(!T)return;t+=T;a+=T*Math.min(1,+(C.av||{})[i.it]||0)});return t?a/t:0}catch(e){return 0}})(),PAVg=PAVg0,GGG=GGD.reduce((a,o)=>a+(o.hh||0)*PAVg0,0),GANT=()=>PRO.I.filter(x=>!x.sum&&x.id!==1).reduce((a,x)=>{const z=ganLeaf(x);return a+(z?z.g:0)},0)+GGG;
