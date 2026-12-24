@@ -1368,7 +1368,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 24-12 12:07</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 24-12 12:10</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -2331,12 +2331,12 @@ const MP=(()=>{
         const t=hsum(Object.values(W));if(t>0)Object.entries(W).forEach(([it,w])=>{sp[it]=(sp[it]||0)+sub*w/t;addM(k,it,sub*w/t)});else{sp.gen+=sub;addM(k,'gen',sub)}addW_(k,'sub',sub)}
       const o=ASOWN(k,di);ind.sup+=(o.sup||0)*h;ind.pre+=(o.pre||0)*h;sp.cssa+=(o.otr||0)*h;if(o.otr)addM(k,'cssa',(o.otr||0)*h);const oh=((o.sup||0)+(o.pre||0)+(o.otr||0))*h;if(oh)addW_(k,'cs',oh)});
     const lp={maes:0,fae:0,civ:0,ofi:0};Object.entries(S.days||{}).forEach(([k,di])=>{const h=+di.hh||0;lp.civ+=(sumO(di.sub)||(!di.sub?di.dot||0:0))*h;const o=ASOWN(k,di);lp.fae+=((o.sup||0)+(o.pre||0)+(o.otr||0))*h});
-    HHL().forEach(e=>{const v=e.hhT!=null?+e.hhT:(+e.per||0)*(+e.h||0);sp[e.it]=(sp[e.it]||0)+v;addM(e.d,e.it,v);const lg=e.lug||(e.who==='sub'?'civ':'fae');lp[lg]=(lp[lg]||0)+v;addW_(e.d,e.who==='sub'?'sub':'cs',v)});
+    let subX=0;const SUBC=new Set(D.items.filter(i=>i.who==='sub').map(i=>i.c));HHL().forEach(e=>{const v=e.hhT!=null?+e.hhT:(+e.per||0)*(+e.h||0);if(e.who==='sub'&&!SUBC.has(e.it)&&e.it!=='gen')subX+=v;sp[e.it]=(sp[e.it]||0)+v;addM(e.d,e.it,v);const lg=e.lug||(e.who==='sub'?'civ':'fae');lp[lg]=(lp[lg]||0)+v;addW_(e.d,e.who==='sub'?'sub':'cs',v)});
     // avance físico: subcontrato desde el parte; Chirino manual
     const frA={},frW={};M.L.forEach(x=>{const it=FRI[x.l.fr];if(!it)return;frA[it]=(frA[it]||0)+x.w*realF(x,CUT);frW[it]=(frW[it]||0)+x.w});
     const avs={};D.items.forEach(i=>{if(i.who==='sub'){av[i.c]=frW[i.c]?frA[i.c]/frW[i.c]:0;avs[i.c]='Tabla de medición (obra civil)';return}let z=null;try{z=edpSrc(i.c,ds(CUT))}catch(e){}if(z&&z.av!=null){av[i.c]=z.av;avs[i.c]=z.src}else{av[i.c]=(S.hhav||{})[i.c]||0;avs[i.c]=av[i.c]?'Ingresado a mano (sin medición)':'Sin medición'}});av._src=avs;
-    return{sp,bud,av,ind,wk,mo,lp}}
-  function agg(C,who){const L=D.items.filter(i=>i.who===who);const b=hsum(L.map(i=>i.hh)),s=hsum(L.map(i=>C.sp[i.c]||0))+(who==='sub'?C.sp.gen:C.sp.cssa+hsum(['GG.1','GG.2','GG.3','GG.4','GG.5',''].map(k=>C.sp[k]||0))),e=hsum(L.map(i=>i.hh*C.av[i.c]));return{n:L.length,b,s,e,av:b?e/b:0,r:s?e/s:null}}
+    return{sp,bud,av,ind,wk,mo,lp,subX}}
+  function agg(C,who){const L=D.items.filter(i=>i.who===who);const b=hsum(L.map(i=>i.hh)),s=hsum(L.map(i=>C.sp[i.c]||0))+(who==='sub'?C.sp.gen+(C.subX||0):C.sp.cssa+hsum(['GG.1','GG.2','GG.3','GG.4','GG.5',''].map(k=>C.sp[k]||0))),e=hsum(L.map(i=>i.hh*C.av[i.c]));return{n:L.length,b,s,e,av:b?e/b:0,r:s?e/s:null}}
   const verdict=(r,s,av)=>{if(!s)return['na','Aún no hay HH registradas.'];if(av<0.02)return['na','Hay HH gastadas, pero todavía sin avance medido.'];
     if(r>=1)return['ok',`Rinde bien: por cada HH gastada se ganan ${n0(r,2)} HH de avance.`];if(r>=0.85)return['warn',`Rinde un poco bajo: por cada HH gastada se ganan ${n0(r,2)}.`];return['bad',`Rinde bajo: por cada HH gastada se ganan solo ${n0(r,2)}. Si sigue así, se pasa del presupuesto.`]};
   function hhcard(C,who){const a=agg(C,who),pc=a.b?a.s/a.b:0,[vc,vt]=verdict(a.r,a.s,a.av),proj=a.av>0.05?a.s/a.av:null;
