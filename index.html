@@ -1368,7 +1368,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 24-12 11:14</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 24-12 12:07</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -5568,7 +5568,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
       PRJE=()=>{const a=dn(LI[0].s),b=dn(LI.at(-1).f),h=dn(HOY);return Math.max(0,Math.min(1,(h-a)/Math.max(1,b-a)))};
     const GAR=(()=>{try{return window.MP_GAVS?MP_GAVS(Object.fromEntries(PRO.I.filter(t=>!t.sum&&!t.ms&&t.id!==1).map(t=>[t.id,[t.id]])),dn(HOY)):{}}catch(e){return{}}})();
     const avLeaf=t=>{const S=srcOf(t);let W=0,V=0,src=[];S.forEach(x=>{const v=avIt(x.it,x.p||(/pintur|galv/i.test(t.n)?'rec':/fabricaci/i.test(t.n)&&!/montaj/i.test(t.n)?'fab':/compra|materia/i.test(t.n)?'':'mon'));if(v==null)return;const w=+x.v||1;W+=w;V+=w*v;src.push('Partida '+x.it+(x.p==='fab'?' · fabricación':x.p==='mon'?' · montaje':'')+': '+(Math.round(v*1000)/10).toLocaleString('es-CL')+'%')});
-      const g=GAR[t.id];if(/topogr|replanteo|trazado/i.test(t.n)&&window.MP_TOPAV){const v=MP_TOPAV(dn(HOY));if(v!=null)return{v,pl:g?g.pl:null,tip:'Trazado topográfico de todas las fundaciones (Tabla de medición)'}}const civ=/fundaci|losa/i.test(t.n)&&g&&g.r!=null;if(civ)return{v:g.r,pl:g.pl,tip:'Tabla de medición de esta fundación (trazado, excavación, enfierradura, hormigón…)'};
+      const g=GAR[t.id];if(/recepci[oó]n.*pieza|descarga y movimiento/i.test(t.n)){try{const FK=fabK(),KG=KGT(),T=KG.t||((FK.E.ot||0)+(FK.D.ot||0)),en=FK.E.des+FK.E.mon+FK.D.des+FK.D.mon;if(T>0)return{v:Math.min(1,en/T),pl:g?g.pl:null,tip:'Kg entregados en obra (piezas despachadas o montadas en Maestranza): '+n0(en)+' de '+n0(T)+' kg'}}catch(e){}}if(/topogr|replanteo|trazado/i.test(t.n)&&window.MP_TOPAV){const v=MP_TOPAV(dn(HOY));if(v!=null)return{v,pl:g?g.pl:null,tip:'Trazado topográfico de todas las fundaciones (Tabla de medición)'}}const civ=/fundaci|losa/i.test(t.n)&&g&&g.r!=null;if(civ)return{v:g.r,pl:g.pl,tip:'Tabla de medición de esta fundación (trazado, excavación, enfierradura, hormigón…)'};
       if(W)return{v:V/W,pl:g?g.pl:null,tip:src.join('<br>')+'<br><small>Medido de la partida (Tabla de medición): el mismo del estado de pago y de la curva S</small>'};
       if(g&&g.r!=null)return{v:g.r,pl:g.pl,tip:'Avance registrado en Supervisión en terreno'};return g?{v:null,pl:g.pl,tip:''}:null};
     const AVO={},avOf=t=>{if(t.id in AVO)return AVO[t.id];if(!t.sum)return AVO[t.id]=avLeaf(t);const i=PRO.I.indexOf(t);let W=0,V=0,P=0,n=0;for(let j=i+1;j<PRO.I.length&&PRO.I[j].lv>t.lv;j++){const c=PRO.I[j];if(c.sum||c.ms)continue;const z=avLeaf(c);const w=Math.max(1,+c.d||1);if(z&&z.pl!=null){P+=w*z.pl}W+=w;if(z&&z.v!=null){V+=w*z.v;n++}}return AVO[t.id]=W?{v:n?V/W:null,pl:P/W,tip:'Promedio de sus tareas, ponderado por duración'}:null};
@@ -5677,7 +5677,8 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
   function hcC1(t){const C=(D.pro&&D.pro.C1)||[],hs=o=>(o.hi||[]).reduce((a,i)=>a+(PI[i]?hcOf(PI[i]):0),0)*(o.hw||1);if(t.lv===0)return PRO.I.filter(x=>!x.sum&&x.id!==1).reduce((q,x)=>q+(+x.hh||0),0)+(PRO.un||[]).reduce((q,u)=>q+u.hh,0);if(t.hi)return hs(t);const k=C.findIndex(o=>o.id===(t._i??t.id));let a=0;for(let j=k+1;j<C.length&&C[j].lv>t.lv;j++)a+=hs(C[j]);return a}
   /* avance medido por tarea (el mismo de la columna Avance en pantalla y de la curva S) para exportar */
   function pgAvI(){try{pgIntern();return window.MP_AVI?MP_AVI():{}}catch(e){return{}}}
-  function pgAvC1(C,AV){const o={},lf=t=>{const ids=t.hi||[];let W=0,V=0,n=0;ids.forEach(id=>{const z=AV[id];if(!z||z.v==null)return;const w=Math.max(1,+(PI[id]||{}).d||1);W+=w;V+=w*z.v;n++});return n?V/W:null};
+  function pgRecAv(){try{const FK=fabK(),KG=KGT(),T=KG.t||((FK.E.ot||0)+(FK.D.ot||0)),en=FK.E.des+FK.E.mon+FK.D.des+FK.D.mon;return T>0?Math.min(1,en/T):null}catch(e){return null}}
+  function pgAvC1(C,AV){const o={},lf=t=>{if(/recepci[oó]n.*pieza|descarga y movimiento/i.test(t.n||'')){const v=pgRecAv();if(v!=null)return v}const ids=t.hi||[];let W=0,V=0,n=0;ids.forEach(id=>{const z=AV[id];if(!z||z.v==null)return;const w=Math.max(1,+(PI[id]||{}).d||1);W+=w;V+=w*z.v;n++});return n?V/W:null};
     C.forEach((t,i)=>{if(t.ms)return;if(!t.sum){o[t.id]=lf(t);return}let W=0,V=0,n=0;for(let j=i+1;j<C.length&&C[j].lv>t.lv;j++){const c=C[j];if(c.sum||c.ms)continue;const v=lf(c);const w=Math.max(1,+c.d||1);W+=w;if(v==null)continue;V+=w*v;n++}o[t.id]=n?V/W:null});return o}
   window.MP_AVC1=()=>{try{return pgAvC1((D.pro&&D.pro.C1)||[],pgAvI())}catch(e){return{}}};
   function pgProject(v){v=v||PGV;const V2=v==='i2'&&!!PRO.I2,V1=v==='i1'||V2;if(V1){proUse(V2?'i2':'i1');v='i'}else if(v==='i'||v==='c')proUse('i');const T=[];
