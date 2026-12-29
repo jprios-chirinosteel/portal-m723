@@ -1369,7 +1369,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 29-12 11:33</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 29-12 11:38</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -7009,7 +7009,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
       :e.k==='pen'?`<div class="calmsg">${e.ok} de 12 controles listos. Faltan ${12-e.ok}.</div>`:e.k==='fir'?`<div class="calmsg fir"><b>Firmado por los 4.</b> El protocolo quedó en la carpeta de ${esc(f.fk.match(/^F/)?f.fk:(row?row.lab:f.fk))} (PICE 9 · Armaduras). <button class="btn sm" id="calPdfV">Ver PDF</button></div>`
       :`<div class="calmsg pf"><b>Listo para firma.</b> Faltan: ${CALSG.filter(r=>!x.sig[r[0]]).map(r=>r[1].toLowerCase()).join(', ')}. <button class="btn sm" id="calWa">Avisar por WhatsApp</button></div>`;
     const sg=CALSG.map(([k,t,n0_,em])=>{const s=x.sig[k],fs=ph('sig:'+k)[0],can=calCan()&&(e.k==='pf'||e.k==='fir')&&!s;return`<div class="${s?'ok':''}"><small><b>${t}</b></small>${s?`<b>${esc(s.n)}</b>${fs?`<img src="${furl(fs.b)}" alt="firma">`:''}<small>${esc(em)} · ${new Date(s.at).toLocaleString('es-CL',{dateStyle:'short',timeStyle:'short'})}</small>`:`<span>${esc(n0_||'—')}</span><small>${esc(em)}</small>${can?`<button class="btn pri" data-calsig="${k}">✍ Firmar</button>`:'<small class="muted">Se habilita cuando la ficha está lista para firma</small>'}`}</div>`}).join('');
-    sec.innerHTML=CALCSS+`<div class="calw"><div class="calbar"><button class="btn" id="calBk">← Fichas</button><b style="font-size:18px">${esc(f.id)}</b>${calBadge(e)}<span class="muted" style="font-size:13px">${esc(f.el)}</span><span style="flex:1"></span>${z&&FPLAN[z]?pbH(FPLAN[z],f.el,'Plano').replace('<button class="pbtn"',`<button class="pbtn" data-pf="${esc(f.fk)}"`):''}</div>
+    sec.innerHTML=CALCSS+`<div class="calw"><div class="calbar"><button class="btn" id="calBk">← Fichas</button><b style="font-size:18px">${esc(f.id)}</b>${calBadge(e)}<span class="muted" style="font-size:13px">${esc(f.el)}</span><span style="flex:1"></span><button class="btn sm" id="calPv" title="Cómo va quedando el protocolo (PDF), con lo llenado hasta ahora">👁 Vista previa</button>${z&&FPLAN[z]?pbH(FPLAN[z],f.el,'Plano').replace('<button class="pbtn"',`<button class="pbtn" data-pf="${esc(f.fk)}"`):''}</div>
       ${msg}
       <div class="cals"><h3>Ficha · CS-M723-4504-CIV-07 Rev. 00${x.rev?' · revisión '+x.rev:''}</h3><div class="calfx"><div><span>Elemento</span>${esc(f.el)}</div><div><span>Registro</span>${esc(f.reg)}</div><div><span>Plano de armado</span><b>${esc(f.pl)}</b></div><div><span>Sector</span>${esc(f.sec)}</div><div><span>Lista A</span>${esc(f.la)}</div><div><span>Acero / malla</span>${esc(f.ac)}</div><div><span>Ejecutor</span>${esc(f.ej)}</div><div><span>Punto PICE</span>9 · Armaduras (H) · antes de hormigonar</div></div>
         ${img?`<img class="calimg" src="${img}" id="calImg" alt="Armado">`:''}${f.nota?`<div class="note" style="margin-top:8px"><b>Ojo:</b> ${esc(f.nota)}</div>`:''}</div>
@@ -7039,6 +7039,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
     const wa=$('calWa');if(wa)wa.onclick=()=>{const L=CALSG.filter(r=>!x.sig[r[0]]).map(r=>'• '+r[1].charAt(0)+r[1].slice(1).toLowerCase()+(r[2]?' ('+r[2]+')':''));const u=location.origin+location.pathname+'#cal='+encodeURIComponent(id);
       open('https://wa.me/?text='+encodeURIComponent(`Protocolo de enfierradura ${f.id} · ${f.el} (obra M-723) listo para firma.\nFaltan:\n${L.join('\n')}\nRevisar y firmar aquí: ${u}`),'_blank')};
     sec.querySelectorAll('[data-calsig]').forEach(b=>b.onclick=()=>calSign(f,b.dataset.calsig,re));
+    $('calPv').onclick=async()=>{const w=open('','_blank');if(w)w.document.write('<p style="font-family:Arial;padding:20px">Preparando la vista previa…</p>');try{const by=await calPdf(f),u=URL.createObjectURL(new Blob([by],{type:'application/pdf'}));if(w)w.location.href=u;else open(u,'_blank')}catch(err){if(w)w.close();alert('No se pudo generar la vista previa: '+err.message)}};
     const pv=$('calPdfV');if(pv)pv.onclick=async()=>{try{const L=await fList(f.fk),o=L.filter(q=>q.ck==='cal:'+id&&q.b).sort((a,b)=>a.at<b.at?1:-1)[0];if(o)open(furl(o.b),'_blank');else{const by=await calPdf(f);open(URL.createObjectURL(new Blob([by],{type:'application/pdf'})),'_blank')}}catch(err){alert('No se pudo abrir el PDF: '+err.message)}}}
 
   function calSign(f,k,after){const r=CALSG.find(q=>q[0]===k),S=calS(),x=calX(S,f.id);
@@ -7106,7 +7107,7 @@ const T=K.E.map(e=>({k:e.k,n:e.n,b:e.hh,pl:e.hh*e.p,g:e.hh*e.r,t:V('g:'+e.k,gd[e
       for(const o of FO){if(col===0)need(chh+22);const im0=await edpImg(o.b,1100);if(!im0)continue;try{const im=await doc.embedJpg(im0.u),k=Math.min(cw/im.width,chh/im.height),x0=M+col*(cw+10);pg.drawImage(im,{x:x0+(cw-im.width*k)/2,y:y-4-im.height*k,width:im.width*k,height:im.height*k});
         const lab=(o.tg==='doc'?'Respaldo':o.tg==='pt:m'?'Medidas':'Punto '+(+o.tg.slice(3)+1)+' · '+(f.ctr[+o.tg.slice(3)]||[''])[0])+' · '+new Date(o.at).toLocaleString('es-CL',{dateStyle:'short',timeStyle:'short'})+(o.by?' · '+o.by:'');txt(lab.slice(0,80),x0,y-4-im.height*k-10,6.8,F,GR)}catch(err){}
         col++;if(col===2){col=0;y-=chh+22}}}
-    const N=doc.getPageCount();doc.getPages().forEach((p,i)=>{p.drawText(T('CHIRINO STEEL · M-723 · Control de calidad · CIV-07 '+f.id+' · página '+(i+1)+' de '+N),{x:M,y:18,size:6.5,font:F,color:GR})});
+    const N=doc.getPageCount();doc.getPages().forEach((p,i)=>{p.drawText(T('CHIRINO STEEL · M-723 · Control de calidad · CIV-07 '+f.id+' · página '+(i+1)+' de '+N+(e.k!=='fir'?' · BORRADOR (vista previa, sin validez hasta las 4 firmas)':'')),{x:M,y:18,size:6.5,font:F,color:GR});if(e.k!=='fir')p.drawText('BORRADOR',{x:110,y:250,size:80,font:FB,color:rgb(.85,.2,.2),opacity:.12,rotate:PL.degrees(35)})});
     return await doc.save()}
 
 
