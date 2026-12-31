@@ -84,7 +84,7 @@ a{color:var(--green)}
 .nav-a.on{background:var(--green-soft);color:var(--green);font-weight:700}
 .nav-a.on svg{color:var(--green)}
 .nav-a .cnt{margin-left:auto;font-size:10.5px;font-weight:700;background:var(--warn-soft);color:var(--warn);border-radius:99px;padding:1px 7px}
-.nfs{margin-left:auto;font-size:14px;line-height:1;color:#b77d00;opacity:0;padding:0 2px;cursor:pointer;flex:none}.nav-a:hover .nfs,.nfs.on{opacity:1}.nav-a .cnt+.nfs{margin-left:6px}body.navmini .nfs{display:none}
+.side nav .nav-a.isfav:not(.nav-fav){display:none}.nfs{margin-left:auto;font-size:14px;line-height:1;color:#b77d00;opacity:0;padding:0 2px;cursor:pointer;flex:none}.nav-a:hover .nfs,.nfs.on{opacity:1}.nav-a .cnt+.nfs{margin-left:6px}body.navmini .nfs{display:none}
 #navFav .nav-sec{color:#b77d00}#navFav{border-bottom:1px dashed var(--line);margin-bottom:4px;padding-bottom:6px}#navFav:empty{display:none}
 .mnu-o{position:fixed;inset:0;background:rgba(12,20,17,.46);display:flex;align-items:center;justify-content:center;z-index:2147483000;padding:16px}.mnu-b{background:var(--surface,#fff);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.28);width:min(520px,94vw);max-height:88vh;overflow:auto;padding:18px 20px}
 .mnu-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mnu-h h4{margin:0;font-size:16px}.mnu-sec{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}.mnu-g{font-size:11px;font-weight:700;color:var(--fg-2);padding:8px 4px 2px}
@@ -1375,7 +1375,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 31-12 14:37</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 31-12 14:40</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -7510,9 +7510,11 @@ function navFav(){const nav=document.querySelector('.side nav');if(!nav)return;
   const F=FAVL().filter(g=>nav.querySelector('.nav-a[data-go="'+g+'"]:not(.nav-fav)'));
   nav.querySelectorAll('.nfs').forEach(s=>{const on=F.includes(s.dataset.fav);s.classList.toggle('on',on);s.textContent=on?'★':'☆';s.title=on?'Quitar de favoritos':'Agregar a favoritos'});
   let box=nav.querySelector('#navFav');if(!box){box=document.createElement('div');box.id='navFav';nav.insertBefore(box,nav.firstChild)}
-  box.innerHTML='';if(!F.length)return;const h=document.createElement('div');h.className='nav-sec nav-fav';h.textContent='★ Favoritos';box.appendChild(h);
-  F.forEach(g=>{const o=nav.querySelector('.nav-a[data-go="'+g+'"]:not(.nav-fav)');const c=o.cloneNode(true);c.classList.add('nav-fav');c.hidden=o.hidden;c.classList.toggle('on',PAGE===g);const s=c.querySelector('.nfs');if(s){s.textContent='★';s.classList.add('on');s.title='Quitar de favoritos'}box.appendChild(c)});
-  h.hidden=![...box.querySelectorAll('.nav-a')].some(a=>!a.hidden)}
+  box.innerHTML='';navFavHide();if(!F.length)return;const h=document.createElement('div');h.className='nav-sec nav-fav';h.textContent='★ Favoritos';box.appendChild(h);
+  F.forEach(g=>{const o=nav.querySelector('.nav-a[data-go="'+g+'"]:not(.nav-fav)');const c=o.cloneNode(true);c.classList.add('nav-fav');c.classList.remove('sec-hide','isfav');c.hidden=o.hidden;c.classList.toggle('on',PAGE===g);const s=c.querySelector('.nfs');if(s){s.textContent='★';s.classList.add('on');s.title='Quitar de favoritos'}box.appendChild(c)});
+  h.hidden=![...box.querySelectorAll('.nav-a')].some(a=>!a.hidden);}
+function navFavHide(){const nav=document.querySelector('.side nav');if(!nav)return;const F=FAVL();nav.querySelectorAll('.nav-a[data-go]:not(.nav-fav)').forEach(a=>a.classList.toggle('isfav',F.includes(a.dataset.go)));
+  nav.querySelectorAll('.nav-sec:not(.nav-fav)').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&!n.classList.contains('nav-sec')){if(n.classList.contains('nav-a')&&!n.hidden&&!n.classList.contains('isfav'))any=true;n=n.nextElementSibling}h.hidden=!any})}
 document.addEventListener('click',e=>{const s=e.target.closest('.nfs[data-fav]');if(!s)return;e.preventDefault();e.stopPropagation();const g=s.dataset.fav;let F=FAVL();F=F.includes(g)?F.filter(x=>x!==g):F.concat(g);FAVS(F);navFav()},true);
 async function mnuPanel(){const o=document.createElement('div');o.className='mnu-o';document.body.appendChild(o);const close=()=>o.remove();o.onclick=e=>{if(e.target===o)close()};
   let U=null;const users=async()=>{if(U)return U;try{if(window.__WEB&&window.__WEB.api){const L=await window.__WEB.api('/rest/v1/perfiles?select=user_id,nombre,email,rol&order=creado_en');U=L.filter(u=>u.rol!=='pendiente').map(u=>({id:String(u.user_id),n:u.nombre||'(sin nombre)'}))}else{const c=usrCfg();U=c?c.users.map(u=>({id:String(u.id||u.n),n:u.n})):[]}}catch(e){U=[]}return U};
