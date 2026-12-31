@@ -84,6 +84,12 @@ a{color:var(--green)}
 .nav-a.on{background:var(--green-soft);color:var(--green);font-weight:700}
 .nav-a.on svg{color:var(--green)}
 .nav-a .cnt{margin-left:auto;font-size:10.5px;font-weight:700;background:var(--warn-soft);color:var(--warn);border-radius:99px;padding:1px 7px}
+.nfs{margin-left:auto;font-size:14px;line-height:1;color:#b77d00;opacity:0;padding:0 2px;cursor:pointer;flex:none}.nav-a:hover .nfs,.nfs.on{opacity:1}.nav-a .cnt+.nfs{margin-left:6px}body.navmini .nfs{display:none}
+#navFav .nav-sec{color:#b77d00}#navFav{border-bottom:1px dashed var(--line);margin-bottom:4px;padding-bottom:6px}#navFav:empty{display:none}
+.mnu-o{position:fixed;inset:0;background:rgba(12,20,17,.46);display:flex;align-items:center;justify-content:center;z-index:2147483000;padding:16px}.mnu-b{background:var(--surface,#fff);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 70px rgba(0,0,0,.28);width:min(520px,94vw);max-height:88vh;overflow:auto;padding:18px 20px}
+.mnu-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mnu-h h4{margin:0;font-size:16px}.mnu-sec{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}.mnu-g{font-size:11px;font-weight:700;color:var(--fg-2);padding:8px 4px 2px}
+.mnu-r{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;cursor:pointer}.mnu-r:hover{background:var(--surface-2)}.mnu-r span{flex:1}.mnu-r.off span{color:var(--muted);text-decoration:line-through}
+.mnu-t{position:absolute;opacity:0;width:0;height:0}.mnu-r i{width:34px;height:19px;border-radius:99px;background:#c9d1cd;position:relative;flex:none;transition:.15s}.mnu-r i:after{content:'';position:absolute;top:2px;left:2px;width:15px;height:15px;border-radius:50%;background:#fff;transition:.15s}.mnu-t:checked+i{background:var(--green)}.mnu-t:checked+i:after{left:17px}.mnu-c{padding:12px 14px}
 .side-f{border-top:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:10px}
 .avatar{width:34px;height:34px;border-radius:50%;background:var(--green);color:var(--on-green);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
 .side-f b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1369,7 +1375,7 @@ body.pg-bod #fab,body.bodonly .side,body.bodonly .topbar,body.bodonly #fab{displ
   <div style="min-width:0">
     <header class="topbar">
       <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menú"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 31-12 14:23</span></div>
+      <div class="crumb">Obra CMPC / <b id="crumb">Dashboard</b> <span class="bver" title="Versión del portal">versión 31-12 14:37</span></div>
       <div class="top-act">
         <button class="btn" id="bDemo" hidden style="display:none"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="lbl">Ver ejemplo</span></button>
         <button class="btn" id="bBak"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg><span class="lbl">Respaldar</span></button>
@@ -7467,7 +7473,7 @@ const ROLES={
 
 /* ===== Permisos por sección (casillas Ver / Editar), comunes al portal local y al publicado ===== */
 const PERM_HIDE=['inicio','parte','frentes','gfull','cruce','usr','acc','guia'];
-function navPages(){const out=[];let cur={s:'Principal',p:[]};out.push(cur);document.querySelectorAll('.nav-sec,.nav-a[data-go]').forEach(el=>{if(el.classList.contains('nav-sec')){cur={s:el.textContent.trim(),p:[]};out.push(cur);return}const g=el.dataset.go;if(PERM_HIDE.includes(g)||!PAGES[g])return;if(!out.some(x=>x.p.some(y=>y[0]===g)))cur.p.push([g,PAGES[g]])});return out.filter(x=>x.p.length)}
+function navPages(){const out=[];let cur={s:'Principal',p:[]};out.push(cur);document.querySelectorAll('.nav-sec:not(.nav-fav),.nav-a[data-go]:not(.nav-fav)').forEach(el=>{if(el.classList.contains('nav-sec')){cur={s:el.textContent.trim(),p:[]};out.push(cur);return}const g=el.dataset.go;if(PERM_HIDE.includes(g)||!PAGES[g])return;if(!out.some(x=>x.p.some(y=>y[0]===g)))cur.p.push([g,PAGES[g]])});return out.filter(x=>x.p.length)}
 const ALLP=()=>navPages().flatMap(x=>x.p.map(y=>y[0]));
 function uPerm(u){if(!u)return{ver:[],editar:[],hh:''};if(u.p&&Array.isArray(u.p.ver))return{ver:u.p.ver.slice(),editar:(u.p.editar||[]).slice(),hh:u.p.hh||''};const R=ROLES[u.r]||{see:[],ed:[]},A=ALLP();return{ver:R.see==='*'?A:(R.see||[]).filter(p=>A.includes(p)),editar:R.ed==='*'?A:(R.ed||[]).filter(p=>A.includes(p)),hh:R.hh||''}}
 const LUGN={maes:'Maestranza · Concepción',fae:'Faena · montaje Chirino',civ:'Obra civil · Corval'};
@@ -7489,15 +7495,50 @@ const ROLE=()=>ME?ROLES[ME.r]:null;
 const CANSEE=p=>{if(!usrCfg())return true;if(!ME)return false;if(ME.r==='admin')return true;if(p==='usr'||p==='acc')return false;if(p==='guia')return true;const P=uPerm(ME);return P.ver.includes(p)||P.editar.includes(p)};
 const CANED=p=>{if(!usrCfg())return true;if(!ME)return false;if(ME.r==='admin')return true;return uPerm(ME).editar.includes(p)};
 window.MP_CAN=CANED;window.MP_HHLUG=()=>ME&&ME.r!=='admin'?uPerm(ME).hh||null:null;
-function applyPerms(){document.querySelectorAll('.nav-a[data-go]').forEach(a=>{a.hidden=!CANSEE(a.dataset.go)});
+
+/* ===== Menú: favoritos (cada usuario) + encender/apagar ítems (desarrollador y designados) ===== */
+const MNU=()=>{try{const o=JSON.parse(localStorage.getItem('m723_menu')||'{}');return{dev:o.dev||null,mgr:Array.isArray(o.mgr)?o.mgr:[],off:Array.isArray(o.off)?o.off:[]}}catch(e){return{dev:null,mgr:[],off:[]}}};
+const MNUs=o=>{try{localStorage.setItem('m723_menu',JSON.stringify(o))}catch(e){}};
+const MEID=()=>ME?String(ME.id||ME.n||''):'';
+const isDEV=()=>{const c=MNU();return !!(c.dev&&ME&&c.dev.id===MEID())};
+const MNUCAN=()=>{if(!usrCfg())return true;if(!ME)return false;const c=MNU();return isDEV()||c.mgr.some(m=>m.id===MEID())};
+const MOFF=p=>MNU().off.includes(p);
+const FAVL=()=>{try{const o=JSON.parse(localStorage.getItem('m723_fav')||'{}');return Array.isArray(o[MEID()||'_'])?o[MEID()||'_']:[]}catch(e){return[]}};
+const FAVS=L=>{try{const o=JSON.parse(localStorage.getItem('m723_fav')||'{}');o[MEID()||'_']=L;localStorage.setItem('m723_fav',JSON.stringify(o))}catch(e){}};
+function navFav(){const nav=document.querySelector('.side nav');if(!nav)return;
+  nav.querySelectorAll('.nav-a[data-go]:not(.nav-fav)').forEach(a=>{if(PERM_HIDE.includes(a.dataset.go)&&a.dataset.go!=='inicio')return;let s=a.querySelector('.nfs');if(!s){s=document.createElement('span');s.className='nfs';s.dataset.fav=a.dataset.go;a.appendChild(s)}});
+  const F=FAVL().filter(g=>nav.querySelector('.nav-a[data-go="'+g+'"]:not(.nav-fav)'));
+  nav.querySelectorAll('.nfs').forEach(s=>{const on=F.includes(s.dataset.fav);s.classList.toggle('on',on);s.textContent=on?'★':'☆';s.title=on?'Quitar de favoritos':'Agregar a favoritos'});
+  let box=nav.querySelector('#navFav');if(!box){box=document.createElement('div');box.id='navFav';nav.insertBefore(box,nav.firstChild)}
+  box.innerHTML='';if(!F.length)return;const h=document.createElement('div');h.className='nav-sec nav-fav';h.textContent='★ Favoritos';box.appendChild(h);
+  F.forEach(g=>{const o=nav.querySelector('.nav-a[data-go="'+g+'"]:not(.nav-fav)');const c=o.cloneNode(true);c.classList.add('nav-fav');c.hidden=o.hidden;c.classList.toggle('on',PAGE===g);const s=c.querySelector('.nfs');if(s){s.textContent='★';s.classList.add('on');s.title='Quitar de favoritos'}box.appendChild(c)});
+  h.hidden=![...box.querySelectorAll('.nav-a')].some(a=>!a.hidden)}
+document.addEventListener('click',e=>{const s=e.target.closest('.nfs[data-fav]');if(!s)return;e.preventDefault();e.stopPropagation();const g=s.dataset.fav;let F=FAVL();F=F.includes(g)?F.filter(x=>x!==g):F.concat(g);FAVS(F);navFav()},true);
+async function mnuPanel(){const o=document.createElement('div');o.className='mnu-o';document.body.appendChild(o);const close=()=>o.remove();o.onclick=e=>{if(e.target===o)close()};
+  let U=null;const users=async()=>{if(U)return U;try{if(window.__WEB&&window.__WEB.api){const L=await window.__WEB.api('/rest/v1/perfiles?select=user_id,nombre,email,rol&order=creado_en');U=L.filter(u=>u.rol!=='pendiente').map(u=>({id:String(u.user_id),n:u.nombre||'(sin nombre)'}))}else{const c=usrCfg();U=c?c.users.map(u=>({id:String(u.id||u.n),n:u.n})):[]}}catch(e){U=[]}return U};
+  const draw=async()=>{const c=MNU(),dv=isDEV(),can=MNUCAN(),adm=!usrCfg()||(ME&&ME.r==='admin');
+    const G=navPages();let h=`<div class="mnu-b"><div class="mnu-h"><h4>Menú del portal</h4><button class="btn sm ghost" data-mx>✕</button></div>`;
+    if(!c.dev){h+=`<div class="mc mnu-c"><p class="note" style="margin:0 0 8px">Aún no hay <b>desarrollador</b>. Es un perfil único: puede apagar o encender ítems del menú y elegir quién más puede hacerlo.</p>${adm?`<button class="btn pri sm" data-mclaim>Registrarme como desarrollador</button>`:'<p class="note">Solo un administrador puede registrarse como desarrollador.</p>'}</div>`}
+    else h+=`<p class="note" style="margin:0 0 10px">Desarrollador: <b>${esc(c.dev.n)}</b>${dv?' (tú)':''}${c.mgr.length?' · también pueden encender/apagar: '+c.mgr.map(m=>esc(m.n)).join(', '):''}</p>`;
+    if(can&&c.dev){h+=`<div class="mnu-sec">Ítems del menú · apagado = nadie lo ve</div><div class="mnu-l">${G.map(g=>`<div class="mnu-g">${esc(g.s)}</div>${g.p.map(([id,n])=>`<label class="mnu-r ${c.off.includes(id)?'off':''}"><span>${esc(n)}</span><input type="checkbox" class="mnu-t" data-mo="${id}" ${c.off.includes(id)?'':'checked'}><i></i></label>`).join('')}`).join('')}</div>`}
+    if(dv){const L=await users();h+=`<div class="mnu-sec">Quién puede encender/apagar ítems</div><div class="mnu-l">${L.filter(u=>u.id!==c.dev.id).map(u=>`<label class="mnu-r"><span>${esc(u.n)}</span><input type="checkbox" class="mnu-t" data-mm="${esc(u.id)}" data-mn="${esc(u.n)}" ${c.mgr.some(m=>m.id===u.id)?'checked':''}><i></i></label>`).join('')||'<p class="note">No hay otros usuarios.</p>'}</div>`}
+    o.innerHTML=h+`</div>`;
+    o.querySelector('[data-mx]').onclick=close;
+    const cl=o.querySelector('[data-mclaim]');if(cl)cl.onclick=async()=>{if(!(await uiConfirm('¿Registrarte como desarrollador del portal? Es un perfil único y solo tú podrás cambiarlo después.')))return;const x=MNU();x.dev={id:MEID()||'_local',n:ME?ME.n:'Usuario local'};MNUs(x);toast('Ahora eres el desarrollador');draw();applyPerms()};
+    o.querySelectorAll('[data-mo]').forEach(i=>i.onchange=()=>{const x=MNU(),id=i.dataset.mo;x.off=x.off.filter(p=>p!==id);if(!i.checked)x.off.push(id);MNUs(x);i.closest('.mnu-r').classList.toggle('off',!i.checked);applyPerms();toast(i.checked?'Ítem encendido':'Ítem apagado · nadie lo verá')});
+    o.querySelectorAll('[data-mm]').forEach(i=>i.onchange=()=>{const x=MNU(),id=i.dataset.mm;x.mgr=x.mgr.filter(m=>m.id!==id);if(i.checked)x.mgr.push({id,n:i.dataset.mn});MNUs(x);toast(i.checked?'Puede encender/apagar ítems':'Permiso quitado')})};
+  draw()}
+window.MP_MNU=mnuPanel;
+function applyPerms(){document.querySelectorAll('.nav-a[data-go]').forEach(a=>{a.hidden=!CANSEE(a.dataset.go)||MOFF(a.dataset.go)});
   document.querySelectorAll('.nav-sec').forEach(h=>{let n=h.nextElementSibling,any=false;while(n&&!n.classList.contains('nav-sec')){if(n.classList.contains('nav-a')&&!n.hidden)any=true;n=n.nextElementSibling}h.hidden=!any});
   const fab=$('fab');if(fab)fab.hidden=!CANED('hh');
-  const sf=document.querySelector('.side-f');if(sf){const cfg=usrCfg();sf.innerHTML=cfg&&ME?`<div class="avatar">${esc(ME.n.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div><div style="min-width:0;flex:1"><b>${esc(ME.n)}</b><small>${esc(ROLES[ME.r].n)}</small></div><button class="btn sm" id="bOut" title="Cambiar de usuario">Salir</button>`:`<div class="avatar">JT</div><div style="min-width:0;flex:1"><b>Sin perfiles</b><small>Todos ven y editan todo</small></div>`;const o=$('bOut');if(o)o.onclick=window.__WEB?()=>window.__WEB.logout():()=>{try{sessionStorage.removeItem('m723_sess')}catch(e){}ME=null;loginScreen()}}
+  const sf=document.querySelector('.side-f');if(sf){const cfg=usrCfg();sf.innerHTML=cfg&&ME?`<div class="avatar">${esc(ME.n.split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase())}</div><div style="min-width:0;flex:1"><b>${esc(ME.n)}</b><small>${esc(ROLES[ME.r].n)}</small></div>${MNUCAN()||(ME&&ME.r==='admin'&&!MNU().dev)?'<button class="btn sm ghost" id="bMnu" title="Menú: encender/apagar ítems">☰</button>':''}<button class="btn sm" id="bOut" title="Cambiar de usuario">Salir</button>`:`<div class="avatar">JT</div><div style="min-width:0;flex:1"><b>Sin perfiles</b><small>Todos ven y editan todo</small></div><button class="btn sm ghost" id="bMnu" title="Menú: encender/apagar ítems">☰</button>`;const bm=$('bMnu');if(bm)bm.onclick=()=>mnuPanel();const o=$('bOut');if(o)o.onclick=window.__WEB?()=>window.__WEB.logout():()=>{try{sessionStorage.removeItem('m723_sess')}catch(e){}ME=null;loginScreen()}}
   document.body.classList.toggle('ro-page',!CANED(PAGE));
-  if(!CANSEE(PAGE)){const f=Object.keys(PAGES).find(CANSEE);if(f)go(f)}}
-const _go0=go;go=function(p){if(!CANSEE(p)){toast('Tu perfil no tiene acceso a esa sección');return}_go0(p);document.body.classList.toggle('ro-page',!CANED(p))};
-(function(){const S0=Storage.prototype.setItem,AREA={m723_inf:'@page',m723_infh:'@page',m723_prog:'@page',m723_carp:'@page',m723_carpl:'@page',m723_mec:'mec',m723_mont:'mont',m723_civpos:'admin',m723_cxok:'admin',m723_exok:'admin',m723_exok4:'admin',m723_prohh:'@page',m723_prores:'@page',m723_sup:'@page',m723_fotos:'@page',m723_rd:'@page',m723_asis:'@page',m723_lec:'@page',m723_asper:'@page',m723_supasg:'@page',m723_supst:'@page',m723_prohe:'@page',m723_bod:'@page',m723_edp:'eepp',m723_usr:'admin'};AREA[KEY]='@page';
-  Storage.prototype.setItem=function(k,v){if(this===localStorage&&usrCfg()&&ME&&AREA[k]){const a=AREA[k],ok=a==='admin'?ME.r==='admin':a==='@page'?CANED(PAGE):CANED(a);if(!ok){if(!window.__roT||Date.now()-window.__roT>3000){window.__roT=Date.now();toast('Solo lectura: tu perfil no puede guardar cambios aquí')}return}}return S0.call(this,k,v)}})();
+  try{navFav()}catch(e){}
+  if(!CANSEE(PAGE)||MOFF(PAGE)){const f=Object.keys(PAGES).find(p=>CANSEE(p)&&!MOFF(p));if(f)go(f)}}
+const _go0=go;go=function(p){if(MOFF(p)){toast('Esta sección está desactivada');return}if(!CANSEE(p)){toast('Tu perfil no tiene acceso a esa sección');return}_go0(p);document.body.classList.toggle('ro-page',!CANED(p))};
+(function(){const S0=Storage.prototype.setItem,AREA={m723_inf:'@page',m723_infh:'@page',m723_prog:'@page',m723_carp:'@page',m723_carpl:'@page',m723_mec:'mec',m723_mont:'mont',m723_civpos:'admin',m723_cxok:'admin',m723_exok:'admin',m723_exok4:'admin',m723_prohh:'@page',m723_prores:'@page',m723_sup:'@page',m723_fotos:'@page',m723_rd:'@page',m723_asis:'@page',m723_lec:'@page',m723_asper:'@page',m723_supasg:'@page',m723_supst:'@page',m723_prohe:'@page',m723_bod:'@page',m723_edp:'eepp',m723_usr:'admin',m723_menu:'menu'};AREA[KEY]='@page';
+  Storage.prototype.setItem=function(k,v){if(this===localStorage&&usrCfg()&&ME&&AREA[k]){const a=AREA[k],ok=a==='menu'?(MNUCAN()||(ME.r==='admin'&&!MNU().dev)):a==='admin'?ME.r==='admin':a==='@page'?CANED(PAGE):CANED(a);if(!ok){if(!window.__roT||Date.now()-window.__roT>3000){window.__roT=Date.now();toast('Solo lectura: tu perfil no puede guardar cambios aquí')}return}}return S0.call(this,k,v)}})();
 /* ================= historial de cambios de avance (quién, cuándo, qué) ================= */
 (function(){const S1=Storage.prototype.setItem,AK='m723_audit',WK=[KEY,'m723_fabm','m723_mont','m723_mec','m723_carp'];
   const who=()=>{try{return(typeof ME!=='undefined'&&ME&&ME.n)||''}catch(e){return''}};
@@ -7582,7 +7623,7 @@ window.MP_ONREMOTE=k=>{try{
 /* ===== Portal M-723 · versión web (Supabase) ===== */
 const CFG={url:"https://rfpzzdefnwqsqflhantz.supabase.co",key:"sb_publishable_RojMEyUtPwRUS1z_0Az7lw_V1xe2BXc"};const BUNDLE_V='a17d3rev2g',BUCKET='privado',BFILE='datos_privados.json';
 const ORIG=Storage.prototype.setItem,RS=(k,v)=>ORIG.call(localStorage,k,v);
-const SYNC=['cs_avance_civil_v1','m723_cal','m723_sdi','m723_audit','m723_prog','m723_mont','m723_mec','m723_carp','m723_carpl','m723_civpos','m723_inf','m723_infh','m723_cxok','m723_cxok_rev2','m723_cxok_rev3','m723_exok','m723_exok4','m723_prohh','m723_prores','m723_sup','m723_fotos','m723_rd','m723_asis','m723_asper','m723_lec','m723_supasg','m723_supst','m723_prohe','m723_bod','m723_edp','m723_fmeta','chirino_ot4502_v2','m723_fabm','m723_cst','m723_protl_fab','m723_protl_mon','m723_protl_eq'];
+const SYNC=['m723_menu','cs_avance_civil_v1','m723_cal','m723_sdi','m723_audit','m723_prog','m723_mont','m723_mec','m723_carp','m723_carpl','m723_civpos','m723_inf','m723_infh','m723_cxok','m723_cxok_rev2','m723_cxok_rev3','m723_exok','m723_exok4','m723_prohh','m723_prores','m723_sup','m723_fotos','m723_rd','m723_asis','m723_asper','m723_lec','m723_supasg','m723_supst','m723_prohe','m723_bod','m723_edp','m723_fmeta','chirino_ot4502_v2','m723_fabm','m723_cst','m723_protl_fab','m723_protl_mon','m723_protl_eq'];
 const ROLN={admin:'Administrador',gerencia:'Gerencia',maes:'Jefe de maestranza',mont:'Jefe de montaje',civil:'Jefe de obra civil',pendiente:'Pendiente de aprobación'};
 let URL0=CFG.url.indexOf('@@')<0?CFG.url:'',KEY0=CFG.key.indexOf('@@')<0?CFG.key:'';
 try{const c=JSON.parse(localStorage.getItem('m723_sb_cfg')||'{}');if(!URL0&&c.url)URL0=c.url;if(!KEY0&&c.key)KEY0=c.key}catch(e){}
